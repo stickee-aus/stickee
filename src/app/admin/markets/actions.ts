@@ -3,7 +3,7 @@
 import 'server-only'
 
 import { revalidatePath } from 'next/cache'
-import { createAdminSupabaseClient } from '@/lib/supabase-admin'
+import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { requireAdminUserId } from '../_lib/guard'
 
 /**
@@ -25,8 +25,13 @@ export async function resolveMarketAction(formData: FormData) {
   if (!['yes', 'no', 'void'].includes(outcome)) throw new Error('Invalid outcome.')
   if (!resolutionSource) throw new Error('A resolution source is required (what evidence supports this outcome?).')
 
-  const admin = createAdminSupabaseClient()
-  const { error } = await admin.rpc('resolve_market', {
+  // Must be the signed-in admin's own session, not the service-role client:
+  // resolve_market() reads auth.uid() and checks is_app_admin() itself, and a
+  // service-role JWT carries no user, so it is always rejected with
+  // "Authentication required". The function is granted to `authenticated`
+  // only (service role is intentionally not the caller).
+  const supabase = await createServerSupabaseClient()
+  const { error } = await supabase.rpc('resolve_market', {
     p_issue_id: issueId,
     p_outcome: outcome,
     p_resolution_source: resolutionSource,
