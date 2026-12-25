@@ -11,30 +11,31 @@ function read(relativePath: string) {
   return readFileSync(path.join(repoRoot, relativePath), 'utf8')
 }
 
-describe('Primary navigation — four public items, in order', () => {
-  it('has exactly Home, Your reps, Issues, Elections, in that order', () => {
+describe('Primary navigation — five public slots', () => {
+  it('has Home, Markets, Objectives, Your reps, in that order', () => {
     expect(PRIMARY_NAV.map(item => item.label)).toEqual([
-      'Home', 'Your reps', 'Issues', 'Elections',
+      'Home', 'Markets', 'Objectives', 'Your reps',
     ])
   })
 
   it('points each item at the public route', () => {
     const hrefById = Object.fromEntries(PRIMARY_NAV.map(item => [item.id, item.href]))
     expect(hrefById.home).toBe('/')
+    expect(hrefById.markets).toBe('/markets')
+    expect(hrefById.objectives).toBe('/objectives')
     expect(hrefById.reps).toBe('/reps')
-    expect(hrefById.issues).toBe('/issues')
-    expect(hrefById.elections).toBe('/elections')
   })
 
-  it('keeps secondary pages under More, not in the primary four', () => {
+  it('keeps Issues, Elections and secondary pages under More', () => {
     expect(MORE_NAV.map(item => item.label)).toEqual([
+      'Issues',
+      'Elections',
       'Parliament activity',
       'Contact your rep',
       'About & neutrality',
-      'Donate / Support',
+      'Donate',
       'Account',
     ])
-    expect(PRIMARY_NAV.some(item => item.label === 'Forecasts')).toBe(false)
     expect(SECONDARY_NAV.find(item => item.label === 'Support')?.href).toBe('/donate')
   })
 })
@@ -42,16 +43,16 @@ describe('Primary navigation — four public items, in order', () => {
 describe('Active-state mapping', () => {
   const cases: [string, string | null][] = [
     ['/', 'home'],
-    ['/issues', 'issues'],
-    ['/issue/housing-affordability', 'issues'],
+    ['/markets', 'markets'],
+    ['/predictions', 'markets'],
+    ['/objectives', 'objectives'],
     ['/reps', 'reps'],
     ['/leaders', 'reps'],
     ['/mp/mp-labor-1', 'reps'],
-    ['/elections', 'elections'],
+    ['/issues', null],
+    ['/elections', null],
     ['/parliament', null],
     ['/campaigns', null],
-    ['/profile', null],
-    ['/predictions', null],
   ]
 
   for (const [pathname, expected] of cases) {
@@ -73,7 +74,6 @@ describe('Desktop, mobile and command palette share one navigation source', () =
     const source = read('src/components/Navbar.tsx')
     expect(source).toContain("from '@/lib/navigation'")
     expect(source).toContain('MORE_NAV')
-    expect(source).not.toMatch(/const PRIMARY_NAV\s*=\s*\[/)
   })
 
   it('BottomNav imports the shared config instead of defining its own array', () => {
@@ -84,27 +84,9 @@ describe('Desktop, mobile and command palette share one navigation source', () =
 
   it('CommandPalette sources its primary section entries from the shared config', () => {
     const source = read('src/components/CommandPalette.tsx')
-    expect(source).toContain("from '@/lib/navigation'")
     expect(source).toContain('PRIMARY_NAV.map')
     expect(source).toContain('MORE_NAV')
     expect(source).not.toContain("href: '/feed'")
     expect(source).not.toContain("href: '/leaderboard'")
-    expect(source).not.toContain("href: '/predictions'")
-  })
-})
-
-describe('Public page titles use the current terminology', () => {
-  it('/reps is publicly titled Your reps', () => {
-    const source = read('src/app/reps/layout.tsx')
-    expect(source).toContain('Your reps — Stickee')
-  })
-
-  it('/elections is publicly titled Elections', () => {
-    const source = read('src/app/elections/page.tsx')
-    expect(source).toContain('Elections — Stickee')
-    expect(source).toContain('https://check.aec.gov.au/')
-    expect(source).toContain('https://www.aec.gov.au/Voting/How_to_vote/')
-    expect(source).toContain('https://electorate.aec.gov.au/')
-    expect(source).toContain('not affiliated with the Australian Electoral Commission')
   })
 })

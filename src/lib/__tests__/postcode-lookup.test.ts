@@ -18,4 +18,16 @@ describe('Postcode lookup', () => {
     const result = lookupPostcode('2600')
     expect(result?.electorates.length).toBeGreaterThan(1)
   })
+
+  it('covers the requested capital and sample postcodes', () => {
+    for (const pc of ['3000', '2000', '4000', '4128', '6000', '5000', '7000', '2600', '0800']) {
+      expect(lookupPostcode(pc)?.postcode).toBe(pc)
+    }
+  })
+
+  it('keeps Shailer Park on 4128 and marks it as spanning Forde and Rankin', () => {
+    const result = lookupPostcode('4128')
+    const suburb = result?.localities.find(item => item.locality === 'Shailer Park')
+    expect(suburb?.electorates.sort()).toEqual(['Forde', 'Rankin'])
+  })
 })

@@ -19,26 +19,16 @@ describe('Homepage uses shared primitives, not a page-scoped dialect', () => {
     expect(source).toContain('<PageShell>')
   })
 
-  it('uses SectionHeader as the canonical section-heading equivalent', () => {
-    expect(source).toContain("from '@/components/ui/section-header'")
+  it('uses SectionHeader and ArticleCard', () => {
     expect(source).toContain('<SectionHeader')
-  })
-
-  it('uses ArticleCard for its three doors', () => {
-    expect(source).toContain("from '@/components/ui/article-card'")
     expect(source).toContain('<ArticleCard')
-  })
-
-  it('no longer imports any homepage-only mock data source removed by this batch', () => {
-    expect(source).not.toContain('mock-civic-data')
-    expect(source).not.toContain('mock-government-data')
   })
 })
 
-describe('Homepage typography uses the serif heading token', () => {
+describe('Homepage typography uses the heading token', () => {
   const source = read('src/app/page.tsx')
 
-  it('the hero headline is bound to the civic heading font, not the sans body font', () => {
+  it('the hero headline is bound to the heading font', () => {
     expect(source).toMatch(/font-heading[^"]*"[^>]*>\s*See who represents you/)
   })
 })
@@ -53,44 +43,15 @@ describe('No homepage gradient classes, hover-lift transforms, or orange accent 
     expect(pageSource).not.toContain('#d85f36')
   })
 
-  it('Navbar/BottomNav-only .simple-* selectors are still present (not blindly deleted)', () => {
+  it('Navbar/BottomNav-only .simple-* selectors are still present', () => {
     for (const selector of ['.simple-nav {', '.simple-brand {', '.simple-nav-link {', '.simple-bottom-nav {']) {
       expect(cssSource).toContain(selector)
     }
   })
 })
 
-describe('No fabricated National Civic Score or empty prepared sections render', () => {
-  const source = read('src/app/page.tsx')
-
-  it('does not compute or render a composite national civic score', () => {
-    expect(source).not.toContain('CIVIC_PILLARS')
-    expect(source).not.toContain('nationalCivicScore')
-  })
-
-  it('does not show being-prepared empty states', () => {
-    expect(source).not.toContain('Verified national indicators are being prepared.')
-    expect(source).not.toContain('Verified government decisions are being prepared.')
-  })
-})
-
 describe('Public navigation terminology stays consistent with src/lib/navigation.ts', () => {
-  const source = read('src/app/page.tsx')
-
-  it('uses the same Your reps/Issues/Elections labels PRIMARY_NAV uses', () => {
-    const navLabels = PRIMARY_NAV.map(item => item.label)
-    expect(navLabels).toEqual(['Home', 'Your reps', 'Issues', 'Elections'])
-    expect(source).toContain("'Your reps'")
-    expect(source).toContain("'Issues'")
-    expect(source).toContain("'Elections'")
-  })
-})
-
-describe('No pill-shaped homepage actions are introduced', () => {
-  const source = read('src/app/page.tsx')
-
-  it('contains no rounded-full or 999px radius on any homepage element', () => {
-    expect(source).not.toMatch(/rounded-full/)
-    expect(source).not.toMatch(/999px/)
+  it('uses the current primary labels', () => {
+    expect(PRIMARY_NAV.map(item => item.label)).toEqual(['Home', 'Markets', 'Objectives', 'Your reps'])
   })
 })

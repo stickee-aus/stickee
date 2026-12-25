@@ -10,7 +10,7 @@ function read(relativePath: string) {
   return readFileSync(path.join(repoRoot, relativePath), 'utf8')
 }
 
-describe('Home page — postcode first, no forecasts or empty prepared sections', () => {
+describe('Home page — postcode, objectives, and civic doors', () => {
   const source = read('src/app/page.tsx')
 
   it('asks for a postcode up front', () => {
@@ -22,21 +22,16 @@ describe('Home page — postcode first, no forecasts or empty prepared sections'
     expect(source).toContain('Stickee doesn&rsquo;t tell you who to vote for.')
   })
 
-  it('offers Your reps, Issues, and Elections as the three doors', () => {
-    expect(source).toContain("title: 'Your reps'")
-    expect(source).toContain("title: 'Issues'")
-    expect(source).toContain("title: 'Elections'")
-    expect(source).toContain("href: '/reps'")
+  it('features objectives progress and Markets, Issues, and Elections', () => {
+    expect(source).toContain('ObjectivesProgressCard')
+    expect(source).toContain("href: '/markets'")
     expect(source).toContain("href: '/issues'")
     expect(source).toContain("href: '/elections'")
   })
 
-  it('does not render Forecasts, Simulator, or empty being-prepared sections', () => {
-    expect(source).not.toContain('Forecasts')
-    expect(source).not.toContain('/predictions')
+  it('does not render Simulator or empty being-prepared sections', () => {
     expect(source).not.toContain('/simulator')
     expect(source).not.toContain('being prepared')
-    expect(source).not.toContain('getLiveBillMarkets')
   })
 })
 
@@ -51,7 +46,21 @@ describe('First-visit interruptions', () => {
     const source = read('src/components/OnboardingModal.tsx')
     expect(source).toContain('Enter your postcode')
     expect(source).toContain('Skip')
-    expect(source).not.toContain('Make a prediction')
-    expect(source).not.toContain('Choose your first loop')
+  })
+})
+
+describe('Markets and Objectives public pages', () => {
+  it('labels Markets as free points only', () => {
+    const source = read('src/app/markets/page.tsx')
+    expect(source).toContain('Free Points Only — No Real Money')
+    expect(source).toContain('Predict Yes')
+    expect(source).toContain('Predict No')
+  })
+
+  it('lists the requested civic objectives', () => {
+    const source = read('src/lib/objectives.ts')
+    expect(source).toContain('Find your electorate and federal MP')
+    expect(source).toContain('Make your first play-points prediction')
+    expect(source).toContain('Draft a message to your representative')
   })
 })

@@ -1,11 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
-import { Home, Users, FileText, Vote } from 'lucide-react'
+import { Home, LineChart, Target, Users } from 'lucide-react'
 
-// Canonical primary navigation: Home, Your reps, Issues, Elections.
-// Secondary pages live under MORE_NAV so Navbar, BottomNav and CommandPalette
-// stay in agreement.
-
-export type PrimaryNavId = 'home' | 'reps' | 'issues' | 'elections'
+export type PrimaryNavId = 'home' | 'markets' | 'objectives' | 'reps'
 
 export interface PrimaryNavItem {
   id: PrimaryNavId
@@ -16,34 +12,10 @@ export interface PrimaryNavItem {
 }
 
 export const PRIMARY_NAV: PrimaryNavItem[] = [
-  {
-    id: 'home',
-    label: 'Home',
-    href: '/',
-    icon: Home,
-    activePrefixes: [],
-  },
-  {
-    id: 'reps',
-    label: 'Your reps',
-    href: '/reps',
-    icon: Users,
-    activePrefixes: ['/leaders', '/mp'],
-  },
-  {
-    id: 'issues',
-    label: 'Issues',
-    href: '/issues',
-    icon: FileText,
-    activePrefixes: ['/issue'],
-  },
-  {
-    id: 'elections',
-    label: 'Elections',
-    href: '/elections',
-    icon: Vote,
-    activePrefixes: [],
-  },
+  { id: 'home', label: 'Home', href: '/', icon: Home, activePrefixes: [] },
+  { id: 'markets', label: 'Markets', href: '/markets', icon: LineChart, activePrefixes: ['/predictions'] },
+  { id: 'objectives', label: 'Objectives', href: '/objectives', icon: Target, activePrefixes: [] },
+  { id: 'reps', label: 'Your reps', href: '/reps', icon: Users, activePrefixes: ['/leaders', '/mp'] },
 ]
 
 export function isPrimaryNavItemActive(item: PrimaryNavItem, pathname: string): boolean {
@@ -58,10 +30,12 @@ export function activePrimaryNavId(pathname: string): PrimaryNavId | null {
 }
 
 export const MORE_NAV: { label: string; href: string }[] = [
+  { label: 'Issues', href: '/issues' },
+  { label: 'Elections', href: '/elections' },
   { label: 'Parliament activity', href: '/parliament' },
   { label: 'Contact your rep', href: '/campaigns' },
   { label: 'About & neutrality', href: '/about' },
-  { label: 'Donate / Support', href: '/donate' },
+  { label: 'Donate', href: '/donate' },
   { label: 'Account', href: '/profile' },
 ]
 

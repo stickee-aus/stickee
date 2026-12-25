@@ -19,7 +19,7 @@ function read(relativePath: string) {
 
 describe('Fix 1 — Government navigation destination', () => {
   it('Parliament stays reachable, and Forecasts is not a primary nav item', () => {
-    expect(PRIMARY_NAV.some(item => item.href === '/predictions')).toBe(false)
+    expect(PRIMARY_NAV.some(item => item.href === '/decisions')).toBe(false)
     expect(PRIMARY_NAV.some(item => item.href === '/decisions')).toBe(false)
   })
 

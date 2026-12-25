@@ -29,22 +29,17 @@ const NEW_PRIMITIVES = [
   'src/components/ui/empty-state.tsx',
 ]
 
-describe('Phase 1 — serif heading font is loaded and wired to --font-heading', () => {
+describe('Dark theme heading font is sans-serif', () => {
   const layout = read('src/app/layout.tsx')
   const css = read('src/app/globals.css')
 
-  it('loads IBM Plex Serif via next/font/google as --font-serif', () => {
-    expect(layout).toMatch(/IBM_Plex_Serif/)
-    expect(layout).toMatch(/variable:\s*['"]--font-serif['"]/)
+  it('loads IBM Plex Sans and applies the dark class on html', () => {
+    expect(layout).toMatch(/IBM_Plex_Sans/)
+    expect(layout).toMatch(/\bdark\b/)
   })
 
-  it('applies the serif variable class on the root html element', () => {
-    expect(layout).toMatch(/ibmPlexSerif\.variable/)
-  })
-
-  it('points --font-heading at var(--font-serif), not var(--font-sans)', () => {
-    expect(css).toMatch(/--font-heading:\s*var\(--font-serif\)/)
-    expect(css).not.toMatch(/--font-heading:\s*var\(--font-sans\)/)
+  it('points --font-heading at var(--font-sans)', () => {
+    expect(css).toMatch(/--font-heading:\s*var\(--font-sans\)/)
   })
 })
 
@@ -55,7 +50,6 @@ describe('Phase 1 — one canonical colour/radius token system', () => {
     const rootTokens = ['--paper:', '--paper-raised:', '--ink:', '--civic-accent:', '--status-positive:', '--status-negative:']
     for (const token of rootTokens) {
       const occurrences = css.split(token).length - 1
-      // exactly two: one in :root, one in .dark (which intentionally mirrors :root — no dark theme shipped this batch)
       expect(occurrences).toBe(2)
     }
   })

@@ -38,7 +38,7 @@ export function BottomNav() {
         <div className="flex items-center justify-around px-2 py-3">
           {PRIMARY_NAV.map(item => {
             const active = isPrimaryNavItemActive(item, pathname)
-            const color = active ? '#17231c' : 'var(--ink-muted)'
+            const color = active ? 'var(--ink)' : 'var(--ink-muted)'
             return (
               <Link
                 key={item.id}
@@ -59,8 +59,8 @@ export function BottomNav() {
             aria-expanded={moreOpen}
             onClick={() => setMoreOpen(open => !open)}
           >
-            <MoreHorizontal className="h-4.5 w-4.5" style={{ color: moreActive ? '#17231c' : 'var(--ink-muted)' }} />
-            <span className="text-[10px] font-semibold" style={{ color: moreActive ? '#17231c' : 'var(--ink-muted)' }}>
+            <MoreHorizontal className="h-4.5 w-4.5" style={{ color: moreActive ? 'var(--ink)' : 'var(--ink-muted)' }} />
+            <span className="text-[10px] font-semibold" style={{ color: moreActive ? 'var(--ink)' : 'var(--ink-muted)' }}>
               More
             </span>
           </button>

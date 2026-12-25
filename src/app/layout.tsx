@@ -10,6 +10,7 @@ import { CommandPalette } from '@/components/CommandPalette'
 import { OnboardingController } from '@/components/OnboardingModal'
 import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
+import { ObjectivesTracker } from '@/components/ObjectivesTracker'
 
 const ibmPlexSans = IBM_Plex_Sans({
   variable: '--font-sans',
@@ -42,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${ibmPlexSerif.variable} h-full antialiased`}
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${ibmPlexSerif.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
@@ -59,6 +60,7 @@ export default function RootLayout({
               <BottomNav />
               <CookieBanner />
               <OnboardingController />
+              <ObjectivesTracker />
             </TooltipProvider>
           </ToastProvider>
         </ThemeProvider>
