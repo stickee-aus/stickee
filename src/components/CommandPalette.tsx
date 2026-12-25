@@ -3,15 +3,11 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  Search, FileText, User, Trophy,
-  Landmark, X, Bell, Megaphone, Users,
-  Rss, ShieldAlert, HeartHandshake,
+  Search, FileText, User, Landmark, X, HeartHandshake,
 } from 'lucide-react'
 import { dashboardRows } from '@/lib/mock-market-data'
 import { MPs } from '@/lib/mock-data'
-import { FEED_POSTS } from '@/lib/mock-feed-data'
-import { MOCK_PROFILES } from '@/hooks/useFollows'
-import { PRIMARY_NAV, SECONDARY_NAV } from '@/lib/navigation'
+import { PRIMARY_NAV, MORE_NAV } from '@/lib/navigation'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -27,9 +23,6 @@ interface CommandItem {
 
 // ─── Static nav items ─────────────────────────────────────────────────────────
 
-// The five primary sections, sourced from the same shared config Navbar and
-// BottomNav use, so the palette can never drift to a different label or
-// destination for the same section (see src/lib/navigation.ts).
 const PRIMARY_NAV_ITEMS: CommandItem[] = PRIMARY_NAV.map(item => ({
   id: `nav-${item.id}`,
   label: item.label,
@@ -38,46 +31,15 @@ const PRIMARY_NAV_ITEMS: CommandItem[] = PRIMARY_NAV.map(item => ({
   group: 'Navigation',
 }))
 
-// Real destinations that aren't one of the five primary sections but are
-// still worth surfacing directly in search.
-const SECONDARY_NAV_ITEMS: CommandItem[] = [
-  { id: 'nav-feed',          label: 'Feed',          href: '/feed',          icon: Rss,       group: 'Navigation' },
-  { id: 'nav-parliament',    label: 'Parliament',    href: '/parliament',    icon: Landmark,  group: 'Navigation' },
-  { id: 'nav-campaigns',     label: 'Campaigns',     href: '/campaigns',     icon: Megaphone, group: 'Navigation' },
-  { id: 'nav-leaderboard',   label: 'Leaderboard',   href: '/leaderboard',   icon: Trophy,    group: 'Navigation' },
-  { id: 'nav-notifications', label: 'Notifications', href: '/notifications', icon: Bell,      group: 'Navigation' },
-  { id: 'nav-profile',       label: 'My Profile',    href: '/profile',       icon: User,      group: 'Navigation' },
-  ...SECONDARY_NAV.map(item => ({
-    id: `nav-${item.label.toLowerCase()}`,
-    label: item.label,
-    href: item.href,
-    icon: HeartHandshake,
-    group: 'Navigation',
-  })),
-]
-
-const NAV_ITEMS: CommandItem[] = [...PRIMARY_NAV_ITEMS, ...SECONDARY_NAV_ITEMS]
-
-// ─── Campaign items ───────────────────────────────────────────────────────────
-
-const CAMPAIGN_ITEMS: CommandItem[] = [
-  { id: 'camp-rent', label: 'Freeze Rent Increases Campaign', sublabel: '8,241 joined · 82% to goal', href: '/campaigns', icon: Megaphone, group: 'Campaigns', keywords: 'rent housing' },
-  { id: 'camp-bulk', label: 'Restore Bulk Billing Campaign', sublabel: '6,102 joined · 61% to goal', href: '/campaigns', icon: Megaphone, group: 'Campaigns', keywords: 'health medicare gp' },
-  { id: 'camp-wage', label: 'Living Wage Now Campaign', sublabel: '4,891 joined · 49% to goal', href: '/campaigns', icon: Megaphone, group: 'Campaigns', keywords: 'wages economy jobs' },
-  { id: 'camp-solar', label: 'Solar For Schools Campaign', sublabel: '3,210 joined · 32% to goal', href: '/campaigns', icon: Megaphone, group: 'Campaigns', keywords: 'climate energy future' },
-]
-
-// ─── Civic profiles ───────────────────────────────────────────────────────────
-
-const PROFILE_ITEMS: CommandItem[] = Object.values(MOCK_PROFILES).map(p => ({
-  id: `profile-${p.handle}`,
-  label: p.displayName,
-  sublabel: `@${p.handle} · ${p.electorate ?? ''}`,
-  href: `/u/${p.handle}`,
-  icon: Users,
-  group: 'Civic Voices',
-  keywords: p.topIssues?.join(' '),
+const MORE_NAV_ITEMS: CommandItem[] = MORE_NAV.map(item => ({
+  id: `more-${item.href}`,
+  label: item.label,
+  href: item.href,
+  icon: item.href === '/parliament' ? Landmark : item.href === '/donate' ? HeartHandshake : FileText,
+  group: 'More',
 }))
+
+const NAV_ITEMS: CommandItem[] = [...PRIMARY_NAV_ITEMS, ...MORE_NAV_ITEMS]
 
 // ─── Build searchable items ────────────────────────────────────────────────────
 
@@ -85,7 +47,7 @@ function buildItems(): CommandItem[] {
   const bills: CommandItem[] = dashboardRows.map(row => ({
     id: `bill-${row.id}`,
     label: row.title,
-    sublabel: `${row.probability}% · ${row.status}`,
+    sublabel: row.status,
     href: `/issue/${row.id}`,
     icon: FileText,
     group: 'Bills',
@@ -102,20 +64,7 @@ function buildItems(): CommandItem[] {
     keywords: `${mp.party} ${mp.electorate}`.toLowerCase(),
   }))
 
-  // Recent user posts
-  const posts: CommandItem[] = FEED_POSTS
-    .filter(p => p.type === 'user_post' || p.type === 'civic_alert')
-    .slice(0, 15)
-    .map(p => ({
-      id: `post-${p.id}`,
-      label: p.content.slice(0, 72) + (p.content.length > 72 ? '…' : ''),
-      sublabel: `${p.authorName} · ${p.type === 'civic_alert' ? 'Alert' : 'Post'}`,
-      href: `/feed?post=${p.id}`,
-      icon: p.type === 'civic_alert' ? ShieldAlert : Rss,
-      group: 'Feed',
-    }))
-
-  return [...NAV_ITEMS, ...bills, ...mps, ...CAMPAIGN_ITEMS, ...PROFILE_ITEMS, ...posts]
+  return [...NAV_ITEMS, ...bills, ...mps]
 }
 
 const ALL_ITEMS = buildItems()
@@ -222,7 +171,7 @@ export function CommandPalette() {
             value={query}
             onChange={e => { setQuery(e.target.value); setActiveIndex(0) }}
             onKeyDown={onKeyDown}
-            placeholder="Search bills, MPs, campaigns, profiles…"
+            placeholder="Search issues, representatives, pages…"
             aria-label="Search"
             className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
           />

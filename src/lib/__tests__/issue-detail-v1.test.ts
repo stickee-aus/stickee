@@ -90,9 +90,10 @@ describe('Issue detail — forecast section uses the canonical pipeline, no mock
     expect(getMarketEligibility(market).canStake).toBe(false)
   })
 
-  it('the page renders a real forecast summary, or the honest unavailable line — never fake activity metrics', () => {
+  it('the page no longer renders a Forecasts or staking section', () => {
     const source = read('src/app/issue/[id]/page.tsx')
-    expect(source).toContain('No verified forecast is linked to this issue yet.')
+    expect(source).not.toContain('title="Forecasts"')
+    expect(source).not.toContain('/predictions')
     expect(source).not.toContain('.participants')
     expect(source).not.toContain('.priceChange')
   })
@@ -178,12 +179,8 @@ describe('Issue detail — single-column investigative layout', () => {
     expect(source).not.toContain('lg:col-span')
   })
 
-  it('Simulator is demoted to Related, not shown directly under the header', () => {
-    const headerIdx = source.indexOf('<PageHeader')
-    const whatIsHappeningIdx = source.indexOf('What is happening?')
-    const simulateIdx = source.indexOf('<SimulateThisButton')
-    expect(whatIsHappeningIdx).toBeGreaterThan(headerIdx)
-    expect(simulateIdx).toBeGreaterThan(whatIsHappeningIdx)
+  it('does not render the Simulator on the issue page', () => {
+    expect(source).not.toContain('<SimulateThisButton')
     expect(source).not.toContain('RecentRehearsalsStrip')
   })
 
@@ -195,7 +192,7 @@ describe('Issue detail — single-column investigative layout', () => {
       'title="Evidence"',
       'title="What has government done?"',
       'title="Who is responsible?"',
-      'title="Forecasts"',
+      'title="How reps voted"',
       'title="How can I influence this?"',
       'title="Related"',
     ]
@@ -210,10 +207,10 @@ describe('Issue detail — single-column investigative layout', () => {
 describe('Issue detail — Related links are real, canonical routes', () => {
   const source = read('src/app/issue/[id]/page.tsx')
 
-  it('links to Government, People, and Forecasts', () => {
+  it('links to Parliament, Your reps, and Elections', () => {
     expect(source).toContain('href="/parliament"')
-    expect(source).toContain('href="/leaders"')
-    expect(source).toContain('href="/predictions"')
+    expect(source).toContain('href="/reps"')
+    expect(source).toContain('href="/elections"')
   })
 
   it('links back to the Issues list, not the homepage', () => {

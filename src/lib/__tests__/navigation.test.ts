@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { PRIMARY_NAV, SECONDARY_NAV, isPrimaryNavItemActive, activePrimaryNavId } from '@/lib/navigation'
+import { PRIMARY_NAV, MORE_NAV, SECONDARY_NAV, isPrimaryNavItemActive, activePrimaryNavId } from '@/lib/navigation'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(here, '../../..')
@@ -11,52 +11,47 @@ function read(relativePath: string) {
   return readFileSync(path.join(repoRoot, relativePath), 'utf8')
 }
 
-// Regression tests for PAGE_REFACTOR_BATCH_2_REPORT.md — navigation consistency
-// and terminology cleanup. Routes were not renamed in this batch; these tests
-// pin the approved public labels and the shared active-state logic so Navbar,
-// BottomNav and CommandPalette can't silently drift apart again.
-
-describe('Primary navigation — approved five labels, in order', () => {
-  it('has exactly Today, Issues, Government, Forecasts, People, in that order', () => {
+describe('Primary navigation — four public items, in order', () => {
+  it('has exactly Home, Your reps, Issues, Elections, in that order', () => {
     expect(PRIMARY_NAV.map(item => item.label)).toEqual([
-      'Today', 'Issues', 'Government', 'Forecasts', 'People',
+      'Home', 'Your reps', 'Issues', 'Elections',
     ])
   })
 
-  it('points each temporary destination at the correct legacy route', () => {
+  it('points each item at the public route', () => {
     const hrefById = Object.fromEntries(PRIMARY_NAV.map(item => [item.id, item.href]))
-    expect(hrefById.today).toBe('/')
+    expect(hrefById.home).toBe('/')
+    expect(hrefById.reps).toBe('/reps')
     expect(hrefById.issues).toBe('/issues')
-    expect(hrefById.government).toBe('/parliament')
-    expect(hrefById.forecasts).toBe('/predictions')
-    expect(hrefById.people).toBe('/leaders')
+    expect(hrefById.elections).toBe('/elections')
   })
 
-  it('Support is secondary, not one of the five primary items', () => {
-    expect(PRIMARY_NAV.some(item => item.label === 'Support')).toBe(false)
-    expect(SECONDARY_NAV.some(item => item.label === 'Support')).toBe(true)
+  it('keeps secondary pages under More, not in the primary four', () => {
+    expect(MORE_NAV.map(item => item.label)).toEqual([
+      'Parliament activity',
+      'Contact your rep',
+      'About & neutrality',
+      'Donate / Support',
+      'Account',
+    ])
+    expect(PRIMARY_NAV.some(item => item.label === 'Forecasts')).toBe(false)
     expect(SECONDARY_NAV.find(item => item.label === 'Support')?.href).toBe('/donate')
   })
 })
 
 describe('Active-state mapping', () => {
   const cases: [string, string | null][] = [
-    ['/', 'today'],
+    ['/', 'home'],
     ['/issues', 'issues'],
-    ['/issues/housing-affordability', 'issues'],
-    ['/issue/housing-affordability', 'issues'], // singular legacy detail route
-    ['/decisions', 'government'],
-    ['/decisions/anything', 'government'],
-    ['/government', 'government'],
-    ['/parliament', 'government'],
-    ['/parliament/bill-123', 'government'],
-    ['/predictions', 'forecasts'],
-    ['/predictions/some-market', 'forecasts'],
-    ['/leaders', 'people'],
-    ['/leaders/leader-123', 'people'],
-    ['/mp/mp-labor-1', 'people'],
+    ['/issue/housing-affordability', 'issues'],
+    ['/reps', 'reps'],
+    ['/leaders', 'reps'],
+    ['/mp/mp-labor-1', 'reps'],
+    ['/elections', 'elections'],
+    ['/parliament', null],
     ['/campaigns', null],
     ['/profile', null],
+    ['/predictions', null],
   ]
 
   for (const [pathname, expected] of cases) {
@@ -77,107 +72,39 @@ describe('Desktop, mobile and command palette share one navigation source', () =
   it('Navbar imports the shared config instead of defining its own array', () => {
     const source = read('src/components/Navbar.tsx')
     expect(source).toContain("from '@/lib/navigation'")
+    expect(source).toContain('MORE_NAV')
     expect(source).not.toMatch(/const PRIMARY_NAV\s*=\s*\[/)
   })
 
   it('BottomNav imports the shared config instead of defining its own array', () => {
     const source = read('src/components/BottomNav.tsx')
     expect(source).toContain("from '@/lib/navigation'")
-    expect(source).not.toMatch(/const NAV_ITEMS\s*:?\s*=?\s*\[\s*\{\s*href/)
-  })
-
-  it('BottomNav no longer uses the inconsistent Home/Decisions/Test labels', () => {
-    const source = read('src/components/BottomNav.tsx')
-    expect(source).not.toContain("label: 'Home'")
-    expect(source).not.toContain("label: 'Test'")
-    expect(source).not.toContain("label: 'Decisions'")
-    expect(source).not.toContain("label: 'Leaders'")
+    expect(source).toContain('MORE_NAV')
   })
 
   it('CommandPalette sources its primary section entries from the shared config', () => {
     const source = read('src/components/CommandPalette.tsx')
     expect(source).toContain("from '@/lib/navigation'")
     expect(source).toContain('PRIMARY_NAV.map')
-  })
-
-  it('CommandPalette no longer sends "Decisions" to the bare /government redirect', () => {
-    const source = read('src/components/CommandPalette.tsx')
-    expect(source).not.toContain("label: 'Decisions',       href: '/government'")
-  })
-})
-
-describe('Public page titles use the approved terminology', () => {
-  it('/predictions is publicly titled Forecasts', () => {
-    const source = read('src/app/predictions/layout.tsx')
-    expect(source).toContain('Forecasts — Stickee')
-    expect(source).not.toContain('Markets — Stickee')
-  })
-
-  it('/leaders is publicly titled People', () => {
-    const source = read('src/app/leaders/layout.tsx')
-    expect(source).toContain('People — Stickee')
-    expect(source).not.toContain("title: 'Leaders — Stickee'")
-  })
-
-  it('/decisions is publicly titled Government and links to Parliament', () => {
-    const source = read('src/app/decisions/layout.tsx')
-    expect(source).toContain('Government — Stickee')
-    const page = read('src/app/decisions/page.tsx')
-    expect(page).toContain('Government')
-    expect(page).toContain('/parliament')
-  })
-
-  it('/parliament identifies itself as part of Government', () => {
-    const source = read('src/app/parliament/page.tsx')
-    // Eyebrow standardised to the canonical "Australia · {Section}" pattern
-    // (STICKEE_V1_CROSS_PAGE_CONSISTENCY_REPORT.md) — was "Government ·
-    // Federal Parliament", a page-unique arrangement no other core page used.
-    expect(source).toContain('Australia · Government')
+    expect(source).toContain('MORE_NAV')
+    expect(source).not.toContain("href: '/feed'")
+    expect(source).not.toContain("href: '/leaderboard'")
+    expect(source).not.toContain("href: '/predictions'")
   })
 })
 
-describe('Homepage actions use the approved terminology', () => {
-  const source = read('src/app/page.tsx')
-
-  it('no longer labels the simulator action "Test an idea"', () => {
-    expect(source).not.toContain('Test an idea')
-    expect(source).toContain('Explore scenarios')
+describe('Public page titles use the current terminology', () => {
+  it('/reps is publicly titled Your reps', () => {
+    const source = read('src/app/reps/layout.tsx')
+    expect(source).toContain('Your reps — Stickee')
   })
 
-  it('no longer labels the decisions action ambiguously as just "See decisions"', () => {
-    expect(source).not.toContain("label: 'See decisions'")
-    expect(source).not.toContain("'See decisions'")
-    expect(source).toContain('Government')
-  })
-})
-
-describe('Contextual links use the approved terminology', () => {
-  it('the shared simulate-this button says "Explore scenarios", not "Simulate this"', () => {
-    const source = read('src/components/simulator/SimulateThisButton.tsx')
-    expect(source).not.toMatch(/return 'Simulate this/)
-    expect(source).toContain('Explore scenarios')
-  })
-
-  it('the /predictions market board publicly says Forecasts, not Markets', () => {
-    const source = read('src/components/PredictionsPageClient.tsx')
-    expect(source).not.toContain('Prediction Markets')
-    expect(source).not.toContain("label: 'All Markets'")
-    expect(source).toContain('Forecasts')
-  })
-
-  it('the issue-page market widget says Forecast, not Prediction Market', () => {
-    const source = read('src/components/PredictionMarketGrid.tsx')
-    expect(source).not.toContain('Prediction Market</h2>')
-  })
-
-  it('the community-leader detail page links back to People, not Leaders', () => {
-    const source = read('src/components/LeaderProfileDetail.tsx')
-    expect(source).not.toContain('← Leaders')
-    expect(source).toContain('← People')
-  })
-
-  it('/leaderboard header identifies itself under Forecasts', () => {
-    const source = read('src/app/leaderboard/page.tsx')
-    expect(source).toContain('Forecasts ·')
+  it('/elections is publicly titled Elections', () => {
+    const source = read('src/app/elections/page.tsx')
+    expect(source).toContain('Elections — Stickee')
+    expect(source).toContain('https://check.aec.gov.au/')
+    expect(source).toContain('https://www.aec.gov.au/Voting/How_to_vote/')
+    expect(source).toContain('https://electorate.aec.gov.au/')
+    expect(source).toContain('not affiliated with the Australian Electoral Commission')
   })
 })

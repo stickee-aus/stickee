@@ -38,18 +38,16 @@ function formatDate(iso: string) {
 
 function IssueRow({
   issue,
-  hasForecast,
   source,
 }: {
   issue: IssueWithStats
-  hasForecast: boolean
+  hasForecast?: boolean
   source: IssuesDataSource
 }) {
   const config = STATUS_CONFIG[issue.status]
 
   const metaParts: string[] = []
   if (source === 'database' && issue.updatedAt) metaParts.push(`Updated ${formatDate(issue.updatedAt)}`)
-  if (source === 'database' && hasForecast) metaParts.push('Forecast available')
 
   return (
     <RecordRow

@@ -1,15 +1,10 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Political Pulse — Stickee',
-  description: 'A chronological, sourced record of what changed in Australian civic life — Parliament votes, bill stages, and forecast resolutions.',
-  openGraph: {
-    title: 'Political Pulse — Stickee',
-    description: 'What changed across Australian civic life? A dated, sourced stream of real Parliament and bill-stage events.',
-    type: 'website',
-  },
+  title: 'Feed — Stickee',
+  robots: { index: false, follow: false },
 }
 
-export default function PoliticalPulseLayout({ children }: { children: React.ReactNode }) {
+export default function FeedLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }

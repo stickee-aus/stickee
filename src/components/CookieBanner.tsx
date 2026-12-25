@@ -50,7 +50,7 @@ export function CookieBanner() {
 
   return (
     <div
-      className="fixed bottom-0 inset-x-0 z-[60] border-t border-border bg-background md:bottom-0"
+      className="fixed bottom-16 inset-x-0 z-[60] border-t border-border bg-background md:bottom-0"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       role="dialog"
       aria-label="Cookie preferences"

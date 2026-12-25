@@ -150,9 +150,9 @@ export default function LeadersPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Australia · People"
-        title="People"
-        summary="Who represents Australians, what are they responsible for, and what have they actually done?"
+        eyebrow="Australia · Your reps"
+        title="Your reps"
+        summary="Who represents you, and who sits in the Australian Parliament?"
         metadata={{
           source: liveParliament?.source === 'tvfy'
             ? 'TheyVoteForYou live feed'

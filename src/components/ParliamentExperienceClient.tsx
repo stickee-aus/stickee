@@ -216,7 +216,7 @@ export function ParliamentExperienceClient({
         <SectionHeader title="Related" />
         <div className="flex flex-wrap gap-3">
           <LinkButton href="/issues" variant="outline">Full issue &amp; bill catalogue</LinkButton>
-          <LinkButton href="/leaders" variant="outline">All representatives</LinkButton>
+          <LinkButton href="/reps" variant="outline">Your reps</LinkButton>
         </div>
       </section>
 

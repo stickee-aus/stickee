@@ -1,5 +1,22 @@
 import { NextRequest } from 'next/server'
 import { ELECTORATE_MP_MAP } from '@/lib/mock-parliament-data'
+import { lookupPostcode, normalizePostcode } from '@/lib/postcode-lookup'
+
+function postcodeResponse(raw: unknown) {
+  const postcode = normalizePostcode(raw)
+  if (!postcode) {
+    return Response.json({ error: 'Enter a 4-digit Australian postcode.' }, { status: 400 })
+  }
+  const result = lookupPostcode(postcode)
+  if (!result) {
+    return Response.json({ error: 'Postcode not found in the AEC locality list.' }, { status: 404 })
+  }
+  return Response.json(result)
+}
+
+export async function GET(request: NextRequest) {
+  return postcodeResponse(request.nextUrl.searchParams.get('postcode'))
+}
 
 // Coarse state bounding boxes: [minLat, maxLat, minLng, maxLng]
 const STATE_BOUNDS: Record<string, [number, number, number, number]> = {
@@ -42,7 +59,12 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 })
   }
 
-  const { lat, lng } = body as Record<string, unknown>
+  const payload = body as Record<string, unknown>
+  if (payload.postcode !== undefined) {
+    return postcodeResponse(payload.postcode)
+  }
+
+  const { lat, lng } = payload
   if (typeof lat !== 'number' || typeof lng !== 'number') {
     return Response.json({ error: 'lat and lng required' }, { status: 400 })
   }

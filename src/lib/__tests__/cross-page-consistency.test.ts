@@ -46,7 +46,7 @@ describe('Every list/detail core page uses PageHeader with the canonical "Austra
     ['Issues', 'src/components/IssuesPageClient.tsx', 'Australia · Issues'],
     ['Government/Parliament', 'src/app/parliament/page.tsx', 'Australia · Government'],
     ['Forecasts', 'src/components/PredictionsPageClient.tsx', 'Australia · Forecasts'],
-    ['People', 'src/app/leaders/page.tsx', 'Australia · People'],
+    ['People', 'src/app/leaders/page.tsx', 'Australia · Your reps'],
     ['Political Pulse', 'src/components/PoliticalPulseClient.tsx', 'Australia · Civic record'],
   ]
 
@@ -229,11 +229,9 @@ describe('Today CTA truthfulness — no misleading "brief"/"personalise" promise
     expect(source).not.toContain('One useful weekly brief')
   })
 
-  it('both CTAs pointing at /onboarding use truthful "guide" framing instead', () => {
-    expect(source).toContain('How Stickee works')
-    expect(source).toContain('See how it works')
-    const onboardingLinks = (source.match(/href="\/onboarding"/g) ?? []).length
-    expect(onboardingLinks).toBe(2)
+  it('does not send the homepage through a multi-step onboarding guide', () => {
+    expect(source).not.toContain('href="/onboarding"')
+    expect(source).toContain('PostcodeForm')
   })
 })
 

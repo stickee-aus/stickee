@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/leaders', destination: '/reps', permanent: false },
+      { source: '/decisions', destination: '/parliament', permanent: false },
+      { source: '/predictions', destination: '/', permanent: false },
+      { source: '/simulator', destination: '/', permanent: false },
+      { source: '/leaderboard', destination: '/', permanent: false },
+      { source: '/impact', destination: '/', permanent: false },
+      { source: '/feed', destination: '/', permanent: false },
+    ]
+  },
 };
 
 export default nextConfig;

@@ -5,7 +5,6 @@ import { MPAvatar } from '@/components/MPAvatar'
 import { PageShell } from '@/components/ui/page-shell'
 import { MetadataLine } from '@/components/ui/metadata-line'
 import { ArrowLeft, ShieldQuestion, Users } from 'lucide-react'
-import { SimulateThisButton } from '@/components/simulator/SimulateThisButton'
 
 // A per-MP "Stickee Score" used to be shown here, described as reflecting
 // how consistently the MP votes with the majority. It has been removed: the
@@ -54,10 +53,10 @@ export default async function MPPage({
   return (
     <PageShell width="narrow">
       <Link
-        href="/leaders"
+        href="/reps"
         className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
       >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to People
+        <ArrowLeft className="h-3.5 w-3.5" /> Back to Your reps
       </Link>
 
       {/* Profile header */}
@@ -105,20 +104,6 @@ export default async function MPPage({
           portfolio — Stickee does not yet verify or display that role for individual MPs.
         </p>
       </section>
-
-      {/* Simulate this MP's stance */}
-      <div className="mb-6">
-        <SimulateThisButton
-          size="lg"
-          entity={{
-            type: 'leader',
-            id: mp.id,
-            title: `${mp.name} · ${mp.electorate}`,
-            summary: `${mp.party} MP. Rehearse ${mp.name}'s stance against the opposition and a compromise.`,
-          }}
-          label={`Rehearse ${mp.name}'s voting stance`}
-        />
-      </div>
 
       {/* Individual-voting-record score: not shown until it's real */}
       <section className="mb-6 rounded-[var(--radius)] border border-border bg-card p-5">
