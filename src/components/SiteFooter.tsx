@@ -10,7 +10,9 @@ export function SiteFooter() {
             How we stay neutral
           </Link>
         </p>
-        <p>Every public figure on Stickee should carry a source.</p>
+        <p>
+          Electorate boundaries © Commonwealth of Australia (Australian Electoral Commission).
+        </p>
       </div>
     </footer>
   )

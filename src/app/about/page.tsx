@@ -31,6 +31,16 @@ export default function AboutPage() {
             Official election administration belongs to the Australian Electoral Commission. Stickee is
             independent and not affiliated with the AEC.
           </p>
+          <p>
+            This product incorporates data that is © Commonwealth of Australia (Australian Electoral Commission).
+            The March 2025 federal electoral boundaries have been simplified for electorate lookup.
+            The Australian Electoral Commission has not evaluated the altered data and gives no warranty
+            about its accuracy, completeness, currency, or suitability.
+          </p>
+          <p>
+            Postcode and locality mapping uses the AEC locality list, licensed under CC BY 4.0 where that
+            licence applies to AEC website material.
+          </p>
         </div>
       </section>
     </PageShell>

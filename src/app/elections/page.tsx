@@ -67,8 +67,8 @@ export default function ElectionsPage() {
 
       <section className="mt-10 border-t border-border pt-6">
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Stickee is independent and not affiliated with the Australian Electoral Commission. For enrolment,
-          voting instructions, and electorate boundaries, use the AEC.
+          Stickee is independent and not affiliated with the Australian Electoral Commission. Enrolment and
+          voting instructions are administered by the AEC.
         </p>
       </section>
     </PageShell>

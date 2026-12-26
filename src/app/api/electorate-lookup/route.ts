@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
-import { ELECTORATE_MP_MAP } from '@/lib/mock-parliament-data'
 import { lookupPostcode, normalizePostcode } from '@/lib/postcode-lookup'
+import { lookupDivision } from '@/lib/division-lookup'
+import { geocodeAustralianAddress } from '@/lib/geocode-address'
 
 function postcodeResponse(raw: unknown) {
   const postcode = normalizePostcode(raw)
@@ -14,41 +15,21 @@ function postcodeResponse(raw: unknown) {
   return Response.json(result)
 }
 
-export async function GET(request: NextRequest) {
-  return postcodeResponse(request.nextUrl.searchParams.get('postcode'))
-}
-
-// Coarse state bounding boxes: [minLat, maxLat, minLng, maxLng]
-const STATE_BOUNDS: Record<string, [number, number, number, number]> = {
-  NSW: [-37.5, -28.0, 141.0, 153.7],
-  VIC: [-39.2, -33.9, 140.9, 150.0],
-  QLD: [-29.2, -10.0, 138.0, 153.7],
-  WA:  [-35.2, -13.7, 113.0, 129.5],
-  SA:  [-38.1, -25.9, 129.0, 141.1],
-  TAS: [-43.7, -39.5, 143.8, 148.6],
-  ACT: [-35.9, -35.1, 148.7, 149.4],
-  NT:  [-26.1, -10.9, 129.0, 138.1],
-}
-
-// Electorates grouped by state
-const ELECTORATES_BY_STATE: Record<string, string[]> = {
-  NSW: ['Grayndler', 'Barton', 'Watson', 'McMahon', 'Whitlam', 'Shortland', 'Hunter', 'Newcastle', 'Paterson', 'Dobell', 'Robertson', 'Macquarie', 'Eden-Monaro', 'Gilmore', 'Cunningham', 'Hughes', 'Macarthur', 'Werriwa', 'Reid', 'Chifley', 'Banks', 'Macnamara', 'Greenway', 'Blaxland', 'Parramatta', 'Sydney', 'Kingsford Smith', 'Bennelong', 'Richmond', 'Warringah', 'Wentworth', 'Mackellar', 'Bradfield', 'Calare'],
-  VIC: ['Maribyrnong', 'Scullin', 'Dunkley', 'Bendigo', 'Corangamite', 'Aston', 'Isaacs', 'Holt', 'Bruce', 'Chisholm', 'Macnamara', 'Kooyong', 'Deakin', 'Gorton', 'Cooper', 'Wills', 'Ballarat', 'Jagajaga', 'Gellibrand', 'McEwen', 'Menzies', 'Hotham', 'Lalor', 'Fraser', 'Corio'],
-  QLD: ['Moreton', 'Rankin', 'Griffith', 'Petrie', 'Bonner', 'Lilley', 'Brisbane', 'Dickson', 'Oxley', 'Blair', 'Forde', 'Leichhardt', 'Ryan'],
-  WA:  ['Cowan', 'Moore', 'Perth', 'Burt', 'Hasluck', 'Brand', 'Tangney', 'Swan', 'Fremantle', 'Bullwinkel', 'Pearce', 'Curtin'],
-  SA:  ['Spence', 'Hindmarsh', 'Sturt', 'Adelaide', 'Kingston', 'Boothby', 'Makin', 'Mayo'],
-  TAS: ['Franklin', 'Bass', 'Braddon', 'Lyons', 'Clark'],
-  ACT: ['Fenner', 'Canberra', 'Bean'],
-  NT:  ['Solomon', 'Lingiari'],
-}
-
-function detectState(lat: number, lng: number): string | null {
-  for (const [state, [minLat, maxLat, minLng, maxLng]] of Object.entries(STATE_BOUNDS)) {
-    if (lat >= minLat && lat <= maxLat && lng >= minLng && lng <= maxLng) {
-      return state
-    }
+function divisionResponse(lat: number, lng: number) {
+  const match = lookupDivision(lat, lng)
+  if (!match) {
+    return Response.json({ error: 'No federal electorate matched that location.' }, { status: 404 })
   }
-  return null
+  return Response.json({ ...match, lat, lng })
+}
+
+export async function GET(request: NextRequest) {
+  const lat = request.nextUrl.searchParams.get('lat')
+  const lng = request.nextUrl.searchParams.get('lng')
+  if (lat !== null && lng !== null) {
+    return divisionResponse(Number(lat), Number(lng))
+  }
+  return postcodeResponse(request.nextUrl.searchParams.get('postcode'))
 }
 
 export async function POST(request: NextRequest) {
@@ -60,28 +41,39 @@ export async function POST(request: NextRequest) {
   }
 
   const payload = body as Record<string, unknown>
-  if (payload.postcode !== undefined) {
+  if (payload.postcode !== undefined && payload.address === undefined && payload.lat === undefined) {
     return postcodeResponse(payload.postcode)
   }
 
-  const { lat, lng } = payload
+  if (typeof payload.address === 'string') {
+    const postcode = typeof payload.postcode === 'string' ? normalizePostcode(payload.postcode) : null
+    const geocoded = await geocodeAustralianAddress(payload.address, postcode)
+    if (!geocoded) {
+      return Response.json({ error: 'Stickee could not find that address.' }, { status: 404 })
+    }
+    const match = lookupDivision(geocoded.lat, geocoded.lng)
+    if (!match) {
+      return Response.json({ error: 'No federal electorate matched that address.' }, { status: 404 })
+    }
+    if (postcode) {
+      const locality = lookupPostcode(postcode)
+      if (locality && !locality.electorates.includes(match.electorate)) {
+        return Response.json({ error: 'That address did not match this postcode.' }, { status: 422 })
+      }
+    }
+    return Response.json({
+      ...match,
+      lat: geocoded.lat,
+      lng: geocoded.lng,
+      label: geocoded.label,
+      postcode: geocoded.postcode ?? postcode,
+    })
+  }
+
+  const lat = payload.lat
+  const lng = payload.lng
   if (typeof lat !== 'number' || typeof lng !== 'number') {
     return Response.json({ error: 'lat and lng required' }, { status: 400 })
   }
-
-  const state = detectState(lat, lng)
-  if (!state) {
-    return Response.json({ error: 'Location outside Australia' }, { status: 422 })
-  }
-
-  const stateElectorates = ELECTORATES_BY_STATE[state] ?? []
-  // Find the first electorate in this state that's in our known MP map
-  const known = stateElectorates.filter(e => ELECTORATE_MP_MAP[e])
-  if (known.length === 0) {
-    return Response.json({ error: 'No electorate found' }, { status: 404 })
-  }
-
-  // Return a deterministic electorate based on lat/lng (hash-based, not truly geographic)
-  const idx = Math.abs(Math.round(lat * 100 + lng * 100)) % known.length
-  return Response.json({ electorate: known[idx], state })
+  return divisionResponse(lat, lng)
 }

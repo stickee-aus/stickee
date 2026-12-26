@@ -81,11 +81,12 @@ describe('People page — representative-lookup requires confirmation when appro
   })
 })
 
-describe('FindYourRepresentative — approximate detection, never presented as verified', () => {
+describe('FindYourRepresentative — location lookup uses electoral boundaries', () => {
   const source = read('src/components/FindYourRepresentative.tsx')
 
-  it('labels automatic detection as approximate', () => {
-    expect(source).toMatch(/approximate/i)
+  it('offers location lookup and manual entry', () => {
+    expect(source).toContain('Use my location')
+    expect(source).toContain('Enter manually')
   })
 
   it('does not build or claim to perform address, electoral-roll, or Digital ID verification', () => {
@@ -96,9 +97,7 @@ describe('FindYourRepresentative — approximate detection, never presented as v
     expect(source).not.toMatch(/placeholder="[^"]*address/i)
   })
 
-  it('requires explicit confirmation before showing a resolved representative', () => {
-    expect(source).toContain('suggestedElectorate')
-    expect(source).toContain('onConfirmSuggested')
+  it('shows a representative only after an electorate is resolved', () => {
     expect(source).toMatch(/if \(!mp \|\| !electorate\)/)
   })
 

@@ -41,10 +41,10 @@ describe('First-visit interruptions', () => {
     expect(layout).not.toContain('PushPermissionBanner')
   })
 
-  it('onboarding is a single skippable postcode step', () => {
-    const source = read('src/components/OnboardingModal.tsx')
-    expect(source).toContain('Enter your postcode')
-    expect(source).toContain('Skip')
+  it('does not mount a duplicate postcode modal', () => {
+    const layout = read('src/app/layout.tsx')
+    expect(layout).not.toContain('OnboardingController')
+    expect(layout).not.toContain('OnboardingModal')
   })
 })
 

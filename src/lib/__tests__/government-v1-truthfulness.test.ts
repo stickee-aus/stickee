@@ -98,24 +98,18 @@ describe('MPActionStrip — truthful representative resolution', () => {
     expect(source).toMatch(/href=\{`\/mp\/\$\{mp\.id\}`\}/)
   })
 
-  it('never labels an unconfirmed location suggestion as the representative', () => {
-    expect(source).toContain('suggestedElectorate')
-    expect(source).toContain('not a precise electorate boundary match')
+  it('does not claim a location match before an electorate is resolved', () => {
     expect(source).toMatch(/if \(!mp \|\| !electorate\)/)
+    expect(source).not.toContain('not a precise electorate boundary match')
   })
 })
 
-describe('useElectorate — location detection requires explicit confirmation', () => {
+describe('useElectorate — location detection uses the boundary lookup', () => {
   const source = read('src/hooks/useElectorate.ts')
 
-  it('does not auto-commit a detected location as the electorate', () => {
-    expect(source).not.toMatch(/setElectorate\(detected\)/)
-  })
-
-  it('exposes a distinct suggestion + confirm/reject flow', () => {
-    expect(source).toContain('suggestedElectorate')
-    expect(source).toContain('confirmSuggestedElectorate')
-    expect(source).toContain('rejectSuggestedElectorate')
+  it('commits a boundary match from the electorate lookup API', () => {
+    expect(source).toContain('/api/electorate-lookup')
+    expect(source).toMatch(/setElectorate\(detected\)/)
   })
 })
 
