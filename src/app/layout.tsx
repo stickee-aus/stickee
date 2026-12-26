@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans, IBM_Plex_Mono, IBM_Plex_Serif } from 'next/font/google'
+import { Inter, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Navbar } from '@/components/Navbar'
@@ -11,22 +11,16 @@ import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ObjectivesTracker } from '@/components/ObjectivesTracker'
 
-const ibmPlexSans = IBM_Plex_Sans({
+const inter = Inter({
   variable: '--font-sans',
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
 })
 
 const ibmPlexMono = IBM_Plex_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
   weight: ['400', '500'],
-})
-
-const ibmPlexSerif = IBM_Plex_Serif({
-  variable: '--font-serif',
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -42,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${ibmPlexSerif.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
@@ -54,7 +48,7 @@ export default function RootLayout({
               </a>
               <Navbar />
               <CommandPalette />
-              <main id="main-content" tabIndex={-1} className="flex-1 pb-40 md:pb-16 focus:outline-none">{children}</main>
+              <main id="main-content" tabIndex={-1} className="flex-1 pb-44 md:pb-24 focus:outline-none">{children}</main>
               <SiteFooter />
               <BottomNav />
               <CookieBanner />

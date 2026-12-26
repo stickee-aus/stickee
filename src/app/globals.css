@@ -55,20 +55,20 @@
    intentionally mirrors `:root` rather than introducing a second palette;
    a real dark variant is a separate, not-yet-approved project. ────────── */
 :root {
-  /* Civic semantic tokens — dark fintech palette */
-  --paper: #0B1120;
-  --paper-raised: #151E32;
-  --ink: #F8FAFC;
-  --ink-muted: #CBD5E1;
-  --ink-faint: #94A3B8;
-  --line: #334155;
-  --line-strong: #475569;
-  --civic-accent: #4F46E5;
+  /* Civic semantic tokens — light Kalshi-style canvas */
+  --paper: #F8FAFC;
+  --paper-raised: #FFFFFF;
+  --ink: #0F172A;
+  --ink-muted: #4B5563;
+  --ink-faint: #64748B;
+  --line: #E5E7EB;
+  --line-strong: #D1D5DB;
+  --civic-accent: #067A52;
   --civic-accent-foreground: #ffffff;
-  --status-positive: #10B981;
-  --status-negative: #F43F5E;
-  --status-pending: #94A3B8;
-  --shadow-overlay: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  --status-positive: #047857;
+  --status-negative: #B42318;
+  --status-pending: #64748B;
+  --shadow-overlay: 0 12px 32px -8px rgba(15, 23, 42, 0.12);
   --motion-calm: color, background-color, border-color, opacity;
   --motion-duration: 170ms;
   --motion-easing: cubic-bezier(0.2, 0, 0, 1);
@@ -83,9 +83,9 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: #1E293B;
+  --secondary: #F1F5F9;
   --secondary-foreground: var(--ink);
-  --muted: #1E293B;
+  --muted: #F1F5F9;
   --muted-foreground: var(--ink-muted);
   --accent: var(--civic-accent);
   --accent-foreground: var(--civic-accent-foreground);
@@ -163,19 +163,19 @@
    any stray `.dark` class (or a future toggle) never falls back to the
    old trading-terminal palette. */
 .dark {
-  --paper: #0B1120;
-  --paper-raised: #151E32;
-  --ink: #F8FAFC;
-  --ink-muted: #CBD5E1;
-  --ink-faint: #94A3B8;
-  --line: #334155;
-  --line-strong: #475569;
-  --civic-accent: #4F46E5;
+  --paper: #F8FAFC;
+  --paper-raised: #FFFFFF;
+  --ink: #0F172A;
+  --ink-muted: #4B5563;
+  --ink-faint: #64748B;
+  --line: #E5E7EB;
+  --line-strong: #D1D5DB;
+  --civic-accent: #067A52;
   --civic-accent-foreground: #ffffff;
-  --status-positive: #10B981;
-  --status-negative: #F43F5E;
-  --status-pending: #94A3B8;
-  --shadow-overlay: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  --status-positive: #047857;
+  --status-negative: #B42318;
+  --status-pending: #64748B;
+  --shadow-overlay: 0 12px 32px -8px rgba(15, 23, 42, 0.12);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -185,9 +185,9 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: #1E293B;
+  --secondary: #F1F5F9;
   --secondary-foreground: var(--ink);
-  --muted: #1E293B;
+  --muted: #F1F5F9;
   --muted-foreground: var(--ink-muted);
   --accent: var(--civic-accent);
   --accent-foreground: var(--civic-accent-foreground);
