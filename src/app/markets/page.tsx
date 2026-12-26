@@ -44,24 +44,19 @@ function MarketCard({
   }
 
   return (
-    <article className="border-b border-border py-4">
+    <article className="flex h-full flex-col rounded-md border border-border bg-card p-4">
       <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>{market.category}</span>
-        <span>Sample · resolves {market.resolvesBy}</span>
+        <span>Sample · {market.resolvesBy}</span>
       </div>
-      <h2 className="mt-2 text-base font-semibold text-foreground">{market.question}</h2>
-      <div className="mt-3">
-        <div className="mb-1 flex justify-between text-xs font-medium">
-          <span className="tabular-nums text-[var(--status-positive)]">Yes {market.probability}%</span>
-          <span className="tabular-nums text-[var(--status-negative)]">No {100 - market.probability}%</span>
-        </div>
-        <div className="flex h-2 overflow-hidden rounded-md bg-muted">
-          <div className="bg-[var(--status-positive)]" style={{ width: `${market.probability}%` }} />
-          <div className="bg-[var(--status-negative)]" style={{ width: `${100 - market.probability}%` }} />
-        </div>
+      <h2 className="mt-2 text-base font-semibold leading-snug text-foreground">{market.question}</h2>
+      <p className="tabular-nums mt-3 text-3xl font-semibold text-foreground">{market.probability}%</p>
+      <div className="mt-2 flex h-1.5 overflow-hidden rounded-md bg-muted">
+        <div className="bg-[var(--status-positive)]" style={{ width: `${market.probability}%` }} />
+        <div className="bg-[var(--status-negative)]" style={{ width: `${100 - market.probability}%` }} />
       </div>
-      <p className="tabular-nums mt-3 text-xs text-muted-foreground">Sample pool {market.pool.toLocaleString('en-AU')} pts</p>
-      <p className="mt-2 text-sm text-muted-foreground">{market.resolution}</p>
+      <p className="tabular-nums mt-2 text-xs text-muted-foreground">Sample pool {market.pool.toLocaleString('en-AU')} pts</p>
+      <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{market.resolution}</p>
 
       <div className="mt-4 space-y-2">
         <label className="block text-sm text-foreground" htmlFor={`stake-${market.id}`}>Points</label>
@@ -83,14 +78,14 @@ function MarketCard({
           <button
             type="button"
             onClick={() => predict('yes')}
-            className="pressable min-h-11 rounded-md bg-[var(--status-positive)] text-sm font-semibold text-white"
+            className="pressable min-h-11 rounded-md bg-[#E6F8F1] text-sm font-semibold text-[#047857]"
           >
             Predict Yes
           </button>
           <button
             type="button"
             onClick={() => predict('no')}
-            className="pressable min-h-11 rounded-md bg-[var(--status-negative)] text-sm font-semibold text-white"
+            className="pressable min-h-11 rounded-md bg-[#FDECEC] text-sm font-semibold text-[#B42318]"
           >
             Predict No
           </button>
@@ -103,6 +98,9 @@ function MarketCard({
 export default function MarketsPage() {
   const { balance, positions, stake, hydrated } = usePlayWallet()
   const { complete } = useObjectives()
+  const categories = useMemo(() => ['All', ...new Set(PLAY_MARKETS.map(market => market.category))], [])
+  const [category, setCategory] = useState('All')
+  const visible = PLAY_MARKETS.filter(market => category === 'All' || market.category === category)
 
   const accuracy = useMemo(() => {
     if (positions.length === 0) return null
@@ -123,23 +121,34 @@ export default function MarketsPage() {
   }
 
   return (
-    <PageShell>
-      <div className="mb-5 border-b border-border pb-4">
+    <PageShell width="wide">
+      <div className="mb-5 rounded-md border border-border bg-card px-4 py-3">
         <p className="text-sm font-semibold text-foreground">Free Points Only — No Real Money</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Points have no cash value.
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">Points have no cash value.</p>
       </div>
 
-      <div className="mb-2 flex items-end justify-between gap-3">
+      <div className="mb-4 flex items-end justify-between gap-3">
         <h1 className="text-2xl font-semibold text-foreground">Markets</h1>
         <p className="text-right text-lg font-semibold text-foreground">
           <RollingNumber value={hydrated ? balance : null} suffix=" pts" />
         </p>
       </div>
 
-      <div>
-        {PLAY_MARKETS.map(market => (
+      <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
+        {categories.map(item => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setCategory(item)}
+            className={`min-h-9 shrink-0 rounded-md border px-3 text-sm ${category === item ? 'border-foreground bg-foreground text-background' : 'border-border bg-card text-foreground'}`}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {visible.map(market => (
           <MarketCard key={market.id} market={market} balance={balance} onStake={onStake} />
         ))}
       </div>

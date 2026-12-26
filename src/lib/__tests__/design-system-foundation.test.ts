@@ -29,13 +29,13 @@ const NEW_PRIMITIVES = [
   'src/components/ui/empty-state.tsx',
 ]
 
-describe('Dark theme heading font is sans-serif', () => {
+describe('Light theme heading font is sans-serif', () => {
   const layout = read('src/app/layout.tsx')
   const css = read('src/app/globals.css')
 
-  it('loads IBM Plex Sans and applies the dark class on html', () => {
-    expect(layout).toMatch(/IBM_Plex_Sans/)
-    expect(layout).toMatch(/\bdark\b/)
+  it('loads Inter and does not force a dark class on html', () => {
+    expect(layout).toMatch(/Inter/)
+    expect(layout).not.toMatch(/\bdark\b/)
   })
 
   it('points --font-heading at var(--font-sans)', () => {
@@ -56,6 +56,8 @@ describe('Phase 1 — one canonical colour/radius token system', () => {
 
   it('does not default to the old dark trading-terminal background', () => {
     expect(css).not.toMatch(/--background:\s*#0a0a0b/)
+    expect(css).not.toMatch(/--paper:\s*#0B1120/)
+    expect(css).toMatch(/--paper:\s*#F8FAFC/)
   })
 
   it('removes the off-palette Kalshi accent theme tokens', () => {

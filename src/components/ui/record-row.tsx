@@ -23,12 +23,12 @@ export function RecordRow({ label, summary, meta, value, status, href, className
   const content = (
     <div
       className={cn(
-        'transition-calm flex items-center justify-between gap-4 border-b border-border py-3 hover:bg-muted/60',
+        'transition-calm flex items-start justify-between gap-3 border-b border-border py-3 hover:bg-muted/60 sm:items-center sm:gap-4',
         className
       )}
     >
       <div className="min-w-0">
-        <p className="text-body-copy truncate font-medium text-foreground">{label}</p>
+        <p className="text-body-copy font-medium text-foreground">{label}</p>
         {summary && <p className="text-body-copy mt-0.5 line-clamp-2 text-muted-foreground">{summary}</p>}
         {meta && <p className="text-metadata mt-0.5 normal-case tracking-normal">{meta}</p>}
       </div>
