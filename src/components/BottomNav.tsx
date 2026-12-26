@@ -14,7 +14,7 @@ export function BottomNav() {
   return (
     <>
       {moreOpen && (
-        <div className="md:hidden fixed inset-x-0 bottom-16 z-50 border-t border-border bg-background px-4 py-3">
+        <div className="sheet-from-trigger md:hidden fixed inset-x-0 bottom-16 z-50 border-t border-border bg-background px-4 py-3">
           <p className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">More</p>
           <div className="flex flex-col">
             {MORE_NAV.map(item => (

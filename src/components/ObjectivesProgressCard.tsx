@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { OBJECTIVES } from '@/lib/objectives'
 import { useObjectives } from '@/hooks/useObjectives'
 import { usePlayWallet } from '@/hooks/usePlayWallet'
+import { RollingNumber } from '@/components/RollingNumber'
 
 export function ObjectivesProgressCard() {
   const { done, total, completed } = useObjectives()
@@ -16,9 +17,11 @@ export function ObjectivesProgressCard() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Objectives</p>
-          <h2 className="mt-1 text-lg font-semibold text-foreground">{done} of {total} complete</h2>
+          <h2 className="tabular-nums mt-1 text-lg font-semibold text-foreground">{done} of {total} complete</h2>
         </div>
-        <p className="min-w-16 text-right text-sm font-medium text-foreground">{hydrated ? `${balance} pts` : '—'}</p>
+        <p className="text-right text-sm font-medium text-foreground">
+          <RollingNumber value={hydrated ? balance : null} suffix=" pts" />
+        </p>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-md bg-muted">
         <div className="h-full bg-[var(--status-positive)]" style={{ width: `${pct}%` }} />

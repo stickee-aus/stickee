@@ -25,6 +25,7 @@ function savePrefs(prefs: Prefs) {
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const [adjusting, setAdjusting] = useState(false)
   const [prefs, setPrefs] = useState<Prefs>({ analytics: true, personalisation: true })
 
@@ -32,14 +33,19 @@ export function CookieBanner() {
     if (loadPrefs() === null) setVisible(true)
   }, [])
 
+  function dismiss() {
+    setLeaving(true)
+    window.setTimeout(() => setVisible(false), 180)
+  }
+
   function acceptAll() {
     savePrefs({ analytics: true, personalisation: true })
-    setVisible(false)
+    dismiss()
   }
 
   function saveAndClose() {
     savePrefs(prefs)
-    setVisible(false)
+    dismiss()
   }
 
   function toggle(key: keyof Prefs) {
@@ -50,7 +56,7 @@ export function CookieBanner() {
 
   return (
     <div
-      className="fixed bottom-[4.75rem] inset-x-0 z-[60] border-t border-border bg-background md:bottom-0"
+      className={`fixed bottom-[4.75rem] inset-x-0 z-[60] overflow-hidden border-t border-border bg-background md:bottom-0 ${leaving ? 'collapse-out' : ''}`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       role="dialog"
       aria-label="Cookie preferences"
