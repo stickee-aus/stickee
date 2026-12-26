@@ -24,9 +24,11 @@ describe('MP score misleading copy is not present', () => {
     expect(source).not.toContain('calculateStickeeScore')
   })
 
-  it('mp/[id]/page.tsx shows the neutral placeholder instead', () => {
+  it('mp/[id]/page.tsx shows Hansard-sourced voting analysis instead of a score', () => {
     const source = read('src/app/mp/[id]/page.tsx')
-    expect(source).toContain('Individual voting analysis is not yet available for this representative.')
+    expect(source).toContain('MpVotingRecord')
+    expect(source).toContain('Parliament of Australia Hansard (via OpenAustralia)')
+    expect(source).not.toContain('calculateStickeeScore')
   })
 
   it('MPVoteGrid no longer shows the "votes with majority" accuracy claim', () => {

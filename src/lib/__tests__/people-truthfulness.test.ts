@@ -118,9 +118,11 @@ describe('/mp/[id] — genuine MP identity is retained, fabricated records are n
     expect(source).toContain('mp.party')
   })
 
-  it('still shows the neutral score placeholder (not a fabricated score)', () => {
-    expect(source).toContain('Individual voting analysis is not yet available for this representative.')
+  it('renders voting analysis from the Hansard division record, not a fabricated score', () => {
+    expect(source).toContain('MpVotingRecord')
+    expect(source).toContain('Parliament of Australia Hansard (via OpenAustralia)')
     expect(source).not.toContain('calculateStickeeScore')
+    expect(source).not.toContain('getVotesForMP')
   })
 
   it('no longer renders the fabricated per-party "Voting History" list as this MP\'s real record', () => {
@@ -129,8 +131,10 @@ describe('/mp/[id] — genuine MP identity is retained, fabricated records are n
     expect(source).not.toContain('voteIcon[vote.vote]')
   })
 
-  it('shows a truthful placeholder for voting history instead of inventing one', () => {
-    expect(source).toContain('being verified against the real parliamentary record')
+  it('shows an honest empty state when an MP has no recorded divisions', () => {
+    const record = read('src/components/MpVotingRecord.tsx')
+    expect(record).toContain('No recorded House divisions for this MP in the 48th Parliament Hansard extract.')
+    expect(record).not.toContain('PARTY_VOTE_MAP')
   })
 })
 

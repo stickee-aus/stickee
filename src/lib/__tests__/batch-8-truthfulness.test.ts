@@ -111,9 +111,11 @@ describe('Fix 2 — fabricated politician scoring is not publicly rendered', () 
     expect(source).toContain('being verified')
   })
 
-  it('/mp/[id] still shows the truthful placeholder instead of a fabricated score (unchanged by this batch)', () => {
+  it('/mp/[id] sources voting analysis from the Hansard record, not a fabricated score', () => {
     const source = read('src/app/mp/[id]/page.tsx')
-    expect(source).toContain('Individual voting analysis is not yet available for this representative.')
+    expect(source).toContain('MpVotingRecord')
+    expect(source).not.toContain('calculateStickeeScore')
+    expect(source).not.toContain('getVotesForMP')
   })
 })
 

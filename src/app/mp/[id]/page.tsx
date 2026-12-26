@@ -5,7 +5,9 @@ import { MPAvatar } from '@/components/MPAvatar'
 import { getMpPortrait } from '@/lib/mp-portraits'
 import { PageShell } from '@/components/ui/page-shell'
 import { MetadataLine } from '@/components/ui/metadata-line'
-import { ArrowLeft, ShieldQuestion, Users } from 'lucide-react'
+import { ArrowLeft, Users } from 'lucide-react'
+import { MpVotingRecord } from '@/components/MpVotingRecord'
+import { analyseMpVotes, formatDivisionDate, votingProvenance } from '@/lib/mp-voting'
 
 // A per-MP "Stickee Score" used to be shown here, described as reflecting
 // how consistently the MP votes with the majority. It has been removed: the
@@ -16,17 +18,10 @@ import { ArrowLeft, ShieldQuestion, Users } from 'lucide-react'
 // legitimate replacement needs before this is reintroduced (behind
 // NEXT_PUBLIC_MP_SCORE_ENABLED).
 //
-// The "Voting History" list that used to sit below it had the same problem
-// one level down: getVotesForMP() assigns every MP of a party the same
-// yes/no/abstain vote on a handful of illustrative mock issues
-// (PARTY_VOTE_MAP in mock-data.ts) — not this MP's actual recorded division
-// votes — and rendered it as "(n recorded votes)" as if it were the real
-// Hansard record. Removed for the same reason, per
-// PEOPLE_TRUTHFULNESS_BATCH_REPORT.md. Real per-MP votes exist in the
-// member_votes/divisions tables (synced via /api/sync/divisions) but are
-// not yet wired to this page — the MP canonical-ID reconciliation this
-// requires is documented, not attempted, in
-// PEOPLE_V1_SIMPLIFICATION_REPORT.md's canonical-ID findings.
+// Voting analysis and voting history on this page are computed from the
+// committed 48th Parliament House division dataset in
+// src/data/mp-voting-records.json, parsed from OpenAustralia's Hansard XML.
+// Votes are never inferred from party membership.
 
 // Generic, role-based responsibility statement — never a claim about what
 // this specific MP does beyond their identity fields. No portfolio,
@@ -51,6 +46,8 @@ export default async function MPPage({
 
   const partyColor = PARTY_COLORS[mp.party] ?? '#999'
   const portrait = getMpPortrait(mp.id)
+  const voting = analyseMpVotes(mp.id, mp.party)
+  const hasRecordedVotes = Boolean(voting && voting.voted > 0)
 
   return (
     <PageShell width="narrow">
@@ -81,8 +78,17 @@ export default async function MPPage({
       </div>
 
       <MetadataLine
-        source="Static reference snapshot (mock-data.ts) — not yet live-synced to this profile"
-        verification="unverified"
+        source={
+          hasRecordedVotes
+            ? '48th Parliament House divisions · Parliament of Australia Hansard (via OpenAustralia)'
+            : '48th Parliament House divisions · Parliament of Australia Hansard (via OpenAustralia) · no recorded divisions for this MP'
+        }
+        publishedDate={
+          votingProvenance.from && votingProvenance.to
+            ? `${formatDivisionDate(votingProvenance.from)} – ${formatDivisionDate(votingProvenance.to)}`
+            : undefined
+        }
+        verification={hasRecordedVotes ? 'verified' : 'unverified'}
         className="mb-3"
       />
       {portrait && (
@@ -115,24 +121,7 @@ export default async function MPPage({
         </p>
       </section>
 
-      {/* Individual-voting-record score: not shown until it's real */}
-      <section className="mb-6 border-b border-border pb-5">
-        <div className="flex items-center gap-2">
-          <ShieldQuestion className="h-4 w-4 text-muted-foreground" />
-          <h2 className="font-semibold text-foreground">Individual voting analysis</h2>
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-          Individual voting analysis is not yet available for this representative.
-        </p>
-      </section>
-
-      {/* Voting history: not shown until it reflects this MP's real record */}
-      <section>
-        <h2 className="font-semibold text-foreground">Voting History</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Recorded votes for this MP are being verified against the real parliamentary record.
-        </p>
-      </section>
+      <MpVotingRecord mpId={mp.id} party={mp.party} />
     </PageShell>
   )
 }
