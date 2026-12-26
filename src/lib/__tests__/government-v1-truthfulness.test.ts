@@ -199,7 +199,7 @@ describe('ParliamentExperienceClient — duplicate bill catalogue removed', () =
   })
 
   it('links to People/leaders for the full representative directory', () => {
-    expect(source).toContain("href=\"/leaders\"")
+    expect(source).toContain("href=\"/reps\"")
   })
 
   it('uses shared Civic Design System primitives', () => {

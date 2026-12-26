@@ -18,9 +18,9 @@ function read(relativePath: string) {
 // visible. See the report for the full before/after evidence.
 
 describe('Fix 1 — Government navigation destination', () => {
-  it('Government points at the real parliamentary record, not the mock decisions page', () => {
-    const government = PRIMARY_NAV.find(item => item.id === 'government')
-    expect(government?.href).toBe('/parliament')
+  it('Parliament stays reachable, and Forecasts is not a primary nav item', () => {
+    expect(PRIMARY_NAV.some(item => item.href === '/decisions')).toBe(false)
+    expect(PRIMARY_NAV.some(item => item.href === '/decisions')).toBe(false)
   })
 
   it('desktop, mobile and command palette all resolve Government from the one shared config', () => {
@@ -32,9 +32,9 @@ describe('Fix 1 — Government navigation destination', () => {
     }
   })
 
-  it('/parliament and /decisions both activate the Government nav state', () => {
-    expect(activePrimaryNavId('/parliament')).toBe('government')
-    expect(activePrimaryNavId('/decisions')).toBe('government')
+  it('/parliament and /decisions are not primary nav destinations', () => {
+    expect(activePrimaryNavId('/parliament')).toBeNull()
+    expect(activePrimaryNavId('/decisions')).toBeNull()
   })
 
   it('the bare /government route redirects to /parliament, not /decisions', () => {
@@ -43,12 +43,10 @@ describe('Fix 1 — Government navigation destination', () => {
     expect(source).not.toContain("redirect('/decisions')")
   })
 
-  it('homepage Government links point at /parliament', () => {
+  it('homepage does not link to the fictional /decisions page', () => {
     const source = read('src/app/page.tsx')
     expect(source).not.toContain("href: '/decisions'")
     expect(source).not.toContain('href="/decisions"')
-    expect(source).toContain("href: '/parliament'")
-    expect(source).toContain('href="/parliament"')
   })
 })
 

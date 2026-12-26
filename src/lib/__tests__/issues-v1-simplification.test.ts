@@ -95,9 +95,9 @@ describe('Issues list — required content is present', () => {
     expect(source).toContain("label: 'Issues tracked'")
   })
 
-  it('renders one dominant "View issue" action per row', () => {
-    expect(source).toContain('View issue')
+  it('makes the whole issue row the link to the issue', () => {
     expect(source).toContain('href={`/issue/${issue.id}`}')
+    expect(source).not.toContain('View issue')
   })
 
   it('uses the shared RecordRow, UnderlineTabs, and EmptyState primitives', () => {
@@ -114,10 +114,10 @@ describe('Issues list — required content is present', () => {
     expect(source).not.toContain('rounded-full')
   })
 
-  it('labels demo/mock content honestly and gates the forecast link on real data', () => {
+  it('labels demo/mock content honestly and does not advertise forecasts', () => {
     expect(source).toContain("source === 'mock'")
-    expect(source).toContain('status="demo"')
-    expect(source).toContain("source === 'database' && hasForecast")
+    expect(source).toContain('Demo')
+    expect(source).not.toContain('Forecast available')
   })
 
   it('renders a truthful empty state, not a fabricated fallback list', () => {
@@ -199,8 +199,8 @@ describe('Issue detail — immediately visible fabricated content is gated on re
     expect(source).not.toContain('Voted No')
   })
 
-  it('only renders a real forecast summary for verified, real market data — using the canonical Forecasts mapper, not the old IssueMarket grid', () => {
-    expect(source).toContain('No verified forecast is linked to this issue yet.')
+  it('does not render a Forecasts section or the old IssueMarket grid', () => {
+    expect(source).not.toContain('title="Forecasts"')
     expect(source).not.toContain('PredictionMarketGrid')
   })
 

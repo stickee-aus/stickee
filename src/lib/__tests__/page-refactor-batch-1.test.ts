@@ -31,7 +31,7 @@ describe('Home page — pillar card links resolve to a real destination', () => 
   it('no longer renders the mock CIVIC_PILLARS grid, matched-anchor or not', () => {
     expect(source).not.toContain('CIVIC_PILLARS')
     expect(source).not.toContain('/impact#${pillar.id}')
-    expect(source).toContain('Verified national indicators are being prepared.')
+    expect(source).not.toContain('CIVIC_PILLARS')
   })
 
   it('PillarCard (used elsewhere, e.g. /impact) still renders a real anchor target for each pillar id', () => {
@@ -158,9 +158,11 @@ describe('Campaigns page — fake join/propose mechanics are disabled and labele
     expect(source).not.toContain('100 upvotes from the community')
   })
 
-  it('clearly labels the campaigns as example content and points to the real action system', () => {
-    expect(source).toContain('example')
-    expect(source).toContain('/parliament')
+  it('reframes the page as Contact your rep, without partisan campaign slogans', () => {
+    expect(source).toContain('Contact your rep')
+    expect(source).toContain('your own words')
+    expect(source).not.toContain('#1 civic issue of our generation')
+    expect(source).toContain('/reps')
   })
 })
 

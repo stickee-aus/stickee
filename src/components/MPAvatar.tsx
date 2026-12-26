@@ -1,33 +1,47 @@
 'use client'
 
+import { useState } from 'react'
+import { getMpPortrait } from '@/lib/mp-portraits'
+
 interface MPAvatarProps {
   id: string
   name: string
   partyColor: string
+  size?: number
 }
 
 function getInitials(name: string) {
-  return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
+  return name.split(' ').filter(Boolean).map(part => part[0]).join('').slice(0, 2).toUpperCase()
 }
 
-export function MPAvatar({ id, name, partyColor }: MPAvatarProps) {
+export function MPAvatar({ id, name, partyColor, size = 64 }: MPAvatarProps) {
+  const portrait = getMpPortrait(id)
+  const [failed, setFailed] = useState(false)
+  const showPhoto = Boolean(portrait?.url) && !failed
+
   return (
-    <div className="relative h-16 w-16 shrink-0">
+    <div
+      className="relative shrink-0 overflow-hidden rounded-md border border-border bg-card"
+      style={{ width: size, height: size }}
+    >
       <div
-        className="absolute inset-0 flex items-center justify-center rounded-2xl text-xl font-bold text-white shadow-sm"
-        style={{ backgroundColor: partyColor }}
+        className="absolute inset-0 flex items-center justify-center font-semibold text-white"
+        style={{ backgroundColor: partyColor, fontSize: Math.max(11, Math.round(size * 0.32)) }}
+        aria-hidden={showPhoto}
       >
         {getInitials(name)}
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`https://i.pravatar.cc/128?u=${id}`}
-        alt={name}
-        width={64}
-        height={64}
-        className="absolute inset-0 h-16 w-16 rounded-2xl object-cover shadow-sm"
-        onError={e => { e.currentTarget.style.display = 'none' }}
-      />
+      {showPhoto && portrait && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={portrait.url}
+          alt={`Portrait of ${name}`}
+          width={size}
+          height={size}
+          className="absolute inset-0 h-full w-full object-cover object-top"
+          onError={() => setFailed(true)}
+        />
+      )}
     </div>
   )
 }

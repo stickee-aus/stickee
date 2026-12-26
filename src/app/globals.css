@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-serif);
+  --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -55,20 +55,20 @@
    intentionally mirrors `:root` rather than introducing a second palette;
    a real dark variant is a separate, not-yet-approved project. ────────── */
 :root {
-  /* Civic semantic tokens */
-  --paper: #f7f7f4;
-  --paper-raised: #ffffff;
-  --ink: #15171b;
-  --ink-muted: #52555c;
-  --ink-faint: #8b8e94;
-  --line: #e1e3e7;
-  --line-strong: #c7cacf;
-  --civic-accent: #2e3a8c;
+  /* Civic semantic tokens — dark fintech palette */
+  --paper: #0B1120;
+  --paper-raised: #151E32;
+  --ink: #F8FAFC;
+  --ink-muted: #CBD5E1;
+  --ink-faint: #94A3B8;
+  --line: #334155;
+  --line-strong: #475569;
+  --civic-accent: #4F46E5;
   --civic-accent-foreground: #ffffff;
-  --status-positive: #1f6c4a;
-  --status-negative: #8a2a2a;
-  --status-pending: #52555c;
-  --shadow-overlay: 0 12px 32px -8px rgba(15, 17, 26, 0.18);
+  --status-positive: #10B981;
+  --status-negative: #F43F5E;
+  --status-pending: #94A3B8;
+  --shadow-overlay: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
   --motion-calm: color, background-color, border-color, opacity;
   --motion-duration: 170ms;
   --motion-easing: cubic-bezier(0.2, 0, 0, 1);
@@ -83,9 +83,9 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: #edede9;
+  --secondary: #1E293B;
   --secondary-foreground: var(--ink);
-  --muted: #efefec;
+  --muted: #1E293B;
   --muted-foreground: var(--ink-muted);
   --accent: var(--civic-accent);
   --accent-foreground: var(--civic-accent-foreground);
@@ -134,8 +134,8 @@
   --layout-measure: 32rem;                  /* ≈60–70 characters of lead copy */
   --control-height: 2.75rem;                /* 44px minimum touch target */
   --section-gap: var(--space-9);            /* 64px between homepage sections */
-  --hero-pad-top: var(--space-9);
-  --hero-pad-bottom: var(--space-9);
+  --hero-pad-top: var(--space-6);
+  --hero-pad-bottom: var(--space-6);
   --card-pad: var(--space-5);               /* 24px */
   --card-gap: var(--space-4);               /* 16px */
 }
@@ -144,8 +144,8 @@
   :root {
     --layout-gutter: var(--space-6);        /* 32px */
     --section-gap: var(--space-10);         /* 80px */
-    --hero-pad-top: var(--space-11);        /* 96px */
-    --hero-pad-bottom: var(--space-11);
+    --hero-pad-top: var(--space-8);         /* 48px */
+    --hero-pad-bottom: var(--space-8);
     --card-gap: var(--space-5);             /* 24px */
   }
 }
@@ -154,8 +154,8 @@
   :root {
     --layout-gutter: var(--space-8);        /* 48px */
     --section-gap: var(--space-11);         /* 96px */
-    --hero-pad-top: var(--space-12);        /* 128px */
-    --hero-pad-bottom: var(--space-11);     /* 96px */
+    --hero-pad-top: var(--space-9);         /* 64px */
+    --hero-pad-bottom: var(--space-8);      /* 48px */
   }
 }
 
@@ -163,19 +163,19 @@
    any stray `.dark` class (or a future toggle) never falls back to the
    old trading-terminal palette. */
 .dark {
-  --paper: #f7f7f4;
-  --paper-raised: #ffffff;
-  --ink: #15171b;
-  --ink-muted: #52555c;
-  --ink-faint: #8b8e94;
-  --line: #e1e3e7;
-  --line-strong: #c7cacf;
-  --civic-accent: #2e3a8c;
+  --paper: #0B1120;
+  --paper-raised: #151E32;
+  --ink: #F8FAFC;
+  --ink-muted: #CBD5E1;
+  --ink-faint: #94A3B8;
+  --line: #334155;
+  --line-strong: #475569;
+  --civic-accent: #4F46E5;
   --civic-accent-foreground: #ffffff;
-  --status-positive: #1f6c4a;
-  --status-negative: #8a2a2a;
-  --status-pending: #52555c;
-  --shadow-overlay: 0 12px 32px -8px rgba(15, 17, 26, 0.18);
+  --status-positive: #10B981;
+  --status-negative: #F43F5E;
+  --status-pending: #94A3B8;
+  --shadow-overlay: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -185,9 +185,9 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: #edede9;
+  --secondary: #1E293B;
   --secondary-foreground: var(--ink);
-  --muted: #efefec;
+  --muted: #1E293B;
   --muted-foreground: var(--ink-muted);
   --accent: var(--civic-accent);
   --accent-foreground: var(--civic-accent-foreground);

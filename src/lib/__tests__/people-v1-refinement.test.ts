@@ -100,7 +100,8 @@ describe('Profile-link safety — exact "Profile not yet available" phrasing', (
     const source = read('src/app/leaders/page.tsx')
     expect(source).toContain('Profile not yet available')
     // The status branch must not also carry an href on the same row.
-    expect(source).toMatch(/href=\{resolvable \? `\/mp\/\$\{mp\.id\}` : undefined\}/)
+    expect(source).toContain('href={`/mp/${mp.id}`}')
+    expect(source).toMatch(/resolvable \? \([\s\S]*href=\{`\/mp\/\$\{mp\.id\}`\}/)
   })
 })
 

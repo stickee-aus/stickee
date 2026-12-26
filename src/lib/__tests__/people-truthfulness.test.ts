@@ -137,7 +137,8 @@ describe('/mp/[id] — genuine MP identity is retained, fabricated records are n
 describe('Representative directory links to the canonical MP route', () => {
   it('/leaders MP rows link to /mp/[id] when the id is resolvable, not a dead-end click handler only (see PEOPLE_V1_SIMPLIFICATION_REPORT.md for why unresolvable ids are guarded instead)', () => {
     const source = read('src/app/leaders/page.tsx')
-    expect(source).toContain('href={resolvable ? `/mp/${mp.id}` : undefined}')
+    expect(source).toContain('href={`/mp/${mp.id}`}')
+    expect(source).toContain('isResolvableProfileId')
   })
 
   it('the canonical MP detail route is /mp/[id] (not /people/[id], which does not exist)', () => {

@@ -6,21 +6,12 @@ import { PageShell } from '@/components/ui/page-shell'
 import { PageHeader } from '@/components/ui/page-header'
 import { SectionHeader } from '@/components/ui/section-header'
 import { RecordRow } from '@/components/ui/record-row'
-import { StatusLabel, type Status } from '@/components/ui/status-label'
+import { StatusLabel } from '@/components/ui/status-label'
 import { EvidenceBlock } from '@/components/ui/evidence-block'
 import { LinkButton } from '@/components/LinkButton'
 import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react'
-import { SimulateThisButton } from '@/components/simulator/SimulateThisButton'
-import { CATEGORY_LABELS } from '@/components/MarketCard'
-import { getMarketEligibility } from '@/lib/market-eligibility'
 import { getIssueResponsibilityGraph, selectVerifiedEntries, type IssueResponsibilityGraph } from '@/lib/responsibility-db'
 import { IssueResponsibilitySection } from '@/components/IssueResponsibilitySection'
-
-const STATUS_MAP: Record<string, Status> = {
-  active: 'active',
-  passed: 'passed',
-  rejected: 'voided',
-}
 
 const STATUS_TEXT: Record<string, string> = {
   active: 'Active',
@@ -33,13 +24,11 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
   const data = await getIssueDetailData(id)
   if (!data) notFound()
 
-  const { issue, market, source } = data
+  const { issue, source } = data
   const isVerified = source === 'database'
 
   const { issues: allIssues } = await getIssuesPageData()
   const relatedIssues = allIssues.filter(other => other.id !== id).slice(0, 3)
-
-  const marketEligibility = market ? getMarketEligibility(market) : null
 
   // Only ever queried when the Issue record itself is real/DB-sourced — the
   // Responsibility Engine's own FK (issue_portfolios.issue_id → issues.id)
@@ -84,7 +73,7 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
         title={issue.title}
         summary={issue.summary}
         metadata={{ verification: isVerified ? 'verified' : 'demo' }}
-        actions={<StatusLabel status={STATUS_MAP[issue.status] ?? 'unavailable'} label={STATUS_TEXT[issue.status]} />}
+        actions={<span className="text-sm text-muted-foreground">{STATUS_TEXT[issue.status] ?? 'Unavailable'}</span>}
       />
 
       {/* 2. What is happening? */}
@@ -194,7 +183,7 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
             </p>
           )}
 
-          <div className="rounded-[var(--radius)] border border-dashed border-border p-4">
+          <div className="border-t border-border pt-4">
             <p className="text-micro-label mb-2">General civics — not specific to this issue</p>
             <p className="mb-2 text-sm font-medium text-foreground">How responsibility usually works</p>
             <ul className="space-y-1.5 text-sm text-muted-foreground leading-relaxed list-disc pl-4">
@@ -207,38 +196,16 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
         </div>
       </section>
 
-      {/* 8. Forecasts */}
+      {/* 8. How reps voted */}
       <section className="mt-8">
-        <SectionHeader title="Forecasts" />
-        <div className="mt-4">
-          {market && marketEligibility ? (
-            <RecordRow
-              label={market.question}
-              meta={[
-                CATEGORY_LABELS[market.category] ?? market.category,
-                `Resolves ${market.resolvesBy}`,
-                marketEligibility.isResolved && market.resolutionSource ? `Resolution source: ${market.resolutionSource}` : null,
-              ].filter(Boolean).join(' · ')}
-              value={`${market.probability}%`}
-              status={
-                <div className="flex flex-col items-end gap-2">
-                  <StatusLabel
-                    status={marketEligibility.isDemo ? 'demo' : marketEligibility.isVoided ? 'voided' : marketEligibility.isResolved ? 'resolved' : 'active'}
-                    label={marketEligibility.isResolvedYes ? 'Resolved Yes' : marketEligibility.isResolvedNo ? 'Resolved No' : undefined}
-                  />
-                  <Link href="/predictions" className="text-micro-label text-muted-foreground hover:text-foreground">
-                    View forecast →
-                  </Link>
-                </div>
-              }
-            />
-          ) : (
-            <p className="text-body-copy text-muted-foreground">No verified forecast is linked to this issue yet.</p>
-          )}
-        </div>
+        <SectionHeader title="How reps voted" />
+        <p className="mt-4 text-body-copy text-muted-foreground leading-relaxed">
+          A sourced record of how each representative voted on this issue is not yet available.
+          Stickee will show those votes here once they can be tied to a parliamentary source.
+        </p>
       </section>
 
-      {/* 9. How can I influence this? */}
+      {/* 9. Contact your representative */}
       <section className="mt-8 rounded-[var(--radius)] border border-border p-5">
         <SectionHeader title="How can I influence this?" />
         <div className="mt-4 space-y-4">
@@ -256,12 +223,6 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
             <LinkButton href="/parliament" variant="outline" size="sm">View parliamentary activity</LinkButton>
           </div>
 
-          {market && marketEligibility?.canStake && (
-            <div>
-              <p className="mb-1 text-sm font-medium text-foreground">Share your view on the outcome</p>
-              <LinkButton href="/predictions" variant="outline" size="sm">Participate in the forecast</LinkButton>
-            </div>
-          )}
         </div>
       </section>
 
@@ -270,9 +231,9 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
         <SectionHeader title="Related" />
         <div className="mt-4 space-y-4">
           <div className="flex flex-wrap gap-2">
-            <LinkButton href="/parliament" variant="outline" size="sm">Government</LinkButton>
-            <LinkButton href="/leaders" variant="outline" size="sm">People</LinkButton>
-            <LinkButton href="/predictions" variant="outline" size="sm">Forecasts</LinkButton>
+            <LinkButton href="/parliament" variant="outline" size="sm">Parliament activity</LinkButton>
+            <LinkButton href="/reps" variant="outline" size="sm">Your reps</LinkButton>
+            <LinkButton href="/elections" variant="outline" size="sm">Elections</LinkButton>
           </div>
 
           {relatedIssues.length > 0 && (
@@ -283,18 +244,6 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
               ))}
             </div>
           )}
-
-          <div>
-            <SimulateThisButton
-              size="sm"
-              entity={{
-                type: 'issue',
-                id: issue.id,
-                title: issue.title,
-                summary: issue.summary,
-              }}
-            />
-          </div>
         </div>
       </section>
     </PageShell>

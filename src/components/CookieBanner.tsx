@@ -29,7 +29,18 @@ export function CookieBanner() {
   const [prefs, setPrefs] = useState<Prefs>({ analytics: true, personalisation: true })
 
   useEffect(() => {
-    if (loadPrefs() === null) setVisible(true)
+    function maybeShow() {
+      if (loadPrefs() !== null) return
+      try {
+        if (!localStorage.getItem('stickee:onboarding-complete')) return
+      } catch {
+        /* show the notice if storage is unavailable */
+      }
+      setVisible(true)
+    }
+    maybeShow()
+    window.addEventListener('stickee:onboarding-complete', maybeShow)
+    return () => window.removeEventListener('stickee:onboarding-complete', maybeShow)
   }, [])
 
   function acceptAll() {
@@ -50,7 +61,7 @@ export function CookieBanner() {
 
   return (
     <div
-      className="fixed bottom-0 inset-x-0 z-[60] border-t border-border bg-background md:bottom-0"
+      className="fixed bottom-[4.75rem] inset-x-0 z-[60] border-t border-border bg-background md:bottom-0"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       role="dialog"
       aria-label="Cookie preferences"
@@ -149,26 +160,24 @@ export function CookieBanner() {
           </div>
         </div>
       ) : (
-        <div className="mx-auto max-w-5xl px-6 py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[10px] leading-relaxed text-muted-foreground max-w-xl">
-            Stickee uses cookies for essential functionality, analytics, and personalisation.
-            You can adjust which categories are active.
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
+          <p className="text-xs leading-snug text-muted-foreground">
+            Cookies for essential use, analytics, and personalisation.
           </p>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setAdjusting(true)}
-              className="h-9 px-4 font-mono text-[10px] uppercase tracking-widest border border-border text-muted-foreground hover:text-foreground transition-colors"
+              className="h-9 px-3 text-xs border border-border text-muted-foreground"
             >
               Adjust
             </button>
             <button
               type="button"
               onClick={acceptAll}
-              className="h-9 px-4 font-mono text-[10px] uppercase tracking-widest transition-opacity"
-              style={{ background: '#e8e8e6', color: '#0a0a0b' }}
+              className="h-9 px-3 text-xs font-semibold bg-[var(--civic-accent)] text-white"
             >
-              Accept all
+              Accept
             </button>
           </div>
         </div>

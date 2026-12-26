@@ -123,7 +123,7 @@ function ElectoratePrompt({
             className="flex-1 flex items-center justify-center gap-1.5 border border-border px-3 py-2 text-xs uppercase tracking-widest text-foreground hover:opacity-70 transition-calm disabled:opacity-50"
           >
             <MapPin size={10} />
-            {detectState === 'detecting' ? 'Detecting…' : 'Detect (approximate)'}
+            {detectState === 'detecting' ? 'Detecting…' : 'Detect location'}
           </button>
           <button
             onClick={() => setManualMode(true)}
@@ -184,7 +184,7 @@ export function MPActionStrip({
   return (
     <div className="border border-border overflow-hidden">
       {/* MP header */}
-      <div className="px-4 py-3 border-b border-border border-l-2" style={{ borderLeftColor: partyColor }}>
+      <div className="border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
           <div
             className="h-9 w-9 flex items-center justify-center text-[11px] font-medium shrink-0"

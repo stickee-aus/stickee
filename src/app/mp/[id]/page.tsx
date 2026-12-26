@@ -2,10 +2,10 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { MPIndex, PARTY_COLORS } from '@/lib/mock-data'
 import { MPAvatar } from '@/components/MPAvatar'
+import { getMpPortrait } from '@/lib/mp-portraits'
 import { PageShell } from '@/components/ui/page-shell'
 import { MetadataLine } from '@/components/ui/metadata-line'
 import { ArrowLeft, ShieldQuestion, Users } from 'lucide-react'
-import { SimulateThisButton } from '@/components/simulator/SimulateThisButton'
 
 // A per-MP "Stickee Score" used to be shown here, described as reflecting
 // how consistently the MP votes with the majority. It has been removed: the
@@ -50,14 +50,15 @@ export default async function MPPage({
   if (!mp) notFound()
 
   const partyColor = PARTY_COLORS[mp.party] ?? '#999'
+  const portrait = getMpPortrait(mp.id)
 
   return (
     <PageShell width="narrow">
       <Link
-        href="/leaders"
+        href="/reps"
         className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
       >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to People
+        <ArrowLeft className="h-3.5 w-3.5" /> Back to Your reps
       </Link>
 
       {/* Profile header */}
@@ -82,11 +83,19 @@ export default async function MPPage({
       <MetadataLine
         source="Static reference snapshot (mock-data.ts) — not yet live-synced to this profile"
         verification="unverified"
-        className="mb-8"
+        className="mb-3"
       />
+      {portrait && (
+        <p className="mb-8 text-xs text-muted-foreground">
+          Portrait:{' '}
+          <a href={portrait.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+            {portrait.source}
+          </a>
+        </p>
+      )}
 
       {/* What this MP can and cannot do — generic, role-based, not a per-MP claim */}
-      <section className="mb-6 rounded-[var(--radius)] border border-border bg-card p-5">
+      <section className="mb-6 border-b border-border pb-5">
         <div className="flex items-center gap-2 mb-3">
           <Users className="h-4 w-4 text-muted-foreground" />
           <h2 className="font-semibold text-foreground">What a Federal MP can and cannot do</h2>
@@ -106,22 +115,8 @@ export default async function MPPage({
         </p>
       </section>
 
-      {/* Simulate this MP's stance */}
-      <div className="mb-6">
-        <SimulateThisButton
-          size="lg"
-          entity={{
-            type: 'leader',
-            id: mp.id,
-            title: `${mp.name} · ${mp.electorate}`,
-            summary: `${mp.party} MP. Rehearse ${mp.name}'s stance against the opposition and a compromise.`,
-          }}
-          label={`Rehearse ${mp.name}'s voting stance`}
-        />
-      </div>
-
       {/* Individual-voting-record score: not shown until it's real */}
-      <section className="mb-6 rounded-[var(--radius)] border border-border bg-card p-5">
+      <section className="mb-6 border-b border-border pb-5">
         <div className="flex items-center gap-2">
           <ShieldQuestion className="h-4 w-4 text-muted-foreground" />
           <h2 className="font-semibold text-foreground">Individual voting analysis</h2>
@@ -132,13 +127,11 @@ export default async function MPPage({
       </section>
 
       {/* Voting history: not shown until it reflects this MP's real record */}
-      <section className="rounded-[var(--radius)] border border-border bg-card overflow-hidden">
-        <div className="border-b border-border px-5 py-4">
-          <h2 className="font-semibold text-foreground">Voting History</h2>
-        </div>
-        <div className="px-5 py-8 text-center text-sm text-muted-foreground">
+      <section>
+        <h2 className="font-semibold text-foreground">Voting History</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
           Recorded votes for this MP are being verified against the real parliamentary record.
-        </div>
+        </p>
       </section>
     </PageShell>
   )

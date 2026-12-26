@@ -50,11 +50,9 @@ describe('accessibility regressions', () => {
     expect(contrast(token('status-positive'), token('paper'))).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('homepage section links have at least 44px tap height', () => {
-    const page = src('src/app/page.tsx')
-    const links = page.match(/<Link href="\/(parliament|predictions)" className="[^"]*"/g) ?? []
-    expect(links.length).toBeGreaterThanOrEqual(3)
-    for (const l of links) expect(l).toMatch(/min-h-11/)
+  it('homepage postcode submit meets the 44px control height', () => {
+    const form = src('src/components/PostcodeForm.tsx')
+    expect(form).toContain('h-(--control-height)')
   })
 
   it('onboarding modal is a light-surface dialog', () => {

@@ -8,9 +8,9 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { ToastProvider } from '@/components/ui/toast'
 import { CommandPalette } from '@/components/CommandPalette'
 import { OnboardingController } from '@/components/OnboardingModal'
-import { DailyBonusBanner } from '@/components/DailyBonusBanner'
-import { PushPermissionBanner } from '@/components/PushPermissionBanner'
 import { CookieBanner } from '@/components/CookieBanner'
+import { SiteFooter } from '@/components/SiteFooter'
+import { ObjectivesTracker } from '@/components/ObjectivesTracker'
 
 const ibmPlexSans = IBM_Plex_Sans({
   variable: '--font-sans',
@@ -32,7 +32,7 @@ const ibmPlexSerif = IBM_Plex_Serif({
 
 export const metadata: Metadata = {
   title: 'Stickee — Where decisions stick',
-  description: 'Understand Australian politics, track your MPs, and take action on the issues that matter.',
+  description: 'See who represents you, follow sourced issues, and check election basics. Stickee does not tell you who to vote for.',
 }
 
 export default function RootLayout({
@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${ibmPlexSerif.variable} h-full antialiased`}
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${ibmPlexSerif.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
@@ -55,12 +55,12 @@ export default function RootLayout({
               </a>
               <Navbar />
               <CommandPalette />
-              <DailyBonusBanner />
-              <PushPermissionBanner />
               <main id="main-content" tabIndex={-1} className="flex-1 pb-20 md:pb-0 focus:outline-none">{children}</main>
+              <SiteFooter />
               <BottomNav />
               <CookieBanner />
               <OnboardingController />
+              <ObjectivesTracker />
             </TooltipProvider>
           </ToastProvider>
         </ThemeProvider>

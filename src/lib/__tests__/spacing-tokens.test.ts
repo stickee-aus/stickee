@@ -46,10 +46,9 @@ describe('Homepage and header consume the tokens', () => {
     expect(home).toContain('space-y-(--section-gap)')
   })
 
-  it('every homepage LinkButton meets the 44px control height', () => {
-    const buttons = home.match(/<LinkButton[^>]*>/g) ?? []
-    expect(buttons.length).toBeGreaterThan(0)
-    for (const b of buttons) expect(b).toContain('h-(--control-height)')
+  it('the homepage postcode submit meets the 44px control height', () => {
+    const form = readFileSync(path.join(repoRoot, 'src/components/PostcodeForm.tsx'), 'utf8')
+    expect(form).toContain('h-(--control-height)')
   })
 
   it('header and PageShell share the gutter token', () => {
@@ -58,7 +57,8 @@ describe('Homepage and header consume the tokens', () => {
     expect(shell).toContain('px-(--layout-gutter)')
   })
 
-  it('notifications control has a 44px hit area', () => {
-    expect(nav).toMatch(/href="\/notifications"\s*\n\s*className="[^"]*size-\(--control-height\)/)
+  it('the More control meets the 44px control height', () => {
+    expect(nav).toContain('min-h-(--control-height)')
+    expect(nav).toContain('More')
   })
 })

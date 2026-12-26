@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { SEAT_LAYOUT, PARTY_COLORS, MPIndex } from '@/lib/mock-data'
+import { MPAvatar } from '@/components/MPAvatar'
 
 interface TooltipState {
   x: number
@@ -144,21 +145,14 @@ export function ParliamentMap() {
             >
               {tooltipMP ? (
                 <>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.pravatar.cc/80?u=${tooltipMP.id}`}
-                    alt={tooltipMP.name}
-                    width={40}
-                    height={40}
-                    style={{
-                      position: 'absolute',
-                      top: 8,
-                      right: 8,
-                      borderRadius: '50%',
-                      border: '2px solid var(--border)',
-                      objectFit: 'cover',
-                    }}
-                  />
+                  <div style={{ position: 'absolute', top: 8, right: 8 }}>
+                    <MPAvatar
+                      id={tooltipMP.id}
+                      name={tooltipMP.name}
+                      partyColor="var(--border)"
+                      size={40}
+                    />
+                  </div>
                   <p className="font-semibold leading-tight" style={{ paddingRight: 48 }}>{tooltipMP.name}</p>
                   <p className="mt-0.5 text-muted-foreground">{tooltipMP.party}</p>
                   <p className="text-muted-foreground">{tooltipMP.electorate}</p>

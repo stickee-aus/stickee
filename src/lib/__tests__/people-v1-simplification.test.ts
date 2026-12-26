@@ -169,8 +169,8 @@ describe('MP profile — safe, aligned with People, no fabricated content', () =
   })
 
   it('links back to People, the canonical representative surface', () => {
-    expect(source).toContain('href="/leaders"')
-    expect(source).toContain('Back to People')
+    expect(source).toContain('href="/reps"')
+    expect(source).toContain('Back to Your reps')
   })
 
   it('uses the shared PageShell/MetadataLine primitives', () => {
