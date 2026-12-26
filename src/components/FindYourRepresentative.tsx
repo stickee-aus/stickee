@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Mail, MapPin, RotateCcw, ArrowRight } from 'lucide-react'
 import { EmailMPModal } from '@/components/EmailMPModal'
+import { MPAvatar } from '@/components/MPAvatar'
 import { PARTY_COLORS } from '@/lib/mock-data'
 import type { ElectorateDetectState } from '@/hooks/useElectorate'
 import type { MP, Issue } from '@/types'
@@ -187,12 +188,7 @@ export function FindYourRepresentative({
     <div className="border border-border overflow-hidden">
       <div className="px-4 py-3 border-b border-border border-l-2" style={{ borderLeftColor: partyColor }}>
         <div className="flex items-center gap-3">
-          <div
-            className="h-9 w-9 flex items-center justify-center text-[11px] font-medium shrink-0"
-            style={{ background: `${partyColor}18`, color: partyColor }}
-          >
-            {mp.name.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase()}
-          </div>
+          <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} size={36} />
           <div className="flex-1 min-w-0">
             <p className="text-sm text-foreground font-medium truncate">{mp.name}</p>
             <p className="text-metadata normal-case tracking-normal text-muted-foreground">

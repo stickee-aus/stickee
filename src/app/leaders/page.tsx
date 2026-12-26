@@ -14,6 +14,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { UnderlineTabs, type UnderlineTabItem } from '@/components/ui/underline-tabs'
 import { LinkButton } from '@/components/LinkButton'
 import { FindYourRepresentative } from '@/components/FindYourRepresentative'
+import { MPAvatar } from '@/components/MPAvatar'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -243,7 +244,9 @@ export default function LeadersPage() {
               const chamberLabel = chamberTab === 'house' ? 'House of Reps' : 'Senate'
               const resolvable = isResolvableProfileId(mp.id)
               return (
-                <div role="listitem" key={mp.id}>
+                <div role="listitem" key={mp.id} className="flex items-center gap-3">
+                  <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
+                  <div className="min-w-0 flex-1">
                   <RecordRow
                     label={mp.name}
                     meta={`${partyShort} · ${mp.electorate} · ${chamberLabel}`}
@@ -255,6 +258,7 @@ export default function LeadersPage() {
                       ? <span className="text-metadata normal-case tracking-normal text-muted-foreground">View profile →</span>
                       : undefined}
                   />
+                  </div>
                 </div>
               )
             })}

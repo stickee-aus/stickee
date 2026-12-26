@@ -5,6 +5,7 @@ import { Flame, Award, Zap, ChevronUp, ChevronDown, Star, Target, Info } from 'l
 import { MPs, PARTY_COLORS } from '@/lib/mock-data'
 import { billVoteRows, getMPVoteForBill } from '@/lib/mock-parliament-data'
 import type { MP } from '@/types'
+import { MPAvatar } from '@/components/MPAvatar'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -115,15 +116,7 @@ function MPPressureCard({ mp, userPressure, onPress }: MPPressureCardProps) {
       <div className="flex items-start gap-3 mb-3">
         {/* Avatar */}
         <div className="relative shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`https://i.pravatar.cc/60?u=${mp.id}`}
-            alt={mp.name}
-            width={36}
-            height={36}
-            className="rounded-full border-2 object-cover"
-            style={{ borderColor: partyColor }}
-          />
+          <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} size={36} />
           {isHot && (
             <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-400 flex items-center justify-center">
               <Flame size={8} className="text-black" />
@@ -207,15 +200,7 @@ function LeaderboardRow({
       >
         {rank}
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`https://i.pravatar.cc/40?u=${mp.id}`}
-        alt={mp.name}
-        width={24}
-        height={24}
-        className="rounded-full border shrink-0"
-        style={{ borderColor: `${partyColor}60` }}
-      />
+      <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} size={24} />
       <div className="flex-1 min-w-0">
         <p className="text-xs font-medium text-foreground truncate">{mp.name}</p>
         <p className="text-[10px] text-muted-foreground">{mp.electorate}</p>

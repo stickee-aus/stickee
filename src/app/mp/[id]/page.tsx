@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { MPIndex, PARTY_COLORS } from '@/lib/mock-data'
 import { MPAvatar } from '@/components/MPAvatar'
+import { getMpPortrait } from '@/lib/mp-portraits'
 import { PageShell } from '@/components/ui/page-shell'
 import { MetadataLine } from '@/components/ui/metadata-line'
 import { ArrowLeft, ShieldQuestion, Users } from 'lucide-react'
@@ -49,6 +50,7 @@ export default async function MPPage({
   if (!mp) notFound()
 
   const partyColor = PARTY_COLORS[mp.party] ?? '#999'
+  const portrait = getMpPortrait(mp.id)
 
   return (
     <PageShell width="narrow">
@@ -81,8 +83,16 @@ export default async function MPPage({
       <MetadataLine
         source="Static reference snapshot (mock-data.ts) — not yet live-synced to this profile"
         verification="unverified"
-        className="mb-8"
+        className="mb-3"
       />
+      {portrait && (
+        <p className="mb-8 text-xs text-muted-foreground">
+          Portrait:{' '}
+          <a href={portrait.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+            {portrait.source}
+          </a>
+        </p>
+      )}
 
       {/* What this MP can and cannot do — generic, role-based, not a per-MP claim */}
       <section className="mb-6 rounded-[var(--radius)] border border-border bg-card p-5">

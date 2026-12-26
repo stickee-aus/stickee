@@ -6,6 +6,7 @@ import { MPs, PARTY_COLORS } from '@/lib/mock-data'
 import { getMPVoteForBill, billVoteRows } from '@/lib/mock-parliament-data'
 import { useLiveParliamentMembers } from '@/hooks/useLiveParliamentMembers'
 import { EmailMPModal } from '@/components/EmailMPModal'
+import { MPAvatar } from '@/components/MPAvatar'
 import type { MP, Issue } from '@/types'
 import { getElectionKeyForElectorate, getElectionPartyColor, getElectionStatusColor } from '@/lib/aec-election'
 import type { ElectionHouseSeat, LiveElectionSnapshot } from '@/lib/aec-election-types'
@@ -191,15 +192,7 @@ function MPInfoPanel({ mp, selectedBillId, onClose }: InfoPanelProps) {
       {/* Header */}
       <div className="flex items-start justify-between p-4 border-b border-border/40" style={{ borderLeftColor: partyColor, borderLeftWidth: 3 }}>
         <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`https://i.pravatar.cc/80?u=${mp.id}`}
-            alt={mp.name}
-            width={44}
-            height={44}
-            className="rounded-full border-2 border-border/60 object-cover shrink-0"
-            style={{ borderColor: partyColor }}
-          />
+          <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} size={44} />
           <div>
             <p className="font-semibold text-sm text-foreground leading-tight">{mp.name}</p>
             <p className="text-xs text-muted-foreground mt-0.5">{mp.electorate}</p>
@@ -551,14 +544,11 @@ export function HouseChamber({ selectedBillId, highlightedMPId, showLiveResults 
                   </div>
                 ) : (
                   <div className="flex items-center gap-2.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`https://i.pravatar.cc/60?u=${tooltipMP.id}`}
-                      alt={tooltipMP.name}
-                      width={30}
-                      height={30}
-                      className="rounded-full shrink-0"
-                      style={{ border: `2px solid ${PARTY_COLORS[tooltipMP.party] ?? '#999'}` }}
+                    <MPAvatar
+                      id={tooltipMP.id}
+                      name={tooltipMP.name}
+                      partyColor={PARTY_COLORS[tooltipMP.party] ?? '#999'}
+                      size={30}
                     />
                     <div className="min-w-0">
                       <p className="text-xs font-semibold text-white/90 truncate leading-tight">{tooltipMP.name}</p>
