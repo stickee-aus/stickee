@@ -41,7 +41,7 @@ export default function HomePage() {
         <div className="space-y-(--section-gap)">
           <ObjectivesProgressCard />
           <section>
-            <SectionHeader title="More" />
+            <SectionHeader title="Pages" />
             <div className="mt-4 grid gap-(--card-gap) md:grid-cols-2">
               {DOORS.map(door => (
                 <ArticleCard

@@ -21,13 +21,15 @@ function MarketCard({
   balance: number
   onStake: (market: PlayMarket, direction: 'yes' | 'no', amount: number) => string | null
 }) {
-  const [amount, setAmount] = useState(100)
+  const [amountText, setAmountText] = useState('100')
   const [error, setError] = useState<string | null>(null)
-  const yesReturn = potentialReturn(amount, market.probability, 'yes')
-  const noReturn = potentialReturn(amount, market.probability, 'no')
+  const amount = Number(amountText)
+  const stakeAmount = Number.isFinite(amount) ? amount : 0
+  const yesReturn = potentialReturn(stakeAmount, market.probability, 'yes')
+  const noReturn = potentialReturn(stakeAmount, market.probability, 'no')
 
   function predict(next: 'yes' | 'no') {
-    const message = onStake(market, next, amount)
+    const message = onStake(market, next, stakeAmount)
     setError(message)
   }
 
@@ -58,8 +60,8 @@ function MarketCard({
           type="number"
           min={1}
           max={balance}
-          value={amount}
-          onChange={e => setAmount(Number(e.target.value))}
+          value={amountText}
+          onChange={e => setAmountText(e.target.value)}
           className="h-(--control-height) w-full rounded-md border border-border bg-background px-3 text-foreground"
         />
         <p className="text-sm text-muted-foreground">

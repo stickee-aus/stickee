@@ -123,7 +123,7 @@ function ElectoratePrompt({
             className="flex-1 flex items-center justify-center gap-1.5 border border-border px-3 py-2 text-xs uppercase tracking-widest text-foreground hover:opacity-70 transition-calm disabled:opacity-50"
           >
             <MapPin size={10} />
-            {detectState === 'detecting' ? 'Detecting…' : 'Detect (approximate)'}
+            {detectState === 'detecting' ? 'Detecting…' : 'Detect location'}
           </button>
           <button
             onClick={() => setManualMode(true)}

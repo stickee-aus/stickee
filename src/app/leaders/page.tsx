@@ -244,25 +244,28 @@ export default function LeadersPage() {
               const partyShort = PARTY_SHORT[mp.party] ?? mp.party.slice(0, 3).toUpperCase()
               const chamberLabel = chamberTab === 'house' ? 'House of Reps' : 'Senate'
               const resolvable = isResolvableProfileId(mp.id)
-              return (
-                <div role="listitem" key={mp.id} className="flex items-center gap-3">
-                  {resolvable ? (
-                    <Link href={`/mp/${mp.id}`} aria-label={`${mp.name} profile`} className="shrink-0">
-                      <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
-                    </Link>
-                  ) : (
-                    <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
-                  )}
+              const row = (
+                <div className="flex items-center gap-3">
+                  <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
                   <div className="min-w-0 flex-1">
                   <RecordRow
                     label={mp.name}
                     meta={`${partyShort} · ${mp.electorate} · ${chamberLabel}`}
-                    href={resolvable ? `/mp/${mp.id}` : undefined}
                     status={resolvable
                       ? undefined
                       : <StatusLabel status="unavailable" label="Profile not yet available" />}
+                    value={resolvable ? <span aria-hidden="true" className="text-lg leading-none text-muted-foreground">›</span> : undefined}
                   />
                   </div>
+                </div>
+              )
+              return (
+                <div role="listitem" key={mp.id}>
+                  {resolvable ? (
+                    <Link href={`/mp/${mp.id}`} className="block hover:bg-muted/60">
+                      {row}
+                    </Link>
+                  ) : row}
                 </div>
               )
             })}
