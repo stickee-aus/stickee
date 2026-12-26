@@ -6,6 +6,7 @@ import { ELECTORATE_MP_MAP } from '@/lib/mock-parliament-data'
 import { MPIndex } from '@/lib/mock-data'
 import { lookupPostcode, normalizePostcode, type PostcodeLookupResult } from '@/lib/postcode-lookup'
 import { useObjectives } from '@/hooks/useObjectives'
+import { SuccessCheck } from '@/components/SuccessCheck'
 
 const STORAGE_KEY = 'stickee:electorate'
 const POSTCODE_KEY = 'stickee:postcode'
@@ -40,6 +41,12 @@ export function PostcodeForm() {
   const [chosen, setChosen] = useState<string | null>(null)
   const [resolvedState, setResolvedState] = useState<string | null>(null)
   const [resolvedPostcode, setResolvedPostcode] = useState<string | null>(null)
+  const [shake, setShake] = useState(false)
+
+  function showError(message: string) {
+    setError(message)
+    setShake(true)
+  }
 
   function finish(electorate: string, state: string, postcode: string) {
     setChosen(electorate)
@@ -58,11 +65,11 @@ export function PostcodeForm() {
     })
     const data = await response.json() as { electorate?: string; state?: string; error?: string }
     if (!response.ok || !data.electorate || !data.state) {
-      setError(data.error ?? 'Stickee could not match that location.')
+      showError(data.error ?? 'Stickee could not match that location.')
       return
     }
     if (result && !result.electorates.includes(data.electorate)) {
-      setError('That location is outside this postcode.')
+      showError('That location is outside this postcode.')
       return
     }
     finish(data.electorate, data.state, postcode || result?.postcode || '')
@@ -79,12 +86,12 @@ export function PostcodeForm() {
       })
       const data = await response.json() as { electorate?: string; state?: string; postcode?: string | null; error?: string }
       if (!response.ok || !data.electorate || !data.state) {
-        setError(data.error ?? 'Stickee could not match that address.')
+        showError(data.error ?? 'Stickee could not match that address.')
         return
       }
       finish(data.electorate, data.state, data.postcode ?? postcode ?? '')
     } catch {
-      setError('Stickee could not match that address.')
+      showError('Stickee could not match that address.')
     } finally {
       setBusy(false)
     }
@@ -92,7 +99,7 @@ export function PostcodeForm() {
 
   function requestLocation(postcode?: string) {
     if (!navigator.geolocation) {
-      setError('Location is not available in this browser.')
+      showError('Location is not available in this browser.')
       return
     }
     setBusy(true)
@@ -103,7 +110,7 @@ export function PostcodeForm() {
       },
       () => {
         setBusy(false)
-        setError('Location was not shared. Enter a street address instead.')
+        showError('Location was not shared. Enter a street address instead.')
       },
       { timeout: 8000, enableHighAccuracy: true }
     )
@@ -117,7 +124,7 @@ export function PostcodeForm() {
     setError(null)
 
     if (!value) {
-      setError('Enter a postcode, suburb, or street address.')
+      showError('Enter a postcode, suburb, or street address.')
       return
     }
 
@@ -125,7 +132,7 @@ export function PostcodeForm() {
       const digits = normalizePostcode(value)
       const data = digits ? lookupPostcode(digits) : null
       if (!data) {
-        setError('That postcode is not in the AEC locality list.')
+        showError('That postcode is not in the AEC locality list.')
         return
       }
       setResult(data)
@@ -152,14 +159,14 @@ export function PostcodeForm() {
           id="home-postcode"
           autoComplete="street-address"
           value={query}
-          onChange={e => setQuery(e.target.value)}
+          onChange={e => { setQuery(e.target.value); setShake(false) }}
           placeholder="Postcode, suburb, or street address"
-          className="h-(--control-height) flex-1 rounded-md border-2 border-[var(--civic-accent)] bg-[var(--paper-raised)] px-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[var(--civic-accent)]"
+          className={`h-(--control-height) flex-1 rounded-md border-2 border-[var(--civic-accent)] bg-[var(--paper-raised)] px-3 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[var(--civic-accent)] ${shake ? 'shake' : ''}`}
         />
         <button
           type="submit"
           disabled={busy}
-          className="h-(--control-height) rounded-md bg-[var(--civic-accent)] px-5 text-sm font-semibold text-[var(--civic-accent-foreground)] disabled:opacity-60"
+          className="pressable h-(--control-height) rounded-md bg-[var(--civic-accent)] px-5 text-sm font-semibold text-[var(--civic-accent-foreground)] disabled:opacity-60"
         >
           Find my reps
         </button>
@@ -169,15 +176,15 @@ export function PostcodeForm() {
         type="button"
         onClick={() => requestLocation()}
         disabled={busy}
-        className="inline-flex h-(--control-height) items-center rounded-md border border-border px-4 text-sm font-medium text-foreground disabled:opacity-60"
+        className="pressable inline-flex h-(--control-height) items-center rounded-md border border-border px-4 text-sm font-medium text-foreground disabled:opacity-60"
       >
-        Use my location
+        {busy ? 'Finding electorate…' : 'Use my location'}
       </button>
 
       {error && <p className="text-sm text-[var(--status-negative)]">{error}</p>}
 
       {split && result && (
-        <div className="space-y-3 rounded-md border border-border bg-card p-4">
+        <div className="nested-card space-y-3 border border-border bg-card p-4">
           <p className="text-sm text-foreground">
             {result.postcode} covers {result.electorates.join(' and ')}. Add a street or use your location.
           </p>
@@ -186,7 +193,7 @@ export function PostcodeForm() {
             onSubmit={event => {
               event.preventDefault()
               if (!street.trim()) {
-                setError('Enter a street name or address.')
+                showError('Enter a street name or address.')
                 return
               }
               void resolveAddress(street, result.postcode)
@@ -198,12 +205,12 @@ export function PostcodeForm() {
               value={street}
               onChange={e => setStreet(e.target.value)}
               placeholder="Street or address, e.g. Bryants Road"
-              className="h-(--control-height) flex-1 rounded-md border border-border bg-background px-3 text-sm text-foreground"
+              className={`h-(--control-height) flex-1 rounded-md border border-border bg-background px-3 text-sm text-foreground ${shake ? 'shake' : ''}`}
             />
             <button
               type="submit"
               disabled={busy}
-              className="h-(--control-height) rounded-md bg-[var(--civic-accent)] px-4 text-sm font-semibold text-[var(--civic-accent-foreground)] disabled:opacity-60"
+              className="pressable h-(--control-height) rounded-md bg-[var(--civic-accent)] px-4 text-sm font-semibold text-[var(--civic-accent-foreground)] disabled:opacity-60"
             >
               Find electorate
             </button>
@@ -212,7 +219,7 @@ export function PostcodeForm() {
             type="button"
             onClick={() => requestLocation(result.postcode)}
             disabled={busy}
-            className="inline-flex h-(--control-height) items-center rounded-md border border-border px-4 text-sm font-medium text-foreground disabled:opacity-60"
+            className="pressable inline-flex h-(--control-height) items-center rounded-md border border-border px-4 text-sm font-medium text-foreground disabled:opacity-60"
           >
             Use my location
           </button>
@@ -235,7 +242,8 @@ export function PostcodeForm() {
       )}
 
       {chosen && (
-        <div className="space-y-3 rounded-md border border-border bg-card p-4">
+        <div className="nested-card min-h-28 space-y-3 border border-border bg-card p-4">
+          <SuccessCheck label="Electorate found" />
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             {[resolvedState, resolvedPostcode].filter(Boolean).join(' · ')}
           </p>

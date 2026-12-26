@@ -46,7 +46,7 @@ export function Navbar() {
               More
             </button>
             {moreOpen && (
-              <div className="absolute right-0 mt-2 min-w-52 border border-border bg-background py-2 shadow-sm">
+              <div className="menu-from-trigger absolute right-0 mt-2 min-w-52 border border-border bg-background py-2">
                 {MORE_NAV.map(item => (
                   <Link
                     key={item.href}

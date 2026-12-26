@@ -5,6 +5,7 @@ import { OBJECTIVES } from '@/lib/objectives'
 import { useObjectives } from '@/hooks/useObjectives'
 import { usePlayWallet } from '@/hooks/usePlayWallet'
 import { PageShell } from '@/components/ui/page-shell'
+import { RollingNumber } from '@/components/RollingNumber'
 
 export default function ObjectivesPage() {
   const { completed, done, total } = useObjectives()
@@ -14,8 +15,10 @@ export default function ObjectivesPage() {
     <PageShell>
       <h1 className="text-2xl font-semibold text-foreground">Objectives</h1>
       <div className="mt-4 flex items-center justify-between border-b border-border pb-3">
-        <p className="text-sm text-foreground">{done} of {total} complete</p>
-        <p className="min-w-16 text-right text-sm font-semibold text-foreground">{hydrated ? `${balance} pts` : '—'}</p>
+        <p className="tabular-nums text-sm text-foreground">{done} of {total} complete</p>
+        <p className="text-right text-sm font-semibold text-foreground">
+          <RollingNumber value={hydrated ? balance : null} suffix=" pts" />
+        </p>
       </div>
 
       <div className="mt-2">
@@ -32,7 +35,7 @@ export default function ObjectivesPage() {
                 <p className="mt-1 text-sm text-muted-foreground">{objective.detail}</p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
-                <span className="text-sm text-muted-foreground">{doneItem ? 'Done' : `+${objective.points}`}</span>
+                <span className="tabular-nums text-sm text-muted-foreground">{doneItem ? 'Done' : `+${objective.points}`}</span>
                 <span aria-hidden="true" className="text-muted-foreground">›</span>
               </div>
             </Link>

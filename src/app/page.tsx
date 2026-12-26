@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <div className="bg-background">
       <section className="border-b border-border">
-        <div className="mx-auto max-w-3xl px-(--layout-gutter) pt-(--hero-pad-top) pb-(--hero-pad-bottom)">
+        <div className="stagger-in mx-auto max-w-3xl px-(--layout-gutter) pt-(--hero-pad-top) pb-(--hero-pad-bottom)">
           <h1 className="font-heading text-[clamp(1.85rem,1.4rem+2vw,2.75rem)] font-semibold tracking-tight text-foreground">
             See who represents you.
           </h1>

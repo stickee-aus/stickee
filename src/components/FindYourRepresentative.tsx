@@ -82,18 +82,18 @@ function ElectoratePrompt({
           </button>
         </div>
       ) : (
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <button
             onClick={onDetect}
             disabled={detectState === 'detecting'}
-            className="flex-1 flex items-center justify-center gap-1.5 border border-border px-3 py-2 text-xs uppercase tracking-widest text-foreground hover:opacity-70 transition-calm disabled:opacity-50"
+            className="pressable flex min-h-11 flex-1 items-center justify-center gap-1.5 border border-border px-3 py-2 text-sm text-foreground hover:opacity-70 transition-calm disabled:opacity-50"
           >
-            <MapPin size={10} />
+            <MapPin size={14} />
             {detectState === 'detecting' ? 'Detecting…' : 'Use my location'}
           </button>
           <button
             onClick={() => setManualMode(true)}
-            className="flex-1 border border-border px-3 py-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-calm"
+            className="pressable min-h-11 flex-1 border border-border px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-calm"
           >
             Enter manually
           </button>

@@ -71,8 +71,8 @@ function ToastItem({ toast: t, onDismiss }: { toast: Toast; onDismiss: (id: stri
     <div
       role="alert"
       aria-live="polite"
-      className={`flex items-start gap-3 rounded-xl border px-4 py-3 shadow-lg backdrop-blur-sm text-sm font-medium transition-all duration-300 ${STYLES[t.variant]} ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+      className={`flex items-start gap-3 rounded-md border px-4 py-3 text-sm font-medium transition-all duration-300 ${STYLES[t.variant]} ${
+        visible ? 'translate-y-0 opacity-100' : 'collapse-out translate-y-2 opacity-0'
       }`}
     >
       <Icon className={`h-4 w-4 mt-0.5 shrink-0 ${ICON_STYLES[t.variant]}`} />
@@ -112,7 +112,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div
         role="region"
         aria-label="Notifications"
-        className="fixed bottom-4 right-4 z-[200] flex flex-col gap-2 w-80 max-w-[calc(100vw-2rem)] pointer-events-none"
+        className="fixed bottom-[5.5rem] right-4 z-[200] flex w-80 max-w-[calc(100vw-2rem)] flex-col-reverse gap-2 pointer-events-none md:bottom-4"
       >
         {toasts.map(t => (
           <div key={t.id} className="pointer-events-auto">
