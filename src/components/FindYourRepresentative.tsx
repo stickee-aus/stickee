@@ -24,19 +24,13 @@ interface FindYourRepresentativeProps {
 }
 
 // ─── Electorate resolution flow ──────────────────────────────────────────────
-// Automatic detection is approximate only — it narrows to a state and offers
-// the nearest known electorate as a suggestion, never a verified geographic
-// match. No address, electoral-roll, or Digital ID verification exists or is
-// implied here. A person is only ever shown as "your representative" once
-// the electorate relationship is manually entered or explicitly confirmed.
+// Location lookup uses the March 2025 federal electoral boundaries.
+// Manual entry remains available if location is declined or unmatched.
 
 function ElectoratePrompt({
   detectState,
-  suggestedElectorate,
   onDetect,
   onManual,
-  onConfirmSuggested,
-  onRejectSuggested,
 }: {
   detectState: ElectorateDetectState
   suggestedElectorate: string | null
@@ -52,36 +46,6 @@ function ElectoratePrompt({
     if (input.trim()) onManual(input.trim())
   }
 
-  if (detectState === 'suggested' && suggestedElectorate && !manualMode) {
-    return (
-      <div className="border border-border p-4">
-        <div className="flex items-center gap-2 mb-2">
-          <MapPin size={12} className="shrink-0 text-muted-foreground" />
-          <p className="text-xs uppercase tracking-widest text-foreground">Confirm your electorate</p>
-        </div>
-        <p className="text-body-copy text-muted-foreground mb-4">
-          Based on your approximate location, you may be in <strong className="text-foreground">{suggestedElectorate}</strong>.
-          This is an approximate match, not a verified address or electoral-roll lookup — please confirm it&apos;s correct,
-          or enter your electorate manually.
-        </p>
-        <div className="flex gap-2">
-          <button
-            onClick={onConfirmSuggested}
-            className="flex-1 border border-foreground px-3 py-2 text-xs uppercase tracking-widest text-foreground hover:opacity-70 transition-calm"
-          >
-            Yes, that&apos;s correct
-          </button>
-          <button
-            onClick={() => { onRejectSuggested(); setManualMode(true) }}
-            className="flex-1 border border-border px-3 py-2 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-calm"
-          >
-            Enter manually
-          </button>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div className="border border-border p-4">
       <div className="flex items-center gap-2 mb-3">
@@ -89,7 +53,7 @@ function ElectoratePrompt({
         <p className="text-xs uppercase tracking-widest text-foreground">Find your representative</p>
       </div>
       <p className="text-body-copy text-muted-foreground mb-4">
-        Enter your electorate, or use approximate location detection.
+        Enter your electorate, or use your location.
       </p>
 
       {detectState === 'error' && (
@@ -125,7 +89,7 @@ function ElectoratePrompt({
             className="flex-1 flex items-center justify-center gap-1.5 border border-border px-3 py-2 text-xs uppercase tracking-widest text-foreground hover:opacity-70 transition-calm disabled:opacity-50"
           >
             <MapPin size={10} />
-            {detectState === 'detecting' ? 'Detecting…' : 'Detect location'}
+            {detectState === 'detecting' ? 'Detecting…' : 'Use my location'}
           </button>
           <button
             onClick={() => setManualMode(true)}

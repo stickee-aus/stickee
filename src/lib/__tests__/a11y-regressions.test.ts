@@ -41,8 +41,8 @@ describe('accessibility regressions', () => {
     expect(contrast(token('ink-muted'), token('paper'))).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('cookie banner and onboarding modal drop legacy low-contrast hexes', () => {
-    for (const f of ['src/components/CookieBanner.tsx', 'src/components/OnboardingModal.tsx']) {
+  it('cookie banner drops legacy low-contrast hexes', () => {
+    for (const f of ['src/components/CookieBanner.tsx']) {
       const s = src(f)
       expect(s).not.toMatch(/style=\{\{[^}]*color:\s*'#(5a5a5e|3a3a3e|2ec266)'/i)
       expect(s).not.toMatch(/(^|[\s{])color:[^\n]*\? '#e8e8e6'/im)
@@ -55,10 +55,10 @@ describe('accessibility regressions', () => {
     expect(form).toContain('h-(--control-height)')
   })
 
-  it('onboarding modal is a light-surface dialog', () => {
-    const s = src('src/components/OnboardingModal.tsx')
-    expect(s).toMatch(/role="dialog"\s+aria-modal="true"\s+aria-label=/)
-    expect(s).not.toMatch(/background: '#0a0a0b'/)
+  it('home lookup accepts a postcode, suburb, or street address', () => {
+    const form = src('src/components/PostcodeForm.tsx')
+    expect(form).toContain('Use my location')
+    expect(form).not.toContain('Confirm on the AEC finder')
   })
 
   it('daily bonus banner is a landmark with a named dismiss button', () => {

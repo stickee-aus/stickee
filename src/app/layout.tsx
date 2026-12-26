@@ -7,7 +7,6 @@ import { BottomNav } from '@/components/BottomNav'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ToastProvider } from '@/components/ui/toast'
 import { CommandPalette } from '@/components/CommandPalette'
-import { OnboardingController } from '@/components/OnboardingModal'
 import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ObjectivesTracker } from '@/components/ObjectivesTracker'
@@ -59,7 +58,6 @@ export default function RootLayout({
               <SiteFooter />
               <BottomNav />
               <CookieBanner />
-              <OnboardingController />
               <ObjectivesTracker />
             </TooltipProvider>
           </ToastProvider>

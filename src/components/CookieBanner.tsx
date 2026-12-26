@@ -29,18 +29,7 @@ export function CookieBanner() {
   const [prefs, setPrefs] = useState<Prefs>({ analytics: true, personalisation: true })
 
   useEffect(() => {
-    function maybeShow() {
-      if (loadPrefs() !== null) return
-      try {
-        if (!localStorage.getItem('stickee:onboarding-complete')) return
-      } catch {
-        /* show the notice if storage is unavailable */
-      }
-      setVisible(true)
-    }
-    maybeShow()
-    window.addEventListener('stickee:onboarding-complete', maybeShow)
-    return () => window.removeEventListener('stickee:onboarding-complete', maybeShow)
+    if (loadPrefs() === null) setVisible(true)
   }, [])
 
   function acceptAll() {
