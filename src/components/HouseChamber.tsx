@@ -190,7 +190,7 @@ function MPInfoPanel({ mp, selectedBillId, onClose }: InfoPanelProps) {
   return (
     <div className="absolute inset-y-0 right-0 w-72 rounded-r-xl border-l border-border/60 bg-card/95 backdrop-blur-sm shadow-2xl z-20 flex flex-col overflow-hidden">
       {/* Header */}
-      <div className="flex items-start justify-between p-4 border-b border-border/40" style={{ borderLeftColor: partyColor, borderLeftWidth: 3 }}>
+      <div className="flex items-start justify-between border-b border-border/40 p-4">
         <div className="flex items-center gap-3">
           <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} size={44} />
           <div>
@@ -275,7 +275,7 @@ function LiveSeatInfoPanel({ seat, onClose }: { seat: ElectionHouseSeat; onClose
 
   return (
     <div className="absolute inset-y-0 right-0 z-20 flex w-72 flex-col overflow-hidden rounded-r-xl border-l border-border/60 bg-card/95 shadow-2xl backdrop-blur-sm">
-      <div className="flex items-start justify-between border-b border-border/40 p-4" style={{ borderLeftColor: partyColor, borderLeftWidth: 3 }}>
+      <div className="flex items-start justify-between border-b border-border/40 p-4">
         <div>
           <p className="font-semibold text-sm text-foreground leading-tight">{seat.electorate}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">{seat.state} electorate</p>

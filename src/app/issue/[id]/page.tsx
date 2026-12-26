@@ -6,18 +6,12 @@ import { PageShell } from '@/components/ui/page-shell'
 import { PageHeader } from '@/components/ui/page-header'
 import { SectionHeader } from '@/components/ui/section-header'
 import { RecordRow } from '@/components/ui/record-row'
-import { StatusLabel, type Status } from '@/components/ui/status-label'
+import { StatusLabel } from '@/components/ui/status-label'
 import { EvidenceBlock } from '@/components/ui/evidence-block'
 import { LinkButton } from '@/components/LinkButton'
 import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react'
 import { getIssueResponsibilityGraph, selectVerifiedEntries, type IssueResponsibilityGraph } from '@/lib/responsibility-db'
 import { IssueResponsibilitySection } from '@/components/IssueResponsibilitySection'
-
-const STATUS_MAP: Record<string, Status> = {
-  active: 'active',
-  passed: 'passed',
-  rejected: 'voided',
-}
 
 const STATUS_TEXT: Record<string, string> = {
   active: 'Active',
@@ -79,7 +73,7 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
         title={issue.title}
         summary={issue.summary}
         metadata={{ verification: isVerified ? 'verified' : 'demo' }}
-        actions={<StatusLabel status={STATUS_MAP[issue.status] ?? 'unavailable'} label={STATUS_TEXT[issue.status]} />}
+        actions={<span className="text-sm text-muted-foreground">{STATUS_TEXT[issue.status] ?? 'Unavailable'}</span>}
       />
 
       {/* 2. What is happening? */}
@@ -189,7 +183,7 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
             </p>
           )}
 
-          <div className="rounded-[var(--radius)] border border-dashed border-border p-4">
+          <div className="border-t border-border pt-4">
             <p className="text-micro-label mb-2">General civics — not specific to this issue</p>
             <p className="mb-2 text-sm font-medium text-foreground">How responsibility usually works</p>
             <ul className="space-y-1.5 text-sm text-muted-foreground leading-relaxed list-disc pl-4">

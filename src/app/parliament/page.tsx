@@ -33,17 +33,9 @@ export default async function ParliamentPage() {
       />
 
       {/* Government vs Parliament — always visible, never collapsed */}
-      <div className="mt-8 border border-border bg-muted/30 px-5 py-4">
-        <p className="text-body-copy text-foreground">
-          <strong>Government is broader than Parliament.</strong> This page currently covers Federal
-          Parliament — the House of Representatives, the Senate, bills, votes, and representation.
-        </p>
-        <p className="text-body-copy text-muted-foreground mt-2">
-          Executive government — the Prime Minister, Cabinet, ministers, departments, and agencies —
-          is a separate part of government that Stickee does not yet cover here. Nothing on this page
-          should be read as a record of executive decisions.
-        </p>
-      </div>
+      <p className="mt-6 text-sm text-muted-foreground">
+        Government is broader than Parliament. Executive government — the Prime Minister, Cabinet, and departments — is not covered on this page.
+      </p>
 
       <div className="mt-8">
         <ParliamentExperienceClient

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageShell } from '@/components/ui/page-shell'
 import { PageHeader } from '@/components/ui/page-header'
-import { SectionHeader } from '@/components/ui/section-header'
 
 export const metadata: Metadata = {
   title: 'Contact your rep — Stickee',
@@ -19,8 +18,7 @@ export default function CampaignsPage() {
       />
 
       <section className="mt-8">
-        <SectionHeader title="A simple way to write" />
-        <ol className="mt-4 list-decimal space-y-3 pl-5 text-body-copy text-muted-foreground leading-relaxed">
+        <ol className="list-decimal space-y-3 pl-5 text-body-copy text-muted-foreground leading-relaxed">
           <li>Find your representative from your postcode or the Your reps page.</li>
           <li>Say who you are, where you live, and what you want them to know.</li>
           <li>Stickee can help you open an email. It cannot confirm that an office reads or replies.</li>

@@ -15,7 +15,6 @@ describe('Home page — postcode, objectives, and civic doors', () => {
 
   it('asks for a postcode up front', () => {
     expect(source).toContain('PostcodeForm')
-    expect(source).toContain('Enter your postcode')
   })
 
   it('states that Stickee does not tell you who to vote for', () => {

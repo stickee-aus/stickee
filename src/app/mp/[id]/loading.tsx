@@ -1,18 +1,12 @@
 import { Skeleton } from '@/components/ui/skeleton'
 
-// Mirrors page.tsx's single-column, narrow (max-w-2xl) profile layout —
-// avatar header, party tag, MetadataLine, role card, voting sections. The
-// previous skeleton showed a 4-tile stats row and a 6-row voting table that
-// don't exist on the real page.
 export default function MPLoading() {
   return (
     <div className="mx-auto max-w-2xl px-5 py-10 md:px-8">
-      {/* Breadcrumb */}
-      <Skeleton className="h-4 w-28 mb-6" />
+      <Skeleton className="mb-6 h-4 w-28" />
 
-      {/* Profile header */}
       <div className="mb-4 flex items-start gap-5">
-        <Skeleton className="h-16 w-16 shrink-0 rounded-full" />
+        <Skeleton className="h-16 w-16 shrink-0 rounded-md" />
         <div className="flex-1 space-y-2">
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-4 w-40" />
@@ -20,23 +14,20 @@ export default function MPLoading() {
         </div>
       </div>
 
-      <Skeleton className="h-3 w-full max-w-sm mb-8" />
+      <Skeleton className="mb-8 h-3 w-full max-w-sm" />
 
-      {/* Role card */}
-      <div className="mb-6 space-y-2 border border-border p-5">
+      <div className="mb-6 space-y-2 border-b border-border pb-5">
         <Skeleton className="h-4 w-56" />
         <Skeleton className="h-3 w-full" />
         <Skeleton className="h-3 w-5/6" />
         <Skeleton className="h-3 w-2/3" />
       </div>
 
-      {/* Simulate button */}
-      <Skeleton className="h-9 w-64 mb-6" />
-
-      {/* Voting analysis + history */}
       <div className="space-y-3">
-        <Skeleton className="h-16 w-full border border-border" />
-        <Skeleton className="h-16 w-full border border-border" />
+        <Skeleton className="h-4 w-48" />
+        <Skeleton className="h-3 w-2/3" />
+        <Skeleton className="mt-4 h-4 w-32" />
+        <Skeleton className="h-3 w-3/4" />
       </div>
     </div>
   )

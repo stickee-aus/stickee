@@ -186,7 +186,7 @@ export function FindYourRepresentative({
 
   return (
     <div className="border border-border overflow-hidden">
-      <div className="px-4 py-3 border-b border-border border-l-2" style={{ borderLeftColor: partyColor }}>
+      <div className="border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
           <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} size={36} />
           <div className="flex-1 min-w-0">

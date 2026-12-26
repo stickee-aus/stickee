@@ -122,13 +122,13 @@ describe('No banned shadow/pill-radius/gradient/hardcoded-hex classes on touched
     })
   }
 
-  it('rounded-full is only used for a genuine avatar photo placeholder (MP loading skeleton), nowhere else in this file set', () => {
+  it('loading skeletons avoid pill radii except the MP portrait placeholder', () => {
     for (const file of files) {
       if (file === 'src/app/mp/[id]/loading.tsx') continue
       const source = read(file)
       expect(source).not.toContain('rounded-full')
     }
-    expect(read('src/app/mp/[id]/loading.tsx')).toContain('rounded-full')
+    expect(read('src/app/mp/[id]/loading.tsx')).toContain('h-16 w-16')
   })
 })
 

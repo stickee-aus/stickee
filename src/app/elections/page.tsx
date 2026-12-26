@@ -10,21 +10,9 @@ export const metadata: Metadata = {
 }
 
 const AEC_LINKS = [
-  {
-    href: 'https://check.aec.gov.au/',
-    title: 'Check your enrolment',
-    body: 'Use the Australian Electoral Commission enrolment check to see whether you are enrolled and whether your details are current.',
-  },
-  {
-    href: 'https://www.aec.gov.au/Voting/How_to_vote/',
-    title: 'How to vote',
-    body: 'The AEC explains how House of Representatives and Senate voting works, including formal and informal votes.',
-  },
-  {
-    href: 'https://electorate.aec.gov.au/',
-    title: 'Find your electorate',
-    body: 'The AEC electorate finder is the official way to confirm which federal electorate you live in.',
-  },
+  { href: 'https://check.aec.gov.au/', title: 'Check your enrolment' },
+  { href: 'https://www.aec.gov.au/Voting/How_to_vote/', title: 'How to vote' },
+  { href: 'https://electorate.aec.gov.au/', title: 'Find your electorate' },
 ]
 
 export default function ElectionsPage() {
@@ -33,7 +21,7 @@ export default function ElectionsPage() {
       <PageHeader
         eyebrow="Australia · Elections"
         title="Elections"
-        summary="The practical steps for a federal election, with official links to the Australian Electoral Commission."
+        summary="Federal election dates and official AEC links."
       />
 
       <section className="mt-8">
@@ -59,19 +47,19 @@ export default function ElectionsPage() {
       </section>
 
       <section className="mt-10">
-        <SectionHeader title="Official AEC steps" />
-        <ul className="mt-4 space-y-4">
+        <SectionHeader title="AEC links" />
+        <ul className="mt-4">
           {AEC_LINKS.map(item => (
-            <li key={item.href} className="border border-border p-5">
+            <li key={item.href} className="border-b border-border">
               <a
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-base font-medium text-foreground underline"
+                className="flex min-h-11 items-center justify-between gap-3 py-3 text-base font-medium text-foreground"
               >
-                {item.title}
+                <span>{item.title}</span>
+                <span aria-hidden="true" className="text-muted-foreground">›</span>
               </a>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.body}</p>
             </li>
           ))}
         </ul>

@@ -25,8 +25,7 @@ export default function AboutPage() {
             what happened, who is responsible, and where the information came from.
           </p>
           <p>
-            When a fact is not verified, Stickee says so. Demo or sample material is labelled. Forecasts,
-            points, and campaign slogans are not part of the public site.
+            When a fact is not verified, Stickee says so. Demo or sample material is labelled.
           </p>
           <p>
             Official election administration belongs to the Australian Electoral Commission. Stickee is

@@ -184,7 +184,7 @@ export function MPActionStrip({
   return (
     <div className="border border-border overflow-hidden">
       {/* MP header */}
-      <div className="px-4 py-3 border-b border-border border-l-2" style={{ borderLeftColor: partyColor }}>
+      <div className="border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
           <div
             className="h-9 w-9 flex items-center justify-center text-[11px] font-medium shrink-0"

@@ -95,7 +95,7 @@ export default async function MPPage({
       )}
 
       {/* What this MP can and cannot do — generic, role-based, not a per-MP claim */}
-      <section className="mb-6 rounded-[var(--radius)] border border-border bg-card p-5">
+      <section className="mb-6 border-b border-border pb-5">
         <div className="flex items-center gap-2 mb-3">
           <Users className="h-4 w-4 text-muted-foreground" />
           <h2 className="font-semibold text-foreground">What a Federal MP can and cannot do</h2>
@@ -116,7 +116,7 @@ export default async function MPPage({
       </section>
 
       {/* Individual-voting-record score: not shown until it's real */}
-      <section className="mb-6 rounded-[var(--radius)] border border-border bg-card p-5">
+      <section className="mb-6 border-b border-border pb-5">
         <div className="flex items-center gap-2">
           <ShieldQuestion className="h-4 w-4 text-muted-foreground" />
           <h2 className="font-semibold text-foreground">Individual voting analysis</h2>
@@ -127,13 +127,11 @@ export default async function MPPage({
       </section>
 
       {/* Voting history: not shown until it reflects this MP's real record */}
-      <section className="rounded-[var(--radius)] border border-border bg-card overflow-hidden">
-        <div className="border-b border-border px-5 py-4">
-          <h2 className="font-semibold text-foreground">Voting History</h2>
-        </div>
-        <div className="px-5 py-8 text-center text-sm text-muted-foreground">
+      <section>
+        <h2 className="font-semibold text-foreground">Voting History</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
           Recorded votes for this MP are being verified against the real parliamentary record.
-        </div>
+        </p>
       </section>
     </PageShell>
   )

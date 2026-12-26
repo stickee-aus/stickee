@@ -6,7 +6,6 @@ import type { IssueWithStats, IssuesDataSource } from '@/lib/issues-data'
 import { PageShell } from '@/components/ui/page-shell'
 import { PageHeader } from '@/components/ui/page-header'
 import { RecordRow } from '@/components/ui/record-row'
-import { StatusLabel, type Status } from '@/components/ui/status-label'
 import { UnderlineTabs, type UnderlineTabItem } from '@/components/ui/underline-tabs'
 import { EmptyState } from '@/components/ui/empty-state'
 
@@ -19,13 +18,10 @@ const STATUS_TABS: UnderlineTabItem[] = [
   { id: 'rejected', label: 'Rejected' },
 ]
 
-// StatusLabel has no dedicated "rejected" status — 'voided' shares the same
-// negative-status colour token and takes a custom label, which is more
-// honest than inventing a new colour just for this word.
-const STATUS_CONFIG: Record<IssueWithStats['status'], { status: Status; label: string }> = {
-  active: { status: 'active', label: 'Active' },
-  passed: { status: 'passed', label: 'Passed' },
-  rejected: { status: 'voided', label: 'Rejected' },
+const STATUS_CONFIG: Record<IssueWithStats['status'], { label: string }> = {
+  active: { label: 'Active' },
+  passed: { label: 'Passed' },
+  rejected: { label: 'Rejected' },
 }
 
 function formatDate(iso: string) {
@@ -56,12 +52,10 @@ function IssueRow({
       summary={issue.summary}
       meta={metaParts.length > 0 ? metaParts.join(' · ') : undefined}
       status={
-        <div className="flex items-center gap-1.5">
-          <StatusLabel status={config.status} label={config.label} />
-          {source === 'mock' && <StatusLabel status="demo" />}
-        </div>
+        <span className="text-sm text-muted-foreground">
+          {config.label}{source === 'mock' ? ' · Demo' : ''}
+        </span>
       }
-      value={<span className="text-metadata normal-case tracking-normal text-muted-foreground">View issue →</span>}
     />
   )
 }

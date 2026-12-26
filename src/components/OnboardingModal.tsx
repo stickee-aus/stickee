@@ -13,6 +13,7 @@ export function OnboardingModal({ onComplete }: { onComplete: () => void }) {
     } catch {
       /* ignore */
     }
+    window.dispatchEvent(new Event('stickee:onboarding-complete'))
     onComplete()
   }
 
@@ -28,9 +29,6 @@ export function OnboardingModal({ onComplete }: { onComplete: () => void }) {
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
             <h2 className="text-lg font-medium text-foreground">Enter your postcode</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Optional. You can skip this and look it up later.
-            </p>
           </div>
           <button type="button" onClick={skip} aria-label="Skip" className="text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useEffect } from 'react'
+import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import { MPs, PARTY_COLORS } from '@/lib/mock-data'
 import { useLiveParliamentMembers } from '@/hooks/useLiveParliamentMembers'
@@ -245,7 +246,13 @@ export default function LeadersPage() {
               const resolvable = isResolvableProfileId(mp.id)
               return (
                 <div role="listitem" key={mp.id} className="flex items-center gap-3">
-                  <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
+                  {resolvable ? (
+                    <Link href={`/mp/${mp.id}`} aria-label={`${mp.name} profile`} className="shrink-0">
+                      <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
+                    </Link>
+                  ) : (
+                    <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
+                  )}
                   <div className="min-w-0 flex-1">
                   <RecordRow
                     label={mp.name}
@@ -254,9 +261,6 @@ export default function LeadersPage() {
                     status={resolvable
                       ? undefined
                       : <StatusLabel status="unavailable" label="Profile not yet available" />}
-                    value={resolvable
-                      ? <span className="text-metadata normal-case tracking-normal text-muted-foreground">View profile →</span>
-                      : undefined}
                   />
                   </div>
                 </div>

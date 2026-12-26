@@ -35,6 +35,7 @@ export function RecordRow({ label, summary, meta, value, status, href, className
       <div className="flex shrink-0 items-center gap-3">
         {value && <span className="font-mono text-sm text-foreground">{value}</span>}
         {status}
+        {href && <span aria-hidden="true" className="text-muted-foreground">›</span>}
       </div>
     </div>
   )

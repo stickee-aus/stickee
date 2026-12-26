@@ -95,9 +95,9 @@ describe('Issues list — required content is present', () => {
     expect(source).toContain("label: 'Issues tracked'")
   })
 
-  it('renders one dominant "View issue" action per row', () => {
-    expect(source).toContain('View issue')
+  it('makes the whole issue row the link to the issue', () => {
     expect(source).toContain('href={`/issue/${issue.id}`}')
+    expect(source).not.toContain('View issue')
   })
 
   it('uses the shared RecordRow, UnderlineTabs, and EmptyState primitives', () => {
@@ -116,7 +116,7 @@ describe('Issues list — required content is present', () => {
 
   it('labels demo/mock content honestly and does not advertise forecasts', () => {
     expect(source).toContain("source === 'mock'")
-    expect(source).toContain('status="demo"')
+    expect(source).toContain('Demo')
     expect(source).not.toContain('Forecast available')
   })
 

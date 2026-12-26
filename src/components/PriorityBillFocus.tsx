@@ -68,7 +68,7 @@ export function PriorityBillFocus({
   }
 
   return (
-    <div className="border border-border border-l-4 border-l-foreground overflow-hidden">
+    <div className="overflow-hidden border border-border">
       <div className="p-5 sm:p-6">
         {/* Header: label + source classification */}
         <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">

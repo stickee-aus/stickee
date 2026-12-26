@@ -130,7 +130,7 @@ export function PostcodeForm({ compact = false }: { compact?: boolean }) {
       {result && result.electorates.length > 1 && !chosen && (
         <div className="space-y-3 rounded-md border border-border bg-card p-4">
           <p className="text-sm text-foreground">
-            Postcode {result.postcode} in {result.state} covers {result.electorates.join(' and ')}. Choose your suburb, then confirm the electorate.
+            {result.postcode} · {result.state} · {result.electorates.join(' and ')}
           </p>
           <input
             type="search"
@@ -202,30 +202,21 @@ export function PostcodeForm({ compact = false }: { compact?: boolean }) {
           </p>
           <p className="text-lg font-semibold text-foreground">{chosen}</p>
           {mp ? (
-            <div className="flex items-center justify-between gap-3">
+            <Link href={`/mp/${mp.id}`} className="flex min-h-11 items-center justify-between gap-3">
               <div>
                 <p className="font-medium text-foreground">{mp.name}</p>
                 <p className="text-sm text-muted-foreground">{mp.party} · House of Representatives</p>
               </div>
-              <Link href={`/mp/${mp.id}`} className="text-sm font-medium text-[var(--civic-accent)] underline">
-                View profile
-              </Link>
-            </div>
+              <span aria-hidden="true" className="text-muted-foreground">›</span>
+            </Link>
           ) : (
             <p className="text-sm text-muted-foreground">
               Stickee does not yet have a profile for this electorate. Confirm the sitting member on the AEC website.
             </p>
           )}
-          <p className="text-sm text-muted-foreground">
-            Some suburbs sit across electorate boundaries. Confirm on the{' '}
-            <a href="https://electorate.aec.gov.au/" target="_blank" rel="noopener noreferrer" className="underline">
-              AEC electorate finder
-            </a>
-            .
-          </p>
-          <Link href="/reps" className="inline-flex min-h-11 items-center text-sm font-medium text-foreground underline">
-            See your reps
-          </Link>
+          <a href="https://electorate.aec.gov.au/" target="_blank" rel="noopener noreferrer" className="text-sm underline">
+            Confirm on the AEC finder
+          </a>
         </div>
       )}
     </div>
