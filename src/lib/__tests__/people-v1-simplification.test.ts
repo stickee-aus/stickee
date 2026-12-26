@@ -138,8 +138,9 @@ describe('MP profile — safe, aligned with People, no fabricated content', () =
     expect(source).toContain('mp.electorate')
   })
 
-  it('shows the truthful unavailable state for voting analysis, per the canonical-ID problem', () => {
-    expect(source).toContain('Individual voting analysis is not yet available for this representative.')
+  it('shows voting analysis sourced from the Hansard division record', () => {
+    expect(source).toContain('MpVotingRecord')
+    expect(source).toContain('Parliament of Australia Hansard (via OpenAustralia)')
   })
 
   it('does not substitute party-level inference for individual voting history', () => {
