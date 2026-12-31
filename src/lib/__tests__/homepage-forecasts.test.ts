@@ -52,8 +52,8 @@ describe('Markets and Objectives public pages', () => {
   it('labels Markets as free points only', () => {
     const source = read('src/app/markets/page.tsx')
     expect(source).toContain('Free points only. Points have no cash value.')
-    expect(source).toContain('Predict Yes')
-    expect(source).toContain('Predict No')
+    expect(source).toContain('No real money')
+    expect(source).not.toContain('PLAY_MARKETS')
   })
 
   it('lists the requested civic objectives', () => {

@@ -3,7 +3,6 @@
 import { useMemo, useState, useEffect } from 'react'
 import { ChevronDown } from 'lucide-react'
 import {
-  allMarkets,
   type PredictionMarket,
   type MarketCategory,
 } from '@/lib/mock-market-data'
@@ -30,7 +29,7 @@ interface StakeTarget {
   direction: 'yes' | 'no'
 }
 
-const STATIC_NON_BILL_MARKETS = allMarkets.filter(market => market.category !== 'bill')
+const STATIC_NON_BILL_MARKETS: PredictionMarket[] = []
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 const configured = !!(SUPABASE_URL && SUPABASE_KEY && SUPABASE_URL.startsWith('http'))
