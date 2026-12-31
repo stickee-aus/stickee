@@ -30,8 +30,9 @@ export function MpVotingRecord({ mpId, party }: { mpId: string; party: string })
     })
   }, [rows, filter, query])
 
-  const dataNote = votingProvenance.to && votingProvenance.retrieved
-    ? `Data up to ${formatCivicDate(votingProvenance.to)}. Retrieved ${formatCivicDate(votingProvenance.retrieved)}.`
+  const dataUpTo = votingProvenance.dataUpTo ?? votingProvenance.to
+  const dataNote = dataUpTo && votingProvenance.retrieved
+    ? `Data up to ${formatCivicDate(dataUpTo)}. Retrieved ${formatCivicDate(votingProvenance.retrieved)}.`
     : null
 
   if (!analysis || analysis.voted === 0) {

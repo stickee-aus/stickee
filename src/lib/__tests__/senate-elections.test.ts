@@ -38,8 +38,10 @@ describe('Senate fallback directory', () => {
 
   it('links senators to a profile that does not invent Senate votes', () => {
     const profile = read('src/app/senator/[id]/page.tsx')
-    expect(profile).toContain('Senate voting history is not yet shown for this senator.')
+    expect(profile).toContain('SenatorVotingRecord')
+    expect(profile).toContain('Data up to')
     expect(profile).not.toContain('PARTY_VOTE_MAP')
+    expect(profile).not.toContain('Senate voting history is not yet shown for this senator.')
     expect(read('src/app/leaders/page.tsx')).toContain('/senator/')
   })
 })

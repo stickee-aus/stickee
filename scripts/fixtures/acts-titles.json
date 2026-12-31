@@ -1,0 +1,21 @@
+{
+  "value": [
+    {
+      "id": "C2026A00114",
+      "name": "Child Support and Family Assistance Legislation Amendment (Ending Financial Abuse in the Child Support Scheme No. 1) Act 2026",
+      "makingDate": "2026-12-02T00:00:00",
+      "collection": "Act",
+      "status": "InForce",
+      "originatingBillUri": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A\"legislation%2Fbillhome%2Fr7549\"",
+      "asMadeRegisteredAt": "2026-12-04T10:48:30.5680169",
+      "year": 2026,
+      "number": 114
+    },
+    {
+      "id": "F2026L01803",
+      "name": "Continence Aids Payment Scheme Amendment Instrument 2026",
+      "collection": "LegislativeInstrument",
+      "asMadeRegisteredAt": "2026-12-24T10:30:10.5398009"
+    }
+  ]
+}

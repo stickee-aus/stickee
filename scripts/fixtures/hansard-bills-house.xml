@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<hansard>
+  <debate>
+    <debateinfo><title>BILLS</title></debateinfo>
+    <subdebate.1>
+      <subdebateinfo><title>Trade and Investment Agreements (Consultation) Bill 2026</title></subdebateinfo>
+      <subdebate.2><subdebateinfo><title>Second Reading</title></subdebateinfo></subdebate.2>
+      <division>
+        <division.result>Question agreed to.</division.result>
+        <ayes><num.votes>80</num.votes></ayes>
+        <noes><num.votes>40</num.votes></noes>
+      </division>
+    </subdebate.1>
+    <subdebate.1>
+      <subdebateinfo><title>Domestic Gas Reservation Bill 2026</title></subdebateinfo>
+    </subdebate.1>
+  </debate>
+</hansard>

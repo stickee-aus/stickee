@@ -3,7 +3,10 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { SENATOR_INDEX, SENATOR_LIST_PROVENANCE, STATE_LABEL } from '@/data/senators'
 import { senatePartyLabel, senatorPartyColor } from '@/lib/senate-directory'
+import { analyseSenatorVotes, senateVotingProvenance } from '@/lib/senate-voting'
+import { formatCivicDate } from '@/lib/civic-dates'
 import { MPAvatar } from '@/components/MPAvatar'
+import { SenatorVotingRecord } from '@/components/SenatorVotingRecord'
 import { PageShell } from '@/components/ui/page-shell'
 import { MetadataLine } from '@/components/ui/metadata-line'
 
@@ -24,6 +27,9 @@ export default async function SenatorPage({
   if (!senator) notFound()
 
   const partyColor = senatorPartyColor(senator.party)
+  const analysis = analyseSenatorVotes(senator.id, senator.party)
+  const hasRecordedVotes = (analysis?.voted ?? 0) > 0
+  const dataUpTo = senateVotingProvenance.dataUpTo ?? senateVotingProvenance.to
 
   return (
     <PageShell width="narrow">
@@ -73,12 +79,24 @@ export default async function SenatorPage({
         </p>
       </section>
 
-      <section>
-        <h2 className="font-semibold text-foreground">Senate voting history</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Senate voting history is not yet shown for this senator.
-        </p>
-      </section>
+      <div className="mb-6">
+        <MetadataLine
+          source={
+            hasRecordedVotes
+              ? '48th Parliament Senate divisions, Parliament of Australia Hansard (via OpenAustralia)'
+              : '48th Parliament Senate divisions, Parliament of Australia Hansard (via OpenAustralia), no recorded divisions for this senator'
+          }
+          retrievedDate={senateVotingProvenance.retrieved ? formatCivicDate(senateVotingProvenance.retrieved) : undefined}
+          verification={hasRecordedVotes ? 'verified' : 'unverified'}
+        />
+        {dataUpTo && (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Data up to {formatCivicDate(dataUpTo)}.
+          </p>
+        )}
+      </div>
+
+      <SenatorVotingRecord senatorId={senator.id} party={senator.party} />
     </PageShell>
   )
 }

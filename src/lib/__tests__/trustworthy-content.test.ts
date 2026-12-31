@@ -24,7 +24,7 @@ describe('Farrer sitting member', () => {
 describe('Visible data dates and Senate party names', () => {
   it('shows voting, Senate, and election dates from the data metadata', () => {
     expect(read('src/app/mp/[id]/page.tsx')).toContain('Data up to')
-    expect(read('src/components/MpVotingRecord.tsx')).toContain('votingProvenance.to')
+    expect(read('src/components/MpVotingRecord.tsx')).toContain('votingProvenance.dataUpTo')
     expect(read('src/app/leaders/page.tsx')).toContain('SENATOR_LIST_PROVENANCE.asAt')
     expect(read('src/app/leaders/page.tsx')).toContain('SENATOR_LIST_PROVENANCE.retrieved')
     expect(read('src/app/elections/page.tsx')).toContain('ELECTION_CALENDAR_RETRIEVED')
