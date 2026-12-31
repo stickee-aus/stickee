@@ -6,7 +6,10 @@ import { SectionHeader } from '@/components/ui/section-header'
 import { ArticleCard } from '@/components/ui/article-card'
 import { PostcodeForm } from '@/components/PostcodeForm'
 import { ObjectivesProgressCard } from '@/components/ObjectivesProgressCard'
-import { PLAY_MARKETS } from '@/lib/play-markets'
+import { StickeeForecastList } from '@/components/StickeeForecastList'
+import { OutsideMarketList } from '@/components/OutsideMarketList'
+import { getStickeeForecasts } from '@/lib/stickee-forecasts'
+import { getOutsideMarketEvents } from '@/lib/outside-markets'
 
 export const metadata: Metadata = {
   title: 'Stickee — Australian politics, made clear',
@@ -21,7 +24,12 @@ const DOORS = [
   { href: '/elections', title: 'Elections', summary: 'Enrolment, voting, and electorate links.', cta: 'Election basics' },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [stickee, outside] = await Promise.all([
+    getStickeeForecasts(),
+    getOutsideMarketEvents(),
+  ])
+
   return (
     <div className="bg-background">
       <section className="border-b border-border">
@@ -43,24 +51,17 @@ export default function HomePage() {
         <div className="space-y-(--section-gap)">
           <section>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <SectionHeader title="Featured markets" description="Sample free-points forecasts. Not live odds." />
+              <SectionHeader
+                title="Stickee forecasts"
+                description="Free-points predictions from Stickee. No real money. Questions without a recorded prediction say so."
+              />
               <Link href="/markets" className="shrink-0 text-sm font-medium text-foreground underline">All markets</Link>
             </div>
-            <ol className="mt-6 divide-y divide-border border-y border-border">
-              {PLAY_MARKETS.slice(0, 3).map((market, index) => (
-                <li key={market.id}>
-                  <Link href="/markets" className="grid gap-3 py-6 md:grid-cols-[1fr_auto] md:items-end">
-                    <div>
-                      <p className="text-micro-label">{String(index + 1).padStart(2, '0')} · {market.category}</p>
-                      <h2 className="text-card-title mt-2">{market.question}</h2>
-                      <p className="mt-2 text-sm text-muted-foreground">Sample pool {market.pool.toLocaleString('en-AU')} pts</p>
-                    </div>
-                    <p className="tabular-nums font-heading text-4xl text-foreground">{market.probability}%</p>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <div className="mt-6">
+              <StickeeForecastList forecasts={stickee.forecasts} limit={3} />
+            </div>
           </section>
+          <OutsideMarketList events={outside.events.slice(0, 2)} fetchedAt={outside.fetchedAt} error={outside.error} />
           <ObjectivesProgressCard />
           <section>
             <SectionHeader title="Pages" />

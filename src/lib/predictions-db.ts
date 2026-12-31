@@ -1,7 +1,4 @@
-import {
-  allMarkets,
-  type PredictionMarket,
-} from '@/lib/mock-market-data'
+import { type PredictionMarket } from '@/lib/mock-market-data'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import {
   mapIssueMarketRecordToPredictionMarket,
@@ -18,15 +15,15 @@ export async function getLiveBillMarkets(): Promise<PredictionMarket[]> {
       .order('updated_at', { ascending: false })
 
     if (error || !data || data.length === 0) {
-      return allMarkets.filter(market => market.category === 'bill')
+      return []
     }
 
     return (data as IssueMarketRecord[]).map(mapIssueMarketRecordToPredictionMarket)
   } catch {
-    return allMarkets.filter(market => market.category === 'bill')
+    return []
   }
 }
 
 export function getStaticNonBillMarkets(): PredictionMarket[] {
-  return allMarkets.filter(market => market.category !== 'bill')
+  return []
 }
