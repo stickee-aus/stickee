@@ -10,6 +10,7 @@ import {
   FEDERAL_BY_ELECTION_NOTE,
   STATE_AND_TERRITORY_ELECTIONS,
 } from '@/data/election-calendar'
+import { STATE_GET_READY } from '@/data/state-get-ready'
 
 export const metadata: Metadata = {
   title: 'Elections — Stickee',
@@ -68,6 +69,36 @@ export default function ElectionsPage() {
           </table>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">Retrieved {ELECTION_CALENDAR_RETRIEVED}.</p>
+        <div className="mt-4 space-y-2">
+          {STATE_AND_TERRITORY_ELECTIONS.map(entry => {
+            const code = Object.entries({
+              'New South Wales': 'NSW',
+              Victoria: 'VIC',
+              Queensland: 'QLD',
+              'Western Australia': 'WA',
+              'South Australia': 'SA',
+              Tasmania: 'TAS',
+              'Australian Capital Territory': 'ACT',
+              'Northern Territory': 'NT',
+            }).find(([name]) => name === entry.jurisdiction)?.[1]
+            const ready = code ? STATE_GET_READY[code] : null
+            return (
+              <details key={entry.jurisdiction} className="border border-border bg-card px-3 py-2">
+                <summary className="cursor-pointer text-sm font-medium text-foreground">
+                  {entry.jurisdiction}: {entry.dateLabel} · How to get ready
+                </summary>
+                {ready && (
+                  <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+                    {ready.points.map(point => <li key={point}>{point}</li>)}
+                  </ul>
+                )}
+              </details>
+            )
+          })}
+        </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          No state parliamentary by-election is listed as scheduled on the electoral commission pages checked on 31 December 2026.
+        </p>
       </section>
 
       <section className="mt-10">

@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { lookupPostcode, normalizePostcode } from '@/lib/postcode-lookup'
 import { lookupDivision } from '@/lib/division-lookup'
+import { lookupStateDistrict, stateDistrictUnavailable } from '@/lib/state-district-lookup'
 import { geocodeAustralianAddress } from '@/lib/geocode-address'
 
 function postcodeResponse(raw: unknown) {
@@ -20,7 +21,14 @@ function divisionResponse(lat: number, lng: number) {
   if (!match) {
     return Response.json({ error: 'No federal electorate matched that location.' }, { status: 404 })
   }
-  return Response.json({ ...match, lat, lng })
+  const stateDistrict = lookupStateDistrict(lat, lng, match.state)
+  return Response.json({
+    ...match,
+    lat,
+    lng,
+    stateDistrict,
+    stateDistrictUnavailable: stateDistrict ? null : stateDistrictUnavailable(match.state),
+  })
 }
 
 export async function GET(request: NextRequest) {
@@ -61,12 +69,15 @@ export async function POST(request: NextRequest) {
         return Response.json({ error: 'That address did not match this postcode.' }, { status: 422 })
       }
     }
+    const stateDistrict = lookupStateDistrict(geocoded.lat, geocoded.lng, match.state)
     return Response.json({
       ...match,
       lat: geocoded.lat,
       lng: geocoded.lng,
       label: geocoded.label,
       postcode: geocoded.postcode ?? postcode,
+      stateDistrict,
+      stateDistrictUnavailable: stateDistrict ? null : stateDistrictUnavailable(match.state),
     })
   }
 
