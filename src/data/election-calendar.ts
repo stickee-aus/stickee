@@ -8,6 +8,7 @@ export interface ElectionCalendarEntry {
   election: string
   dateLabel: string
   certainty: 'Fixed date' | 'Fixed-cycle date' | 'Due by'
+  isoDate: string | null
   source: string
   sourceUrl: string
 }
@@ -27,6 +28,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'NSW state election',
     dateLabel: 'Saturday 13 March 2027',
     certainty: 'Fixed date',
+    isoDate: '2027-03-13',
     source: 'NSW Electoral Commission',
     sourceUrl: 'https://elections.nsw.gov.au/elections/state-elections/2027-nsw-state-election',
   },
@@ -35,6 +37,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'Northern Territory Legislative Assembly election',
     dateLabel: 'Saturday 26 August 2028',
     certainty: 'Fixed-cycle date',
+    isoDate: '2028-08-26',
     source: 'NT Electoral Commission: next Legislative Assembly election scheduled for August 2028; fourth Saturday in August every 4 years',
     sourceUrl: 'https://ntec.nt.gov.au/about-us',
   },
@@ -43,6 +46,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'ACT Legislative Assembly election',
     dateLabel: 'Saturday 21 October 2028',
     certainty: 'Fixed date',
+    isoDate: '2028-10-21',
     source: 'Elections ACT',
     sourceUrl: 'https://www.elections.act.gov.au/elections/our-electoral-system/electorate-boundaries/redistributions/20262027-redistribution',
   },
@@ -51,6 +55,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'Queensland state general election',
     dateLabel: 'Saturday 28 October 2028',
     certainty: 'Fixed-cycle date',
+    isoDate: '2028-10-28',
     source: 'Electoral Commission of Queensland: state general elections every four years on the last Saturday in October; 2024 election held 26 October 2024',
     sourceUrl: 'https://www.ecq.qld.gov.au/elections/election-events',
   },
@@ -59,6 +64,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'Western Australian state election',
     dateLabel: 'Saturday 10 March 2029',
     certainty: 'Fixed-cycle date',
+    isoDate: '2029-03-10',
     source: 'Western Australian Electoral Commission: last election 8 March 2025; state general elections on the second Saturday in March every four years',
     sourceUrl: 'https://www.elections.wa.gov.au/elections/state',
   },
@@ -67,6 +73,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'Tasmanian House of Assembly election',
     dateLabel: 'Due by August 2029',
     certainty: 'Due by',
+    isoDate: null,
     source: 'Tasmanian Electoral Commission: last election 19 July 2025; term up to 4 years; date not fixed',
     sourceUrl: 'https://www.tec.tas.gov.au/house-of-assembly/',
   },
@@ -75,6 +82,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'South Australian state election',
     dateLabel: 'Saturday 16 March 2030',
     certainty: 'Fixed-cycle date',
+    isoDate: '2030-03-16',
     source: 'Electoral Commission of South Australia: 2026 election held 21 March 2026; House of Assembly Candidate Guide says polling day is the third Saturday in March every fourth year',
     sourceUrl: 'https://www.ecsa.sa.gov.au/images/Compliance%20branch/Forms%20and%20guides/Guides/SE2026/RO%2016%20Candidate%20Guide%20HA.pdf',
   },
@@ -83,6 +91,7 @@ export const STATE_AND_TERRITORY_ELECTIONS: ElectionCalendarEntry[] = [
     election: 'Victorian state election',
     dateLabel: 'Saturday 30 November 2030',
     certainty: 'Fixed date',
+    isoDate: '2030-11-30',
     source: 'Victorian Electoral Commission',
     sourceUrl: 'https://www.vec.vic.gov.au/voting/types-of-elections/state-elections',
   },

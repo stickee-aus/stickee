@@ -7,6 +7,7 @@ import { MPIndex } from '@/lib/mock-data'
 import { lookupPostcode, normalizePostcode, type PostcodeLookupResult } from '@/lib/postcode-lookup'
 import { useObjectives } from '@/hooks/useObjectives'
 import { SuccessCheck } from '@/components/SuccessCheck'
+import { YourElectionsPanel } from '@/components/YourElectionsPanel'
 
 const STORAGE_KEY = 'stickee:electorate'
 const POSTCODE_KEY = 'stickee:postcode'
@@ -19,6 +20,15 @@ function saveElectorate(electorate: string, postcode: string) {
   } catch {
     /* ignore */
   }
+}
+
+interface StateDistrictResult {
+  district: string
+  region: string | null
+  upperHouse: string | null
+  note: string | null
+  source: string
+  sourceUrl: string
 }
 
 function mpFor(electorate: string) {
@@ -41,6 +51,8 @@ export function PostcodeForm() {
   const [chosen, setChosen] = useState<string | null>(null)
   const [resolvedState, setResolvedState] = useState<string | null>(null)
   const [resolvedPostcode, setResolvedPostcode] = useState<string | null>(null)
+  const [stateDistrict, setStateDistrict] = useState<StateDistrictResult | null>(null)
+  const [stateDistrictUnavailable, setStateDistrictUnavailable] = useState<string | null>(null)
   const [shake, setShake] = useState(false)
 
   function showError(message: string) {
@@ -48,10 +60,12 @@ export function PostcodeForm() {
     setShake(true)
   }
 
-  function finish(electorate: string, state: string, postcode: string) {
+  function finish(electorate: string, state: string, postcode: string, district: StateDistrictResult | null = null, unavailable: string | null = null) {
     setChosen(electorate)
     setResolvedState(state)
     setResolvedPostcode(postcode)
+    setStateDistrict(district)
+    setStateDistrictUnavailable(unavailable)
     setError(null)
     saveElectorate(electorate, postcode)
     complete('find-electorate')
@@ -63,7 +77,7 @@ export function PostcodeForm() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ lat, lng }),
     })
-    const data = await response.json() as { electorate?: string; state?: string; error?: string }
+    const data = await response.json() as { electorate?: string; state?: string; error?: string; stateDistrict?: StateDistrictResult | null; stateDistrictUnavailable?: string | null }
     if (!response.ok || !data.electorate || !data.state) {
       showError(data.error ?? 'Stickee could not match that location.')
       return
@@ -72,7 +86,7 @@ export function PostcodeForm() {
       showError('That location is outside this postcode.')
       return
     }
-    finish(data.electorate, data.state, postcode || result?.postcode || '')
+    finish(data.electorate, data.state, postcode || result?.postcode || '', data.stateDistrict ?? null, data.stateDistrictUnavailable ?? null)
   }
 
   async function resolveAddress(address: string, postcode?: string) {
@@ -84,12 +98,12 @@ export function PostcodeForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ address, postcode }),
       })
-      const data = await response.json() as { electorate?: string; state?: string; postcode?: string | null; error?: string }
+      const data = await response.json() as { electorate?: string; state?: string; postcode?: string | null; error?: string; stateDistrict?: StateDistrictResult | null; stateDistrictUnavailable?: string | null }
       if (!response.ok || !data.electorate || !data.state) {
         showError(data.error ?? 'Stickee could not match that address.')
         return
       }
-      finish(data.electorate, data.state, data.postcode ?? postcode ?? '')
+      finish(data.electorate, data.state, data.postcode ?? postcode ?? '', data.stateDistrict ?? null, data.stateDistrictUnavailable ?? null)
     } catch {
       showError('Stickee could not match that address.')
     } finally {
@@ -261,6 +275,7 @@ export function PostcodeForm() {
               Stickee does not yet have a profile for this electorate.
             </p>
           )}
+          <YourElectionsPanel state={resolvedState} district={stateDistrict} unavailable={stateDistrictUnavailable} />
         </div>
       )}
     </div>
