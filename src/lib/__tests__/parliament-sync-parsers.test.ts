@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { filesToFetch, matchMember, parseDivisions } from '../../../scripts/lib/hansard-divisions.mjs'
+import { newSittingFiles } from '../../../scripts/lib/hansard-index.mjs'
+import { datasetContentChanged } from '../../../scripts/lib/parliament-dataset.mjs'
 import { listingLooksBlocked, parseBillsListing } from '../../../scripts/lib/bills-listing.mjs'
 import { billIdFromOriginatingUri, parseActsPayload } from '../../../scripts/lib/acts-feed.mjs'
 import {
@@ -55,6 +57,19 @@ describe('Hansard division parser', () => {
     expect(parsed.divisions[0].ayes).toBe(1)
     expect(parsed.votes['mp-labor-43']).toEqual(['A'])
     expect(parsed.votes['former-sussan-ley']).toEqual(['N'])
+  })
+
+  it('treats a sitting day missing from the stored dates as a new OpenAustralia file', () => {
+    const index = '<a href="2026-11-26.xml">2026-11-26.xml</a><a href="2026-12-01.xml">2026-12-01.xml</a>'
+    expect(newSittingFiles(index, ['2026-11-26'], '2025-07-22')).toEqual(['2026-12-01.xml'])
+    expect(newSittingFiles(index, ['2026-11-26', '2026-12-01'], '2025-07-22')).toEqual([])
+  })
+
+  it('does not treat a retrieval timestamp alone as a data change', () => {
+    const previous = { provenance: { retrievedAt: '2026-12-30T00:00:00.000Z', divisionCount: 1 }, divisions: [{ id: 'a' }] }
+    const next = { provenance: { retrievedAt: '2026-12-31T00:00:00.000Z', divisionCount: 1 }, divisions: [{ id: 'a' }] }
+    expect(datasetContentChanged(previous, next)).toBe(false)
+    expect(datasetContentChanged(previous, { ...next, divisions: [{ id: 'b' }] })).toBe(true)
   })
 
   it('refetches new sitting days and the latest 14-day revision window', () => {

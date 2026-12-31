@@ -2,18 +2,25 @@ name: Sync parliament data
 
 on:
   workflow_dispatch:
-  # Proposed schedule, disabled until separately approved.
-  # Sitting days: about every 30 minutes from 9:00 to 21:00 AEST.
-  # Otherwise: about 10:30 and 19:00 AEST.
-  # GitHub cron is UTC. The lines below use AEST (UTC+10).
-  # schedule:
-  #   - cron: '0,30 23 * * *'
-  #   - cron: '0,30 0-10 * * *'
-  #   - cron: '30 0 * * *'
-  #   - cron: '0 9 * * *'
+  # GitHub cron is UTC. Queensland stays on AEST (UTC+10) all year.
+  schedule:
+    # Weekdays 9:00 and 9:30 AM AEST are the previous UTC day, Sunday–Thursday.
+    - cron: '0,30 23 * * 0-4'
+    # Weekdays 10:00 AM–8:30 PM AEST.
+    - cron: '0,30 0-10 * * 1-5'
+    # Weekdays 9:00 PM AEST.
+    - cron: '0 11 * * 1-5'
+    # Every day 10:30 AM AEST.
+    - cron: '30 0 * * *'
+    # Every day 7:00 PM AEST.
+    - cron: '0 9 * * *'
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-parliament-data
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -26,18 +33,32 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Check for new OpenAustralia sitting days
+        id: index
+        run: node scripts/check-parliament-hansard-index.mjs
+
       - name: Sync House and Senate divisions
         id: divisions
+        if: steps.index.outputs.new_files == 'true'
         continue-on-error: true
         run: node scripts/sync-hansard-divisions.mjs
 
       - name: Sync Acts
         id: acts
         continue-on-error: true
-        run: node scripts/sync-acts.mjs
+        run: |
+          before=$(sha256sum src/data/acts.json | awk '{print $1}')
+          node scripts/sync-acts.mjs
+          after=$(sha256sum src/data/acts.json | awk '{print $1}')
+          if [ "$before" = "$after" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Derive bills from Hansard
         id: bills
+        if: steps.index.outputs.new_files == 'true' || steps.acts.outputs.changed == 'true'
         continue-on-error: true
         run: node scripts/sync-bills.mjs
 
@@ -59,8 +80,13 @@ jobs:
           fi
 
       - name: Fail if a sync or validation failed
-        if: steps.divisions.outcome != 'success' || steps.bills.outcome != 'success' || steps.acts.outcome != 'success' || steps.validate.outcome != 'success'
+        if: >
+          (steps.index.outputs.new_files == 'true' && steps.divisions.outcome != 'success') ||
+          steps.acts.outcome != 'success' ||
+          ((steps.index.outputs.new_files == 'true' || steps.acts.outputs.changed == 'true') && steps.bills.outcome != 'success') ||
+          steps.validate.outcome != 'success'
         run: |
+          echo "index=${{ steps.index.outcome }}"
           echo "divisions=${{ steps.divisions.outcome }}"
           echo "bills=${{ steps.bills.outcome }}"
           echo "acts=${{ steps.acts.outcome }}"

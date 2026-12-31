@@ -98,10 +98,30 @@ export function assertBillsDataset(dataset) {
   }
 }
 
+function withoutRetrievalStamp(dataset) {
+  const copy = structuredClone(dataset)
+  if (copy?.provenance) {
+    delete copy.provenance.retrieved
+    delete copy.provenance.retrievedAt
+    delete copy.provenance.refreshedDays
+  }
+  return copy
+}
+
+export function datasetContentChanged(previous, dataset) {
+  if (!previous) return true
+  return JSON.stringify(withoutRetrievalStamp(previous)) !== JSON.stringify(withoutRetrievalStamp(dataset))
+}
+
 export async function writeDataset(file, dataset, previous, { countOf, label }) {
   if (previous && typeof countOf(previous) === 'number' && countOf(dataset) < countOf(previous)) {
     throw new Error(`${label} shrank from ${countOf(previous)} to ${countOf(dataset)}; keeping last good data`)
   }
+  if (!datasetContentChanged(previous, dataset)) {
+    console.log(`${label} unchanged`)
+    return false
+  }
   await mkdir(path.dirname(file), { recursive: true })
   await writeFile(file, JSON.stringify(dataset))
+  return true
 }
