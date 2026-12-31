@@ -72,13 +72,13 @@ export function ShareButton({
       <div className="relative">
         <button
           onClick={handleNativeShare}
-          className={`flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase transition-colors ${className}`}
+          className={`flex items-center gap-1.5 text-[10px] tracking-widest uppercase transition-colors ${className}`}
           style={{ color: '#3a3a3e' }}
         >
           <Share2 className="h-3 w-3" />
           {count !== undefined ? `${count}` : 'Share'}
           {bonusPoints > 0 && (
-            <span className="font-mono text-[8px] px-1 py-0.5" style={{ color: '#2ec266', border: '1px solid #2ec26630', background: '#041008' }}>
+            <span className="text-[8px] px-1 py-0.5" style={{ color: '#2ec266', border: '1px solid #2ec26630', background: '#041008' }}>
               +{bonusPoints}pts
             </span>
           )}
@@ -93,14 +93,14 @@ export function ShareButton({
             >
               <button
                 onClick={shareTwitter}
-                className="flex w-full items-center gap-2 px-3 py-2 font-mono text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
+                className="flex w-full items-center gap-2 px-3 py-2 text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
                 style={{ color: '#3a3a3e' }}
               >
                 <ExternalLink className="h-3 w-3" /> Twitter / X
               </button>
               <button
                 onClick={copyLink}
-                className="flex w-full items-center gap-2 px-3 py-2 font-mono text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
+                className="flex w-full items-center gap-2 px-3 py-2 text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
                 style={{ color: '#3a3a3e' }}
               >
                 {copied
@@ -120,7 +120,7 @@ export function ShareButton({
     <div className="relative">
       <button
         onClick={handleNativeShare}
-        className={`flex items-center gap-1 font-mono text-[10px] transition-colors ${className}`}
+        className={`flex items-center gap-1 text-[10px] transition-colors ${className}`}
         style={{ color: '#3a3a3e' }}
         title={`Share (+${bonusPoints}pts)`}
       >
@@ -137,14 +137,14 @@ export function ShareButton({
           >
             <button
               onClick={shareTwitter}
-              className="flex w-full items-center gap-2 px-3 py-2 font-mono text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
+              className="flex w-full items-center gap-2 px-3 py-2 text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
               style={{ color: '#3a3a3e' }}
             >
               <ExternalLink className="h-3 w-3" /> Twitter / X
             </button>
             <button
               onClick={copyLink}
-              className="flex w-full items-center gap-2 px-3 py-2 font-mono text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
+              className="flex w-full items-center gap-2 px-3 py-2 text-[10px] tracking-wider uppercase hover:bg-card/50 transition-colors"
               style={{ color: '#3a3a3e' }}
             >
               {copied

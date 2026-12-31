@@ -43,13 +43,13 @@ export function AlternativesEditor({ alternatives, onChange, scenarioContext }: 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+        <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
           Step 2 · Define 2–4 alternatives to compare
         </span>
         <button
           onClick={add}
           disabled={alternatives.length >= 4}
-          className="flex items-center gap-1 font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="flex items-center gap-1 text-[10px] tracking-widest uppercase px-2.5 py-1 border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Plus size={11} /> Add
         </button>
@@ -60,7 +60,7 @@ export function AlternativesEditor({ alternatives, onChange, scenarioContext }: 
           className="rounded-lg border p-3 text-xs leading-relaxed text-muted-foreground"
           style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
         >
-          <span className="font-mono text-[9px] tracking-widest uppercase block mb-1.5" style={{ color: '#3a3a3e' }}>
+          <span className="text-[9px] tracking-widest uppercase block mb-1.5" style={{ color: '#3a3a3e' }}>
             Context
           </span>
           {scenarioContext}
@@ -75,7 +75,7 @@ export function AlternativesEditor({ alternatives, onChange, scenarioContext }: 
             style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+              <span className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
                 Option {String.fromCharCode(65 + idx)}
               </span>
               {alternatives.length > 2 && (
@@ -109,7 +109,7 @@ export function AlternativesEditor({ alternatives, onChange, scenarioContext }: 
                 <button
                   key={b.value}
                   onClick={() => update(a.id, { bias: b.value })}
-                  className="flex-1 font-mono text-[9px] tracking-widest uppercase py-1 rounded transition-colors"
+                  className="flex-1 text-[9px] tracking-widest uppercase py-1 rounded transition-colors"
                   style={{
                     color:      a.bias === b.value ? b.tone : '#5a5a5e',
                     background: a.bias === b.value ? `${b.tone}18` : 'transparent',
@@ -123,7 +123,7 @@ export function AlternativesEditor({ alternatives, onChange, scenarioContext }: 
             <input
               value={a.costLabel}
               onChange={e => update(a.id, { costLabel: e.target.value })}
-              className="w-full bg-transparent font-mono text-[10px] text-muted-foreground border-b border-border/30 pb-0.5 focus:outline-none focus:border-foreground/30"
+              className="w-full bg-transparent text-[10px] text-muted-foreground border-b border-border/30 pb-0.5 focus:outline-none focus:border-foreground/30"
               aria-label="Cost label"
             />
           </div>

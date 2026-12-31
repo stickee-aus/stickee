@@ -11,7 +11,7 @@ import { Trophy } from 'lucide-react'
 
 export function LeaderboardGrid() {
   return (
-    <div className="rounded-xl border border-dashed border-border/60 bg-card/40 p-10 text-center space-y-3">
+    <div className="border border-border bg-card p-10 text-center space-y-3">
       <Trophy className="h-6 w-6 mx-auto text-muted-foreground/60" />
       <p className="text-sm font-medium text-foreground">Predictor rankings aren&apos;t available yet</p>
       <p className="text-xs text-muted-foreground max-w-sm mx-auto">

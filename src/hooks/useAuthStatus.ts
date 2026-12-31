@@ -64,12 +64,19 @@ export function useAuthStatus() {
 
     void safeLoadStatus()
 
+    const timeout = window.setTimeout(() => {
+      if (!cancelled) {
+        setStatus(current => current.hydrated ? current : { ...INITIAL_STATUS, hydrated: true })
+      }
+    }, 4000)
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
       void safeLoadStatus()
     })
 
     return () => {
       cancelled = true
+      window.clearTimeout(timeout)
       subscription.unsubscribe()
     }
   }, [loadStatus])

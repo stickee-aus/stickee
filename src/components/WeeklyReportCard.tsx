@@ -56,14 +56,14 @@ function getCurrentWeekKey(): string {
 
 function DeltaChip({ value, suffix = '' }: { value: number; suffix?: string }) {
   if (value === 0) return (
-    <span className="inline-flex items-center gap-0.5 font-mono text-[9px]" style={{ color: '#5a5a5e' }}>
+    <span className="inline-flex items-center gap-0.5 text-[9px]" style={{ color: '#5a5a5e' }}>
       <Minus size={8} /> same
     </span>
   )
   const positive = value > 0
   return (
     <span
-      className="inline-flex items-center gap-0.5 font-mono text-[9px]"
+      className="inline-flex items-center gap-0.5 text-[9px]"
       style={{ color: positive ? '#2ec266' : '#f04747' }}
     >
       {positive ? <ArrowUp size={8} /> : <ArrowDown size={8} />}
@@ -92,10 +92,10 @@ function ActiveDayPips({ activeDays }: { activeDays: number }) {
               <div className="h-1.5 w-1.5 rounded-full" style={{ background: '#0a0a0b' }} />
             )}
           </div>
-          <span className="font-mono text-[7px]" style={{ color: '#3a3a3e' }}>{label}</span>
+          <span className="text-[7px]" style={{ color: '#3a3a3e' }}>{label}</span>
         </div>
       ))}
-      <span className="font-mono text-[10px] ml-1" style={{ color: '#f5a623' }}>
+      <span className="text-[10px] ml-1" style={{ color: '#f5a623' }}>
         {activeDays}/7
       </span>
     </div>
@@ -180,23 +180,23 @@ export function WeeklyReportCard({ civicScore = 62, onView }: WeeklyReportCardPr
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <p className="font-mono text-xs text-foreground">Weekly Civic Report</p>
+            <p className="text-xs text-foreground">Weekly Civic Report</p>
             {isNew && (
               <span
-                className="font-mono text-[8px] tracking-widest uppercase px-1.5 py-0.5 rounded-sm"
+                className="text-[8px] tracking-widest uppercase px-1.5 py-0.5 rounded-sm"
                 style={{ background: '#2ec26620', color: '#2ec266', border: '1px solid #2ec26640' }}
               >
                 New
               </span>
             )}
           </div>
-          <p className="font-mono text-[9px]" style={{ color: '#3a3a3e' }}>
+          <p className="text-[9px]" style={{ color: '#3a3a3e' }}>
             {activeDays}/7 active days · {thisWeekPts.toLocaleString()} pts earned
           </p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className={`font-mono text-sm font-bold ${gradeColor}`}>{grade}</span>
+          <span className={`text-sm font-bold ${gradeColor}`}>{grade}</span>
           <ChevronRight
             className="h-4 w-4 transition-transform duration-200"
             style={{
@@ -213,7 +213,7 @@ export function WeeklyReportCard({ civicScore = 62, onView }: WeeklyReportCardPr
 
           {/* Active days */}
           <div className="space-y-2">
-            <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+            <p className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
               Days Active This Week
             </p>
             <ActiveDayPips activeDays={stats.activeDays} />
@@ -225,44 +225,44 @@ export function WeeklyReportCard({ civicScore = 62, onView }: WeeklyReportCardPr
             <div className="space-y-0.5 border border-border p-3" style={{ background: '#0a0a0b' }}>
               <div className="flex items-center gap-1.5">
                 <Flame className="h-3 w-3" style={{ color: '#f5a623' }} />
-                <p className="font-mono text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
+                <p className="text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
                   Streak
                 </p>
               </div>
-              <p className="font-mono text-lg" style={{ color: '#f5a623' }}>{streak.count}d</p>
+              <p className="text-lg" style={{ color: '#f5a623' }}>{streak.count}d</p>
               <DeltaChip value={stats.activeDays > 4 ? +1 : 0} suffix="d" />
             </div>
 
             <div className="space-y-0.5 border border-border p-3" style={{ background: '#0a0a0b' }}>
               <div className="flex items-center gap-1.5">
                 <Star className="h-3 w-3" style={{ color: '#f5a623' }} />
-                <p className="font-mono text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
+                <p className="text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
                   Points
                 </p>
               </div>
-              <p className="font-mono text-lg text-foreground">{stats.pointsEarned.toLocaleString()}</p>
+              <p className="text-lg text-foreground">{stats.pointsEarned.toLocaleString()}</p>
               <DeltaChip value={+stats.pointsEarned} suffix="pts" />
             </div>
 
             <div className="space-y-0.5 border border-border p-3" style={{ background: '#0a0a0b' }}>
               <div className="flex items-center gap-1.5">
                 <TrendingUp className="h-3 w-3" style={{ color: '#3b82f6' }} />
-                <p className="font-mono text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
+                <p className="text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
                   Predictions
                 </p>
               </div>
-              <p className="font-mono text-lg" style={{ color: '#3b82f6' }}>{stats.predictionsThisWeek}</p>
+              <p className="text-lg" style={{ color: '#3b82f6' }}>{stats.predictionsThisWeek}</p>
               <DeltaChip value={stats.accuracyDelta} suffix="% accuracy" />
             </div>
 
             <div className="space-y-0.5 border border-border p-3" style={{ background: '#0a0a0b' }}>
               <div className="flex items-center gap-1.5">
                 <Target className="h-3 w-3" style={{ color: '#2ec266' }} />
-                <p className="font-mono text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
+                <p className="text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
                   Civic Score
                 </p>
               </div>
-              <p className={`font-mono text-lg ${gradeColor}`}>{stats.civicScore}</p>
+              <p className={`text-lg ${gradeColor}`}>{stats.civicScore}</p>
               <DeltaChip value={stats.scoreDelta} />
             </div>
           </div>
@@ -273,15 +273,15 @@ export function WeeklyReportCard({ civicScore = 62, onView }: WeeklyReportCardPr
             style={{ background: '#0a1a10', borderColor: '#2ec26630' }}
           >
             <div>
-              <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#2ec266' }}>
+              <p className="text-[9px] tracking-widest uppercase" style={{ color: '#2ec266' }}>
                 Your rank this week
               </p>
-              <p className="font-mono text-xs text-foreground mt-0.5">
+              <p className="text-xs text-foreground mt-0.5">
                 Top <span style={{ color: '#2ec266' }}>{stats.percentileRank}%</span> of users in{' '}
                 <span style={{ color: '#2ec266' }}>NSW</span>
               </p>
             </div>
-            <div className="font-mono text-xs" style={{ color: '#3a3a3e' }}>
+            <div className="text-xs" style={{ color: '#3a3a3e' }}>
               🏆
             </div>
           </div>
@@ -289,14 +289,14 @@ export function WeeklyReportCard({ civicScore = 62, onView }: WeeklyReportCardPr
           {/* Top focus area */}
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+              <p className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
                 Top Focus Area
               </p>
-              <p className="font-mono text-xs text-foreground mt-0.5">{stats.topPillar}</p>
+              <p className="text-xs text-foreground mt-0.5">{stats.topPillar}</p>
             </div>
             <Link
               href="/issues"
-              className="font-mono text-[9px] tracking-widest uppercase px-3 py-1.5 border border-border hover:bg-card/50 transition-colors"
+              className="text-[9px] tracking-widest uppercase px-3 py-1.5 border border-border hover:bg-card/50 transition-colors"
               style={{ color: '#3a3a3e' }}
             >
               Explore →
@@ -305,7 +305,7 @@ export function WeeklyReportCard({ civicScore = 62, onView }: WeeklyReportCardPr
 
           {/* Next week nudge */}
           <div
-            className="p-3 border font-mono text-[10px] leading-relaxed"
+            className="p-3 border text-[10px] leading-relaxed"
             style={{ background: '#0a0a0b', borderColor: '#2a2a2e', color: '#5a5a5e' }}
           >
             <span style={{ color: '#f5a623' }}>This week:</span> Check in daily to maintain your streak and push your score toward{' '}

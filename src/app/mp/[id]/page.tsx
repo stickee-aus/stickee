@@ -5,30 +5,12 @@ import { MPAvatar } from '@/components/MPAvatar'
 import { getMpPortrait } from '@/lib/mp-portraits'
 import { PageShell } from '@/components/ui/page-shell'
 import { MetadataLine } from '@/components/ui/metadata-line'
-import { ArrowLeft, Users } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { MpVotingRecord } from '@/components/MpVotingRecord'
 import { analyseMpVotes, formatDivisionDate, votingProvenance } from '@/lib/mp-voting'
 import { formatCivicDate } from '@/lib/civic-dates'
 import { FARRER_MEMBER_PROVENANCE } from '@/lib/mock-data'
 
-// A per-MP "Stickee Score" used to be shown here, described as reflecting
-// how consistently the MP votes with the majority. It has been removed: the
-// underlying calculation used a fixed per-party assumption applied to a
-// small set of illustrative issues, not this MP's actual recorded votes,
-// even though real vote data is already synced from TheyVoteForYou into
-// member_votes. See docs/MP_SCORE_METHODOLOGY_REQUIREMENTS.md for what a
-// legitimate replacement needs before this is reintroduced (behind
-// NEXT_PUBLIC_MP_SCORE_ENABLED).
-//
-// Voting analysis and voting history on this page are computed from the
-// committed 48th Parliament House division dataset in
-// src/data/mp-voting-records.json, parsed from OpenAustralia's Hansard XML.
-// Votes are never inferred from party membership.
-
-// Generic, role-based responsibility statement — never a claim about what
-// this specific MP does beyond their identity fields. No portfolio,
-// ministerial, or department responsibility is implied unless verified from
-// a real source (none exists for any MP today).
 const FEDERAL_MP_RESPONSIBILITIES = [
   'Represents an electorate in the House of Representatives',
   'Votes on legislation',
@@ -55,27 +37,18 @@ export default async function MPPage({
     <PageShell width="narrow">
       <Link
         href="/reps"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Your reps
       </Link>
 
-      {/* Profile header */}
-      <div className="mb-4 flex items-start gap-5">
-        {/* Avatar */}
-        <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} />
-
+      <div className="mb-6 flex items-start gap-5 border-b border-border pb-8">
+        <MPAvatar id={mp.id} name={mp.name} partyColor={partyColor} size={88} />
         <div className="flex-1">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-foreground">{mp.name}</h1>
-              <p className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
-                <span>{mp.electorate}</span>
-                <span>House of Representatives</span>
-              </p>
-            </div>
-          </div>
-          <div className="mt-2 flex items-center gap-2">
+          <p className="text-micro-label">House of Representatives</p>
+          <h1 className="text-page-title mt-2">{mp.name}</h1>
+          <p className="mt-2 text-lead text-muted-foreground">{mp.electorate}</p>
+          <div className="mt-3 flex items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 border" style={{ backgroundColor: partyColor, borderColor: partyColor }} aria-hidden="true" />
             <span className="text-sm font-medium text-foreground">{mp.party}</span>
           </div>
@@ -98,12 +71,12 @@ export default async function MPPage({
         className="mb-3"
       />
       {(votingProvenance.dataUpTo ?? votingProvenance.to) && (
-        <p className="mb-3 text-xs text-muted-foreground">
+        <p className="mb-3 text-sm text-muted-foreground">
           Data up to {formatCivicDate(votingProvenance.dataUpTo ?? votingProvenance.to)}.
         </p>
       )}
       {mp.electorate === 'Farrer' && (
-        <p className="mb-6 text-xs leading-relaxed text-muted-foreground">
+        <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
           Member for Farrer since the {formatCivicDate(FARRER_MEMBER_PROVENANCE.elected)} by-election.
           Declared elected {formatCivicDate(FARRER_MEMBER_PROVENANCE.declared)}.
           Sworn in {formatCivicDate(FARRER_MEMBER_PROVENANCE.swornIn)}.
@@ -121,7 +94,7 @@ export default async function MPPage({
         </p>
       )}
       {portrait && (
-        <p className="mb-8 text-xs text-muted-foreground">
+        <p className="mb-8 text-sm text-muted-foreground">
           Portrait:{' '}
           <a href={portrait.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
             {portrait.source}
@@ -129,13 +102,9 @@ export default async function MPPage({
         </p>
       )}
 
-      {/* What this MP can and cannot do — generic, role-based, not a per-MP claim */}
-      <section className="mb-6 border-b border-border pb-5">
-        <div className="flex items-center gap-2 mb-3">
-          <Users className="h-4 w-4 text-muted-foreground" />
-          <h2 className="font-semibold text-foreground">What a Federal MP can and cannot do</h2>
-        </div>
-        <ul className="space-y-1.5 text-sm text-muted-foreground mb-3">
+      <section className="mb-8 border-b border-border pb-8">
+        <h2 className="text-section-title">What a Federal MP can and cannot do</h2>
+        <ul className="mt-4 space-y-2 text-body-copy text-muted-foreground">
           {FEDERAL_MP_RESPONSIBILITIES.map(item => (
             <li key={item} className="flex gap-2">
               <span aria-hidden="true">·</span>
@@ -143,7 +112,7 @@ export default async function MPPage({
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted-foreground leading-relaxed border-t border-border pt-3">
+        <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
           On their own, an MP cannot unilaterally pass or block legislation, direct a government
           department, or decide executive policy. Some MPs also hold a ministerial or shadow
           portfolio — Stickee does not yet verify or display that role for individual MPs.

@@ -53,29 +53,29 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
               }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: isWinner ? '#2ec266' : '#3a3a3e' }}>
+                <span className="text-[9px] tracking-widest uppercase" style={{ color: isWinner ? '#2ec266' : '#3a3a3e' }}>
                   Option {String.fromCharCode(65 + i)}{isWinner && ' · Recommended'}
                 </span>
-                <span className="font-mono text-[9px]" style={{ color: '#3a3a3e' }}>
+                <span className="text-[9px]" style={{ color: '#3a3a3e' }}>
                   {alt.costLabel}
                 </span>
               </div>
               <p className="text-sm font-medium text-foreground">{alt.label}</p>
               <div className="flex items-baseline gap-2">
                 <span
-                  className="font-mono text-3xl"
+                  className="text-3xl"
                   style={{ color: o.countryScore >= 60 ? '#2ec266' : o.countryScore >= 40 ? '#f5a623' : '#f04747' }}
                 >
                   {o.countryScore}
                 </span>
-                <span className="font-mono text-xs text-muted-foreground/60">/100 country score</span>
+                <span className="text-xs text-muted-foreground/60">/100 country score</span>
               </div>
               <p className="text-[11px] text-muted-foreground leading-snug">{o.headline}</p>
               <div className="flex items-center justify-between pt-1.5 border-t" style={{ borderColor: '#1e1e20' }}>
-                <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+                <span className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
                   Confidence
                 </span>
-                <span className="font-mono text-[10px]" style={{ color: '#5a5a5e' }}>{o.confidence}%</span>
+                <span className="text-[10px]" style={{ color: '#5a5a5e' }}>{o.confidence}%</span>
               </div>
             </div>
           )
@@ -88,7 +88,7 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
         style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
       >
         <div className="px-4 py-3 border-b" style={{ borderColor: '#1e1e20' }}>
-          <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+          <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
             Civic Pillar Impact · Δ score per pillar
           </span>
         </div>
@@ -96,11 +96,11 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b" style={{ borderColor: '#1e1e20' }}>
-                <th className="text-left font-mono text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
+                <th className="text-left text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
                   Pillar
                 </th>
                 {alternatives.map((a, i) => (
-                  <th key={a.id} className="text-right font-mono text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
+                  <th key={a.id} className="text-right text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
                     {String.fromCharCode(65 + i)}
                   </th>
                 ))}
@@ -115,7 +115,7 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
                     if (!impact) return <td key={o.alternativeId} className="px-4 py-2.5" />
                     return (
                       <td key={o.alternativeId} className="px-4 py-2.5 text-right">
-                        <span className="font-mono text-xs tabular-nums" style={{ color: deltaColor(impact.scoreDelta) }}>
+                        <span className="text-xs tabular-nums" style={{ color: deltaColor(impact.scoreDelta) }}>
                           {fmt(impact.scoreDelta)}
                         </span>
                       </td>
@@ -134,17 +134,17 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
           className="rounded-xl border p-4 space-y-3"
           style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
         >
-          <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+          <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
             Market reaction
           </span>
           <div className="space-y-2.5">
             {orderedOutcomes.map((o, i) => (
               <div key={o.alternativeId} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#5a5a5e' }}>
+                  <span className="text-[10px] tracking-widest uppercase" style={{ color: '#5a5a5e' }}>
                     Option {String.fromCharCode(65 + i)}
                   </span>
-                  <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
+                  <div className="flex items-center gap-3 text-xs tabular-nums">
                     <span style={{ color: deltaColor(o.marketImpact.asx200Pct) }}>
                       ASX {fmt(o.marketImpact.asx200Pct, '%')}
                     </span>
@@ -166,7 +166,7 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
           className="rounded-xl border p-4 space-y-3"
           style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
         >
-          <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+          <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
             Geopolitical risk · index Δ
           </span>
           <div className="space-y-2.5">
@@ -174,7 +174,7 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
               const tense = o.geopoliticalRiskDelta
               return (
                 <div key={o.alternativeId} className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] tracking-widest uppercase w-16" style={{ color: '#5a5a5e' }}>
+                  <span className="text-[10px] tracking-widest uppercase w-16" style={{ color: '#5a5a5e' }}>
                     Option {String.fromCharCode(65 + i)}
                   </span>
                   <div className="flex-1 h-1 relative" style={{ background: '#1e1e20' }}>
@@ -193,14 +193,14 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
                       style={{ background: '#3a3a3e' }}
                     />
                   </div>
-                  <span className="font-mono text-xs tabular-nums w-12 text-right" style={{ color: deltaColor(-tense) }}>
+                  <span className="text-xs tabular-nums w-12 text-right" style={{ color: deltaColor(-tense) }}>
                     {fmt(tense)}
                   </span>
                 </div>
               )
             })}
           </div>
-          <p className="font-mono text-[9px]" style={{ color: '#3a3a3e' }}>
+          <p className="text-[9px]" style={{ color: '#3a3a3e' }}>
             Negative = calmer, positive = more tense
           </p>
         </div>
@@ -212,7 +212,7 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
         style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
       >
         <div className="px-4 py-3 border-b" style={{ borderColor: '#1e1e20' }}>
-          <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+          <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
             Leader approval Δ · projected percentage points
           </span>
         </div>
@@ -220,11 +220,11 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b" style={{ borderColor: '#1e1e20' }}>
-                <th className="text-left font-mono text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
+                <th className="text-left text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
                   Leader
                 </th>
                 {alternatives.map((a, i) => (
-                  <th key={a.id} className="text-right font-mono text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
+                  <th key={a.id} className="text-right text-[9px] tracking-widest uppercase px-4 py-2.5" style={{ color: '#2a2a2e' }}>
                     {String.fromCharCode(65 + i)}
                   </th>
                 ))}
@@ -235,13 +235,13 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
                 <tr key={l.mpId} className="border-b" style={{ borderColor: '#0e0e10' }}>
                   <td className="px-4 py-2.5">
                     <span className="text-xs text-foreground/90">{l.name}</span>
-                    <span className="font-mono text-[9px] ml-2" style={{ color: '#3a3a3e' }}>{l.party}</span>
+                    <span className="text-[9px] ml-2" style={{ color: '#3a3a3e' }}>{l.party}</span>
                   </td>
                   {orderedOutcomes.map(o => {
                     const d = o.leaderImpact.approvalDeltaByMp[l.mpId] ?? 0
                     return (
                       <td key={o.alternativeId} className="px-4 py-2.5 text-right">
-                        <span className="font-mono text-xs tabular-nums" style={{ color: deltaColor(d) }}>
+                        <span className="text-xs tabular-nums" style={{ color: deltaColor(d) }}>
                           {fmt(d, 'pp')}
                         </span>
                       </td>
@@ -263,7 +263,7 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
             style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+              <span className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
                 Option {String.fromCharCode(65 + i)} · Public sentiment
               </span>
             </div>
@@ -271,19 +271,19 @@ export function OutcomeMatrix({ alternatives, outcomes, recommendedId }: Props) 
               <div style={{ width: `${o.sentiment.approvePct}%`, background: '#2ec266' }} />
               <div style={{ width: `${o.sentiment.disapprovePct}%`, background: '#f04747' }} />
             </div>
-            <div className="flex items-center justify-between font-mono text-[10px]">
+            <div className="flex items-center justify-between text-[10px]">
               <span style={{ color: '#2ec266' }}>{o.sentiment.approvePct}% approve</span>
               <span style={{ color: '#f04747' }}>{o.sentiment.disapprovePct}% disapprove</span>
             </div>
             {o.sentiment.topEndorsements[0] && (
               <p className="text-[11px] leading-snug" style={{ color: '#9aa39a' }}>
-                <span className="font-mono text-[9px] tracking-widest uppercase block mb-1" style={{ color: '#2ec266' }}>For</span>
+                <span className="text-[9px] tracking-widest uppercase block mb-1" style={{ color: '#2ec266' }}>For</span>
                 &ldquo;{o.sentiment.topEndorsements[0]}&rdquo;
               </p>
             )}
             {o.sentiment.topObjections[0] && (
               <p className="text-[11px] leading-snug" style={{ color: '#a39a9a' }}>
-                <span className="font-mono text-[9px] tracking-widest uppercase block mb-1" style={{ color: '#f04747' }}>Against</span>
+                <span className="text-[9px] tracking-widest uppercase block mb-1" style={{ color: '#f04747' }}>Against</span>
                 &ldquo;{o.sentiment.topObjections[0]}&rdquo;
               </p>
             )}

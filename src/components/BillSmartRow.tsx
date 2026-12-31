@@ -90,12 +90,12 @@ function GapLabel({ bill }: { bill: BillVoteRow }) {
 
 function StatusPill({ status }: { status: BillVoteRow['status'] }) {
   if (status === 'passed') return (
-    <span className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5 shrink-0" style={{ color: '#2ec266', borderColor: '#0e3020' }}>
+    <span className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5 shrink-0" style={{ color: '#2ec266', borderColor: '#0e3020' }}>
       Passed
     </span>
   )
   if (status === 'failed') return (
-    <span className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5 shrink-0" style={{ color: '#f04747', borderColor: '#3a1414' }}>
+    <span className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5 shrink-0" style={{ color: '#f04747', borderColor: '#3a1414' }}>
       Failed
     </span>
   )
@@ -157,7 +157,7 @@ export function BillSmartRow({
         <UrgencyDot urgency={bill.urgency} />
 
         <span
-          className="flex-1 min-w-0 font-mono text-xs text-foreground truncate"
+          className="flex-1 min-w-0 text-xs text-foreground truncate"
           title={bill.name}
         >
           {truncatedName}
@@ -171,7 +171,7 @@ export function BillSmartRow({
         {/* CTA / stance pill */}
         {userStance ? (
           <span
-            className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-widest border px-2 py-0.5 shrink-0"
+            className="inline-flex items-center gap-1 text-[9px] uppercase tracking-widest border px-2 py-0.5 shrink-0"
             style={{
               color: userStance === 'support' ? '#2ec266' : '#f04747',
               borderColor: userStance === 'support' ? '#0e3020' : '#3a1414',
@@ -183,7 +183,7 @@ export function BillSmartRow({
           </span>
         ) : bill.status === 'ongoing' ? (
           <button
-            className="shrink-0 border px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest transition-colors hover:opacity-70"
+            className="shrink-0 border px-2.5 py-1 text-[9px] uppercase tracking-widest transition-colors hover:opacity-70"
             style={{ borderColor: '#2ec266', color: '#2ec266' }}
             onClick={e => { e.stopPropagation(); openCampaign('support') }}
           >
@@ -198,10 +198,10 @@ export function BillSmartRow({
       {isExpanded && (
         <div className="border-t border-border px-4 py-4 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200" style={{ background: '#0d0d0e' }}>
           {/* Full title */}
-          <h3 className="font-mono text-sm text-foreground leading-snug">{bill.name}</h3>
+          <h3 className="text-sm text-foreground leading-snug">{bill.name}</h3>
 
           {/* Plain English */}
-          <blockquote className="font-mono text-xs text-muted-foreground leading-relaxed border border-border/50 px-4 py-3">
+          <blockquote className="text-xs text-muted-foreground leading-relaxed border border-border/50 px-4 py-3">
             {bill.eli15}
           </blockquote>
 
@@ -240,14 +240,14 @@ export function BillSmartRow({
               <div className="flex gap-2">
                 <button
                   onClick={() => openCampaign('support')}
-                  className="flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors hover:opacity-70"
+                  className="flex items-center gap-1.5 border px-3 py-1.5 text-[10px] uppercase tracking-widest transition-colors hover:opacity-70"
                   style={{ borderColor: '#0e3020', color: '#2ec266' }}
                 >
                   <CheckCircle2 size={10} /> Support
                 </button>
                 <button
                   onClick={() => openCampaign('oppose')}
-                  className="flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors hover:opacity-70"
+                  className="flex items-center gap-1.5 border px-3 py-1.5 text-[10px] uppercase tracking-widest transition-colors hover:opacity-70"
                   style={{ borderColor: '#3a1414', color: '#f04747' }}
                 >
                   <XCircle size={10} /> Oppose
@@ -256,7 +256,7 @@ export function BillSmartRow({
             )}
             <button
               onClick={() => onViewChamber(bill.id)}
-              className="ml-auto font-mono text-[10px] text-muted-foreground hover:text-foreground transition-colors tracking-widest"
+              className="ml-auto text-[10px] text-muted-foreground hover:text-foreground transition-colors tracking-widest"
             >
               View Chamber →
             </button>

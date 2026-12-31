@@ -166,7 +166,7 @@ export function ParliamentExperienceClient({
                   <RecordRow
                     label={bill.name}
                     meta={`${bill.totalFor} for · ${bill.totalAgainst} against`}
-                    value={<span className="font-mono text-sm text-foreground">{parlPct}%</span>}
+                    value={<span className="text-sm text-foreground">{parlPct}%</span>}
                     status={bill.status !== 'ongoing' ? (
                       <StatusLabel status={bill.status === 'passed' ? 'passed' : 'voided'} label={bill.status === 'passed' ? 'Passed' : 'Failed'} />
                     ) : undefined}

@@ -53,7 +53,7 @@ export function SenateStateDetailPanel({ state, liveElectionState }: SenateState
                     aria-hidden="true"
                   />
                   <span className="flex-1 text-foreground">{group.partyShort || group.party}</span>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     {group.pct !== null ? `${group.pct}%` : group.votes.toLocaleString()}
                   </span>
                 </li>

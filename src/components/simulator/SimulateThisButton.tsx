@@ -40,7 +40,7 @@ export function SimulateThisButton({ entity, size = 'sm', label, className }: Pr
             <Sparkles size={16} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-mono text-[10px] tracking-widest uppercase mb-0.5" style={{ color: '#2ec266' }}>
+            <p className="text-[10px] tracking-widest uppercase mb-0.5" style={{ color: '#2ec266' }}>
               Decision Simulator
             </p>
             <p className="text-sm font-medium text-foreground leading-snug">{text}</p>
@@ -57,7 +57,7 @@ export function SimulateThisButton({ entity, size = 'sm', label, className }: Pr
     return (
       <Link
         href={href}
-        className={`inline-flex items-center gap-1 font-mono text-[10px] tracking-widest uppercase transition-colors ${className ?? ''}`}
+        className={`inline-flex items-center gap-1 text-[10px] tracking-widest uppercase transition-colors ${className ?? ''}`}
         style={{ color: '#2ec266' }}
       >
         <Sparkles size={10} />
@@ -70,7 +70,7 @@ export function SimulateThisButton({ entity, size = 'sm', label, className }: Pr
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 border transition-colors hover:text-foreground hover:border-foreground/40 ${className ?? ''}`}
+      className={`inline-flex items-center gap-1.5 text-[10px] tracking-widest uppercase px-2.5 py-1 border transition-colors hover:text-foreground hover:border-foreground/40 ${className ?? ''}`}
       style={{
         color: '#2ec266',
         borderColor: '#0e3020',

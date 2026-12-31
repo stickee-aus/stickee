@@ -47,7 +47,7 @@ function CommentItem({
     <div className={`flex gap-3 ${depth > 0 ? 'pl-6 border-l border-border/40 ml-3' : ''}`}>
       {/* Avatar */}
       <div
-        className="h-7 w-7 shrink-0 flex items-center justify-center font-mono text-[9px] font-medium"
+        className="h-7 w-7 shrink-0 flex items-center justify-center text-[9px] font-medium"
         style={{ background: '#1e1e20', color: gs.color }}
       >
         {initials(comment.authorName)}
@@ -56,25 +56,25 @@ function CommentItem({
       <div className="flex-1 min-w-0">
         {/* Header */}
         <div className="flex items-center gap-2 flex-wrap mb-1">
-          <span className="font-mono text-xs text-foreground">{comment.authorName}</span>
+          <span className="text-xs text-foreground">{comment.authorName}</span>
           {comment.civicScore && (
-            <span className="font-mono text-[9px]" style={gs}>
+            <span className="text-[9px]" style={gs}>
               {scoreToGrade(comment.civicScore)} · {comment.civicScore}
             </span>
           )}
-          <span className="font-mono text-[9px] text-muted-foreground">{comment.authorHandle}</span>
-          <span className="font-mono text-[9px] text-muted-foreground">·</span>
-          <span className="font-mono text-[9px] text-muted-foreground">{relativeTime(comment.createdAt)}</span>
+          <span className="text-[9px] text-muted-foreground">{comment.authorHandle}</span>
+          <span className="text-[9px] text-muted-foreground">·</span>
+          <span className="text-[9px] text-muted-foreground">{relativeTime(comment.createdAt)}</span>
         </div>
 
         {/* Body */}
-        <p className="font-mono text-xs text-foreground leading-relaxed">{comment.body}</p>
+        <p className="text-xs text-foreground leading-relaxed">{comment.body}</p>
 
         {/* Reply button */}
         {depth === 0 && (
           <button
             onClick={() => onReply(comment.id, comment.authorHandle)}
-            className="mt-1.5 flex items-center gap-1 font-mono text-[9px] tracking-widest uppercase transition-colors hover:text-foreground"
+            className="mt-1.5 flex items-center gap-1 text-[9px] tracking-widest uppercase transition-colors hover:text-foreground"
             style={{ color: '#3a3a3e' }}
           >
             <CornerDownRight className="h-2.5 w-2.5" /> Reply
@@ -135,7 +135,7 @@ function ComposeBox({
       <div className="border-t border-border p-4" style={{ background: '#0a0a0b' }}>
         <Link
           href="/auth/sign-in"
-          className="flex items-center justify-center border border-border px-4 py-3 font-mono text-[10px] uppercase tracking-widest text-foreground transition-colors hover:bg-card/50"
+          className="flex items-center justify-center border border-border px-4 py-3 text-[10px] uppercase tracking-widest text-foreground transition-colors hover:bg-card/50"
         >
           Sign in to comment
         </Link>
@@ -147,7 +147,7 @@ function ComposeBox({
     <div className="border-t border-border p-4 space-y-2" style={{ background: '#0a0a0b' }}>
       {replyTo && (
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#f5a623' }}>
+          <span className="text-[9px] tracking-widest uppercase" style={{ color: '#f5a623' }}>
             Replying to {replyTo.handle}
           </span>
           <button onClick={onClearReply} className="text-muted-foreground hover:text-foreground transition-colors">
@@ -166,7 +166,7 @@ function ComposeBox({
           }}
           rows={2}
           placeholder="Add to the civic conversation…"
-          className="flex-1 resize-none border border-border bg-background px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-white/20 transition-colors"
+          className="flex-1 resize-none border border-border bg-background px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-white/20 transition-colors"
         />
         <button
           onClick={handleSubmit}
@@ -182,8 +182,8 @@ function ComposeBox({
       </div>
 
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[9px] text-muted-foreground">⌘↵ to post</span>
-        <span className="font-mono text-[9px]" style={{ color: overLimit ? '#f04747' : '#3a3a3e' }}>
+        <span className="text-[9px] text-muted-foreground">⌘↵ to post</span>
+        <span className="text-[9px]" style={{ color: overLimit ? '#f04747' : '#3a3a3e' }}>
           {charCount}/500
         </span>
       </div>
@@ -224,7 +224,7 @@ export function CommentDrawer({ postId, postTitle, open, onClose }: CommentDrawe
         <div className="flex items-center justify-between px-4 py-3 border-b border-border shrink-0">
           <div className="flex items-center gap-2">
             <MessageCircle className="h-4 w-4" style={{ color: '#5a5a5e' }} />
-            <span className="font-mono text-xs text-foreground">
+            <span className="text-xs text-foreground">
               {totalCount} comment{totalCount !== 1 ? 's' : ''}
             </span>
           </div>
@@ -235,7 +235,7 @@ export function CommentDrawer({ postId, postTitle, open, onClose }: CommentDrawe
 
         {postTitle && (
           <div className="px-4 py-2 border-b border-border shrink-0">
-            <p className="font-mono text-[10px] text-muted-foreground line-clamp-1">{postTitle}</p>
+            <p className="text-[10px] text-muted-foreground line-clamp-1">{postTitle}</p>
           </div>
         )}
 
@@ -244,8 +244,8 @@ export function CommentDrawer({ postId, postTitle, open, onClose }: CommentDrawe
           {comments.length === 0 ? (
             <div className="py-8 text-center">
               <MessageCircle className="h-8 w-8 mx-auto mb-3" style={{ color: '#2a2a2e' }} />
-              <p className="font-mono text-xs text-muted-foreground">No comments yet.</p>
-              <p className="font-mono text-[10px] mt-1" style={{ color: '#3a3a3e' }}>Be the first to add to the conversation.</p>
+              <p className="text-xs text-muted-foreground">No comments yet.</p>
+              <p className="text-[10px] mt-1" style={{ color: '#3a3a3e' }}>Be the first to add to the conversation.</p>
             </div>
           ) : (
             comments.map(comment => (

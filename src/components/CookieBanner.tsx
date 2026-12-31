@@ -86,7 +86,7 @@ export function CookieBanner() {
       {adjusting ? (
         <div className="mx-auto max-w-5xl px-6 py-5 space-y-5">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-muted-foreground">
+            <p className="text-[10px] tracking-[0.22em] uppercase text-muted-foreground">
               Cookie preferences
             </p>
             <button
@@ -102,15 +102,15 @@ export function CookieBanner() {
             {/* Essential — always on */}
             <div className="border border-border p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-foreground">Essential</span>
+                <span className="text-xs text-foreground">Essential</span>
                 <span
-                  className="font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 border"
+                  className="text-[9px] uppercase tracking-widest px-2 py-0.5 border"
                   style={{ borderColor: 'var(--status-positive)', color: 'var(--status-positive)' }}
                 >
                   Always on
                 </span>
               </div>
-              <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">
+              <p className="text-[10px] leading-relaxed text-muted-foreground">
                 Required for authentication, sessions, and core site functionality.
               </p>
             </div>
@@ -123,15 +123,15 @@ export function CookieBanner() {
               style={{ boxShadow: prefs.analytics ? 'inset 0 0 0 1px #e8e8e6' : 'none' }}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-foreground">Analytics</span>
+                <span className="text-xs text-foreground">Analytics</span>
                 <span
-                  className="font-mono text-[9px] uppercase tracking-widest"
+                  className="text-[9px] uppercase tracking-widest"
                   style={{ color: prefs.analytics ? 'var(--ink)' : 'var(--ink-muted)' }}
                 >
                   {prefs.analytics ? 'On' : 'Off'}
                 </span>
               </div>
-              <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">
+              <p className="text-[10px] leading-relaxed text-muted-foreground">
                 Helps us understand how Stickee is used so we can improve it.
               </p>
             </button>
@@ -144,15 +144,15 @@ export function CookieBanner() {
               style={{ boxShadow: prefs.personalisation ? 'inset 0 0 0 1px #e8e8e6' : 'none' }}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-foreground">Personalisation</span>
+                <span className="text-xs text-foreground">Personalisation</span>
                 <span
-                  className="font-mono text-[9px] uppercase tracking-widest"
+                  className="text-[9px] uppercase tracking-widest"
                   style={{ color: prefs.personalisation ? 'var(--ink)' : 'var(--ink-muted)' }}
                 >
                   {prefs.personalisation ? 'On' : 'Off'}
                 </span>
               </div>
-              <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">
+              <p className="text-[10px] leading-relaxed text-muted-foreground">
                 Tailors your feed, issue rankings, and recommendations to you.
               </p>
             </button>
@@ -162,15 +162,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={saveAndClose}
-              className="h-9 px-5 font-mono text-[10px] uppercase tracking-widest transition-opacity"
-              style={{ background: '#e8e8e6', color: '#0a0a0b' }}
+              className="pressable h-11 px-5 text-sm font-medium bg-foreground text-background"
             >
               Save preferences
             </button>
             <button
               type="button"
               onClick={acceptAll}
-              className="h-9 px-5 font-mono text-[10px] uppercase tracking-widest border border-border text-muted-foreground hover:text-foreground transition-colors"
+              className="h-9 px-5 text-[10px] uppercase tracking-widest border border-border text-muted-foreground hover:text-foreground transition-colors"
             >
               Accept all
             </button>

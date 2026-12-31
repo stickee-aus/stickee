@@ -14,19 +14,19 @@ function getInitials(name: string) {
   return name.split(' ').filter(Boolean).map(part => part[0]).join('').slice(0, 2).toUpperCase()
 }
 
-export function MPAvatar({ id, name, partyColor, size = 64 }: MPAvatarProps) {
+export function MPAvatar({ id, name, size = 64 }: MPAvatarProps) {
   const portrait = getMpPortrait(id)
   const [failed, setFailed] = useState(false)
   const showPhoto = Boolean(portrait?.url) && !failed
 
   return (
     <div
-      className="relative shrink-0 overflow-hidden rounded-md border border-border bg-card"
+      className="relative shrink-0 overflow-hidden rounded-[var(--radius)] border border-border bg-[var(--paper)]"
       style={{ width: size, height: size }}
     >
       <div
-        className="absolute inset-0 flex items-center justify-center font-semibold text-white"
-        style={{ backgroundColor: partyColor, fontSize: Math.max(11, Math.round(size * 0.32)) }}
+        className="absolute inset-0 flex items-center justify-center font-heading font-semibold text-[var(--ink)]"
+        style={{ backgroundColor: 'var(--paper-raised)', fontSize: Math.max(11, Math.round(size * 0.32)) }}
         aria-hidden={showPhoto}
       >
         {getInitials(name)}

@@ -43,22 +43,22 @@ export function FeaturedMarketCard({
         <div className="relative flex min-h-[300px] flex-col justify-between p-5 sm:p-7 lg:min-h-[430px]">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className="rounded-full px-3 py-1.5 font-mono text-[10px] tracking-widest uppercase backdrop-blur"
+              className="rounded-full px-3 py-1.5 text-[10px] tracking-widest uppercase backdrop-blur"
               style={{ color: catColor, background: '#0a0a0bcc', border: `1px solid ${catColor}45` }}
             >
               Featured {catLabel}
             </span>
-            <span className="rounded-full border border-white/10 bg-black/55 px-3 py-1.5 font-mono text-[10px] tracking-widest uppercase text-foreground/80 backdrop-blur">
+            <span className="rounded-full border border-white/10 bg-black/55 px-3 py-1.5 text-[10px] tracking-widest uppercase text-foreground/80 backdrop-blur">
               {market.topic}
             </span>
             {hasPosition && (
-              <span className="rounded-full border border-[#f5a62330] bg-black/55 px-3 py-1.5 font-mono text-[10px] tracking-widest uppercase text-[#f5a623] backdrop-blur">
+              <span className="rounded-full border border-[#f5a62330] bg-black/55 px-3 py-1.5 text-[10px] tracking-widest uppercase text-[#f5a623] backdrop-blur">
                 Staked
               </span>
             )}
             {!canStake && (
               <span
-                className="rounded-full border bg-black/55 px-3 py-1.5 font-mono text-[10px] tracking-widest uppercase backdrop-blur"
+                className="rounded-full border bg-black/55 px-3 py-1.5 text-[10px] tracking-widest uppercase backdrop-blur"
                 style={{ color: statusColor, borderColor: `${statusColor}45` }}
                 title="Not backed by a verified, currently-open market — staking is disabled until it is."
               >
@@ -68,7 +68,7 @@ export function FeaturedMarketCard({
           </div>
 
           <div className="max-w-2xl">
-            <p className="mb-2 font-mono text-[10px] tracking-widest uppercase text-foreground/60">
+            <p className="mb-2 text-[10px] tracking-widest uppercase text-foreground/60">
               Australian civic market · resolves {market.resolvesBy}
             </p>
             <h2 className="text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
@@ -83,19 +83,19 @@ export function FeaturedMarketCard({
 
       <div className="flex flex-col justify-between p-5 sm:p-7">
         <div>
-          <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">Current market</p>
+          <p className="text-[10px] tracking-widest uppercase text-muted-foreground">Current market</p>
           <div className="mt-3 flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-6xl leading-none sm:text-7xl" style={{ color }}>
+              <p className="text-6xl leading-none sm:text-7xl" style={{ color }}>
                 {market.probability}%
               </p>
-              <p className="mt-2 font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
+              <p className="mt-2 text-[11px] tracking-widest uppercase text-muted-foreground">
                 chance of YES
               </p>
             </div>
             <div className="pb-2 text-right">
-              <p className="font-mono text-2xl" style={{ color: '#f04747' }}>{noProbability}%</p>
-              <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">NO</p>
+              <p className="text-2xl" style={{ color: '#f04747' }}>{noProbability}%</p>
+              <p className="text-[10px] tracking-widest uppercase text-muted-foreground">NO</p>
             </div>
           </div>
 
@@ -111,18 +111,18 @@ export function FeaturedMarketCard({
             <div className="rounded-lg border border-border bg-secondary/40 p-4">
               <div className="mb-2 flex items-center gap-2 text-muted-foreground">
                 <Activity size={15} />
-                <span className="font-mono text-[10px] tracking-widest uppercase">24h move</span>
+                <span className="text-[10px] tracking-widest uppercase">24h move</span>
               </div>
-              <p className="font-mono text-xl" style={{ color: cColor }}>
+              <p className="text-xl" style={{ color: cColor }}>
                 {sign}{market.priceChange.toFixed(1)}pp
               </p>
             </div>
             <div className="rounded-lg border border-border bg-secondary/40 p-4">
               <div className="mb-2 flex items-center gap-2 text-muted-foreground">
                 <Users size={15} />
-                <span className="font-mono text-[10px] tracking-widest uppercase">Volume</span>
+                <span className="text-[10px] tracking-widest uppercase">Volume</span>
               </div>
-              <p className="font-mono text-xl text-foreground">{market.participants.toLocaleString()}</p>
+              <p className="text-xl text-foreground">{market.participants.toLocaleString()}</p>
             </div>
           </div>
 
@@ -149,19 +149,19 @@ export function FeaturedMarketCard({
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => onStake(market, 'yes')}
-                className="rounded-md border border-[#2ec26640] bg-[#2ec26612] px-4 py-3 font-mono text-[11px] tracking-widest text-[#2ec266] uppercase transition-colors hover:bg-[#2ec26622]"
+                className="rounded-md border border-[#2ec26640] bg-[#2ec26612] px-4 py-3 text-[11px] tracking-widest text-[#2ec266] uppercase transition-colors hover:bg-[#2ec26622]"
               >
                 Yes
               </button>
               <button
                 onClick={() => onStake(market, 'no')}
-                className="rounded-md border border-[#f0474740] bg-[#f0474712] px-4 py-3 font-mono text-[11px] tracking-widest text-[#f04747] uppercase transition-colors hover:bg-[#f0474722]"
+                className="rounded-md border border-[#f0474740] bg-[#f0474712] px-4 py-3 text-[11px] tracking-widest text-[#f04747] uppercase transition-colors hover:bg-[#f0474722]"
               >
                 No
               </button>
             </div>
           ) : (
-            <div className="rounded-md border border-border bg-secondary/50 py-3 text-center font-mono text-[11px] tracking-widest uppercase text-muted-foreground">
+            <div className="rounded-md border border-border bg-secondary/50 py-3 text-center text-[11px] tracking-widest uppercase text-muted-foreground">
               {statusLabel}
             </div>
           )}

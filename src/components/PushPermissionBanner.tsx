@@ -66,10 +66,10 @@ export function PushPermissionBanner() {
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className="font-mono text-xs font-medium text-foreground">
+          <p className="text-xs font-medium text-foreground">
             Stay in the loop
           </p>
-          <p className="font-mono text-[10px] text-muted-foreground mt-0.5 leading-relaxed">
+          <p className="text-[10px] text-muted-foreground mt-0.5 leading-relaxed">
             Get push alerts when your MP votes, predictions resolve, or your streak is at risk.
           </p>
 
@@ -77,7 +77,7 @@ export function PushPermissionBanner() {
             <button
               onClick={handleEnable}
               disabled={isLoading}
-              className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 transition-all disabled:opacity-50"
+              className="flex items-center gap-1.5 text-[10px] tracking-widest uppercase px-3 py-1.5 transition-all disabled:opacity-50"
               style={{ background: '#2ec266', color: '#041008' }}
             >
               {isLoading ? (
@@ -89,7 +89,7 @@ export function PushPermissionBanner() {
             </button>
             <button
               onClick={dismiss}
-              className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 border border-border text-muted-foreground hover:text-foreground transition-colors"
+              className="flex items-center gap-1.5 text-[10px] tracking-widest uppercase px-3 py-1.5 border border-border text-muted-foreground hover:text-foreground transition-colors"
             >
               <BellOff className="h-3 w-3" /> Not now
             </button>

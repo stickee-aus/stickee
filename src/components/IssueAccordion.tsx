@@ -110,7 +110,7 @@ function MetricRow({ metric }: { metric: CivicMetric }) {
       </td>
       <td className="py-3 pr-4">
         <div className="text-sm text-foreground">{metric.label}</div>
-        <div className="font-mono text-[11px] text-muted-foreground mt-0.5 hidden sm:block">
+        <div className="text-[11px] text-muted-foreground mt-0.5 hidden sm:block">
           {metric.insight}
         </div>
       </td>
@@ -118,10 +118,10 @@ function MetricRow({ metric }: { metric: CivicMetric }) {
         <Sparkline data={metric.timeSeries.map(p => p.value)} status={metric.status} />
       </td>
       <td className="py-3 text-right whitespace-nowrap">
-        <span className="font-mono text-xs" style={{ color: trendColor }}>
+        <span className="text-xs" style={{ color: trendColor }}>
           {sign}{metric.trendPercent.toFixed(1)}%
         </span>
-        <div className="font-mono text-[11px] text-muted-foreground">
+        <div className="text-[11px] text-muted-foreground">
           {metric.value.toFixed(1)}{metric.unit}
         </div>
       </td>
@@ -140,14 +140,14 @@ function DecisionRow({ decision }: { decision: (typeof DECISIONS)[number] }) {
     <tr className="border-b border-border hover:bg-card/40 transition-colors">
       <td className="py-3 pr-4">
         <div className="text-sm font-medium text-foreground">{decision.title}</div>
-        <div className="font-mono text-[11px] text-muted-foreground mt-0.5">{decision.affectsScope}</div>
+        <div className="text-[11px] text-muted-foreground mt-0.5">{decision.affectsScope}</div>
       </td>
       <td className="py-3 pr-4 hidden sm:table-cell">
-        <div className="font-mono text-xs text-muted-foreground">{maker?.name ?? '—'}</div>
+        <div className="text-xs text-muted-foreground">{maker?.name ?? '—'}</div>
       </td>
       <td className="py-3 text-right whitespace-nowrap">
         <span
-          className="font-mono text-[10px] tracking-wider uppercase px-1.5 py-0.5"
+          className="text-[10px] tracking-wider uppercase px-1.5 py-0.5"
           style={{
             color:      isImplemented ? '#2ec266' : isRejected ? '#f04747' : '#f5a623',
             border:     `1px solid ${isImplemented ? '#0e3020' : isRejected ? '#3a1414' : '#3a2e10'}`,
@@ -187,14 +187,14 @@ function PoliticianRatingRow({
       <td className="py-3 pr-4">
         <div className="flex items-center gap-2.5">
           <div
-            className="flex h-7 w-7 items-center justify-center font-mono text-[10px] font-medium shrink-0"
+            className="flex h-7 w-7 items-center justify-center text-[10px] font-medium shrink-0"
             style={{ background: '#1e1e20', color: '#5a5a5e' }}
           >
             {initials}
           </div>
           <div>
             <div className="text-sm text-foreground">{displayName}</div>
-            <div className="font-mono text-[10px] text-muted-foreground">{party}</div>
+            <div className="text-[10px] text-muted-foreground">{party}</div>
           </div>
         </div>
       </td>
@@ -211,7 +211,7 @@ function PoliticianRatingRow({
         </div>
       </td>
       <td className="py-3 text-right">
-        <span className="font-mono text-sm" style={{ color: scoreColor }}>
+        <span className="text-sm" style={{ color: scoreColor }}>
           {rating.score}<span className="text-muted-foreground text-xs">/100</span>
         </span>
       </td>
@@ -229,7 +229,7 @@ function EmailCTA({ pillar }: { pillar: CivicPillar }) {
     <>
       <div className="flex items-center justify-between gap-4 border-t border-border pt-5 mt-2">
         <div>
-          <div className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground mb-1">
+          <div className="text-[10px] tracking-widest uppercase text-muted-foreground mb-1">
             Take Action
           </div>
           <p className="text-sm text-foreground">
@@ -238,7 +238,7 @@ function EmailCTA({ pillar }: { pillar: CivicPillar }) {
         </div>
         <button
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-foreground text-background font-mono text-xs font-medium tracking-widest uppercase hover:opacity-80 transition-opacity shrink-0"
+          className="flex items-center gap-2 px-4 py-2 bg-foreground text-background text-xs font-medium tracking-widest uppercase hover:opacity-80 transition-opacity shrink-0"
         >
           <Mail className="h-3.5 w-3.5" />
           Email MP
@@ -281,7 +281,7 @@ function PillarRow({
         className="w-full flex items-center gap-4 py-4 text-left hover:bg-card/30 transition-colors px-1"
       >
         <span
-          className="font-mono text-xs font-medium px-2 py-0.5 border shrink-0 min-w-[28px] text-center"
+          className="text-xs font-medium px-2 py-0.5 border shrink-0 min-w-[28px] text-center"
           style={gs}
         >
           {g}
@@ -289,7 +289,7 @@ function PillarRow({
 
         <div className="flex-1 min-w-0">
           <div className="text-sm font-medium text-foreground">{pillar.label}</div>
-          <div className="font-mono text-[11px] text-muted-foreground mt-0.5 truncate hidden sm:block">
+          <div className="text-[11px] text-muted-foreground mt-0.5 truncate hidden sm:block">
             {pillar.headline}
           </div>
         </div>
@@ -304,13 +304,13 @@ function PillarRow({
         </div>
 
         <span
-          className="font-mono text-xs shrink-0 w-24 text-right hidden sm:block"
+          className="text-xs shrink-0 w-24 text-right hidden sm:block"
           style={{ color: trendColor }}
         >
           {trendLabel}
         </span>
 
-        <span className="font-mono text-xs text-muted-foreground shrink-0 w-4 text-center">
+        <span className="text-xs text-muted-foreground shrink-0 w-4 text-center">
           {expanded ? '−' : '+'}
         </span>
       </button>
@@ -322,7 +322,7 @@ function PillarRow({
           {/* Metrics */}
           <div>
             <div className="flex items-center justify-between py-3 border-b border-border mb-0">
-              <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+              <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
                 Key Metrics · {pillar.metrics.length} indicators
               </span>
             </div>
@@ -333,7 +333,7 @@ function PillarRow({
                 ))}
               </tbody>
             </table>
-            <p className="font-mono text-[10px] text-muted-foreground mt-3">
+            <p className="text-[10px] text-muted-foreground mt-3">
               Green &gt;3% good / Red &gt;5% bad · Source: ABS, AER, CoreLogic, AIHW
             </p>
           </div>
@@ -342,7 +342,7 @@ function PillarRow({
           {decisions.length > 0 && (
             <div>
               <div className="flex items-center justify-between py-3 border-b border-border">
-                <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+                <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
                   Related Decisions
                 </span>
               </div>
@@ -360,7 +360,7 @@ function PillarRow({
           {politicianRatings.length > 0 && (
             <div>
               <div className="flex items-center justify-between py-3 border-b border-border">
-                <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+                <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
                   Politician Ratings · {pillar.label}
                 </span>
               </div>
@@ -375,7 +375,7 @@ function PillarRow({
                   ))}
                 </tbody>
               </table>
-              <p className="font-mono text-[10px] text-muted-foreground mt-3">
+              <p className="text-[10px] text-muted-foreground mt-3">
                 Based on voting records and public policy commitments
               </p>
             </div>

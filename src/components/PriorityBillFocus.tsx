@@ -96,7 +96,7 @@ export function PriorityBillFocus({
         <div className="mb-4 border border-border p-4">
           <div className="flex items-baseline justify-between gap-4 flex-wrap">
             <p className="text-sm text-foreground">
-              <span className="font-mono font-semibold">{parlPct}%</span>
+              <span className="font-semibold">{parlPct}%</span>
               <span className="text-muted-foreground"> of recorded votes are for this bill</span>
             </p>
             <p className="text-metadata normal-case tracking-normal text-muted-foreground">

@@ -37,10 +37,12 @@ describe('Fix 1 — Government navigation destination', () => {
     expect(activePrimaryNavId('/decisions')).toBeNull()
   })
 
-  it('the bare /government route redirects to /parliament, not /decisions', () => {
+  it('the bare /government route lands on a Parliament pointer, not a silent bounce or /decisions', () => {
     const source = read('src/app/government/page.tsx')
-    expect(source).toContain("redirect('/parliament')")
+    expect(source).toContain('href="/parliament"')
+    expect(source).not.toContain("redirect('/parliament')")
     expect(source).not.toContain("redirect('/decisions')")
+    expect(read('next.config.ts')).not.toContain("destination: '/parliament'")
   })
 
   it('homepage does not link to the fictional /decisions page', () => {

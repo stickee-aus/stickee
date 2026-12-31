@@ -63,7 +63,7 @@ export default async function MarketsAdminPage() {
   return (
     <div className="space-y-8">
       <section className="space-y-2">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
           System · Prediction markets
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-foreground">Markets</h1>
@@ -98,11 +98,11 @@ export default async function MarketsAdminPage() {
                           </span>
                         )}
                       </p>
-                      <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+                      <p className="mt-1 text-[10px] text-muted-foreground">
                         {m.issue_id} · status: {m.status} · opens: {fmt(m.opens_at)} · closes: {fmt(m.closes_at)} · {openCount} open position(s)
                       </p>
                       {m.resolved_at && (
-                        <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+                        <p className="mt-1 text-[10px] text-muted-foreground">
                           resolved {fmt(m.resolved_at)} · outcome: {m.outcome} · source: {m.resolution_source}
                         </p>
                       )}

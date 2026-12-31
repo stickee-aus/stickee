@@ -36,7 +36,7 @@ export function PageHeader({
       <div className="max-w-2xl">
         {eyebrow && <p className="text-micro-label mb-2">{eyebrow}</p>}
         <h1 className="text-page-title">{title}</h1>
-        {summary && <p className="text-body-copy mt-2 text-muted-foreground">{summary}</p>}
+        {summary && <p className="text-lead mt-3 text-muted-foreground">{summary}</p>}
         {metadata && (
           <div className="mt-4">
             <MetadataLine {...metadata} />

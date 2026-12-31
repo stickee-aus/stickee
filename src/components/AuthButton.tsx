@@ -41,7 +41,7 @@ export function AuthButton() {
         {auth.isAdmin && (
           <Link
             href="/admin"
-            className="font-mono text-[10px] font-medium tracking-widest uppercase text-muted-foreground transition-colors hover:text-foreground"
+            className="text-[10px] font-medium tracking-widest uppercase text-muted-foreground transition-colors hover:text-foreground"
           >
             Admin
           </Link>

@@ -164,6 +164,10 @@ export function useNotifications() {
     let channel: ReturnType<typeof subscribeForUser> | null = null
 
     // Initial load — subscribe to realtime only after we know the userId.
+    const timeout = window.setTimeout(() => {
+      if (!cancelled) setHydrated(true)
+    }, 4000)
+
     void (async () => {
       await loadRemote()
       if (!cancelled && userIdRef.current) {
@@ -183,6 +187,7 @@ export function useNotifications() {
 
     return () => {
       cancelled = true
+      window.clearTimeout(timeout)
       authSubscription.data.subscription.unsubscribe()
       if (channel) supabase.removeChannel(channel)
     }

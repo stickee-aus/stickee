@@ -42,8 +42,8 @@ export default function ElectionsPage() {
           Dates below come from each electoral commission. A fixed-cycle date follows the commission&apos;s published rule. A due-by date means the polling day is not fixed.
         </p>
         <div className="mt-4 overflow-x-auto border border-border">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-border bg-card text-xs uppercase tracking-widest text-muted-foreground">
+          <table className="data-table">
+            <thead>
               <tr>
                 <th className="px-3 py-2 font-medium">Jurisdiction</th>
                 <th className="px-3 py-2 font-medium">Election</th>

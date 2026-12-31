@@ -37,8 +37,8 @@ function FactCard({ icon: Icon, title, body, accent }: { icon: React.ElementType
         <Icon size={13} style={{ color: accent }} />
       </div>
       <div>
-        <p className="font-mono text-[10px] uppercase tracking-wider text-foreground mb-0.5">{title}</p>
-        <p className="font-mono text-[10px] text-muted-foreground leading-relaxed">{body}</p>
+        <p className="text-[10px] uppercase tracking-wider text-foreground mb-0.5">{title}</p>
+        <p className="text-[10px] text-muted-foreground leading-relaxed">{body}</p>
       </div>
     </div>
   )
@@ -53,7 +53,7 @@ function BillFlowStep({ step, index, isLast }: { step: (typeof HOW_A_BILL_PASSES
       {/* Step number + connector */}
       <div className="flex flex-col items-center shrink-0">
         <div
-          className="w-6 h-6 flex items-center justify-center font-mono text-[10px] font-medium border z-10 relative"
+          className="w-6 h-6 flex items-center justify-center text-[10px] font-medium border z-10 relative"
           style={{ borderColor: sideColor, color: sideColor, background: '#0a0a0b' }}
         >
           {index + 1}
@@ -63,15 +63,15 @@ function BillFlowStep({ step, index, isLast }: { step: (typeof HOW_A_BILL_PASSES
       {/* Content */}
       <div className="pb-5">
         <div className="flex items-center gap-2 mb-0.5">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-foreground">{step.label}</p>
+          <p className="text-[10px] uppercase tracking-wider text-foreground">{step.label}</p>
           <span
-            className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5"
+            className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5"
             style={{ borderColor: `${sideColor}30`, color: sideColor }}
           >
             {sideLabel}
           </span>
         </div>
-        <p className="font-mono text-[10px] text-muted-foreground leading-relaxed">{step.desc}</p>
+        <p className="text-[10px] text-muted-foreground leading-relaxed">{step.desc}</p>
       </div>
     </div>
   )
@@ -90,15 +90,15 @@ export function TwoHousesExplainer() {
         <div className="p-5 space-y-4">
           <div className="flex items-center gap-2 mb-4">
             <div className="h-2 w-2" style={{ background: '#2ec266' }} />
-            <h3 className="font-mono text-[10px] uppercase tracking-widest text-foreground">Lower House</h3>
-            <span className="font-mono text-[10px] text-muted-foreground">House of Representatives</span>
+            <h3 className="text-[10px] uppercase tracking-widest text-foreground">Lower House</h3>
+            <span className="text-[10px] text-muted-foreground">House of Representatives</span>
           </div>
 
           {/* Visual representation */}
           <div className="border p-4" style={{ borderColor: '#0e3020' }}>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[10px]" style={{ color: '#2ec266' }}>150 Members</span>
-              <span className="font-mono text-[9px] text-muted-foreground">1 per electorate</span>
+              <span className="text-[10px]" style={{ color: '#2ec266' }}>150 Members</span>
+              <span className="text-[9px] text-muted-foreground">1 per electorate</span>
             </div>
             <div className="flex flex-wrap gap-1 justify-center py-2">
               {Array.from({ length: 30 }).map((_, i) => (
@@ -108,13 +108,13 @@ export function TwoHousesExplainer() {
                   style={{ backgroundColor: i < 19 ? '#E53935' : i < 20 ? '#2E7D32' : i < 23 ? '#EC407A' : '#1565C0', opacity: 0.9 }}
                 />
               ))}
-              <span className="w-full text-center font-mono text-[9px] text-muted-foreground/50 mt-1">
+              <span className="w-full text-center text-[9px] text-muted-foreground/50 mt-1">
                 (scaled · 30 of 150 seats shown)
               </span>
             </div>
             <div className="flex gap-3 justify-center flex-wrap mt-1">
               {[['#E53935','Labor 94'],['#1565C0','Coalition 42'],['#EC407A','Ind. 10'],['#2E7D32','Greens 1']].map(([c,l]) => (
-                <span key={l} className="flex items-center gap-1 font-mono text-[9px] text-muted-foreground">
+                <span key={l} className="flex items-center gap-1 text-[9px] text-muted-foreground">
                   <span className="w-2 h-2 shrink-0" style={{ backgroundColor: c as string }} />
                   {l}
                 </span>
@@ -133,27 +133,27 @@ export function TwoHousesExplainer() {
         <div className="p-5 space-y-4">
           <div className="flex items-center gap-2 mb-4">
             <div className="h-2 w-2" style={{ background: '#f04747' }} />
-            <h3 className="font-mono text-[10px] uppercase tracking-widest text-foreground">Upper House</h3>
-            <span className="font-mono text-[10px] text-muted-foreground">The Senate</span>
+            <h3 className="text-[10px] uppercase tracking-widest text-foreground">Upper House</h3>
+            <span className="text-[10px] text-muted-foreground">The Senate</span>
           </div>
 
           {/* Visual representation */}
           <div className="border p-4" style={{ borderColor: '#3a1414' }}>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[10px]" style={{ color: '#f04747' }}>76 Senators</span>
-              <span className="font-mono text-[9px] text-muted-foreground">12 per state · 2 territory</span>
+              <span className="text-[10px]" style={{ color: '#f04747' }}>76 Senators</span>
+              <span className="text-[9px] text-muted-foreground">12 per state · 2 territory</span>
             </div>
             <div className="grid grid-cols-6 gap-1.5 py-2 px-4">
               {['NSW','VIC','QLD','WA','SA','TAS'].map(state => (
                 <div key={state} className="flex flex-col items-center gap-0.5">
                   <div className="w-8 h-8 border flex items-center justify-center" style={{ borderColor: '#3a1414', background: '#1e0a0a' }}>
-                    <span className="font-mono text-[9px]" style={{ color: '#f04747' }}>{state}</span>
+                    <span className="text-[9px]" style={{ color: '#f04747' }}>{state}</span>
                   </div>
-                  <span className="font-mono text-[8px] text-muted-foreground/50">12</span>
+                  <span className="text-[8px] text-muted-foreground/50">12</span>
                 </div>
               ))}
             </div>
-            <p className="text-center font-mono text-[9px] text-muted-foreground/50 mt-1">
+            <p className="text-center text-[9px] text-muted-foreground/50 mt-1">
               Equal representation regardless of population
             </p>
           </div>
@@ -168,7 +168,7 @@ export function TwoHousesExplainer() {
 
       {/* How a bill becomes law */}
       <div className="border-t border-border p-5">
-        <h3 className="font-mono text-[10px] uppercase tracking-widest text-foreground mb-4">How a Bill Becomes Law</h3>
+        <h3 className="text-[10px] uppercase tracking-widest text-foreground mb-4">How a Bill Becomes Law</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-0 sm:gap-x-4">
           {HOW_A_BILL_PASSES.map((step, i) => (
             <BillFlowStep key={step.label} step={step} index={i} isLast={i === HOW_A_BILL_PASSES.length - 1} />
@@ -179,7 +179,7 @@ export function TwoHousesExplainer() {
       {/* Key difference callout */}
       <div className="border-t border-border p-5">
         <div className="border-l-2 border-border pl-4 py-1">
-          <p className="font-mono text-[10px] text-muted-foreground leading-relaxed">
+          <p className="text-[10px] text-muted-foreground leading-relaxed">
             <span className="text-foreground">The key difference: </span>
             The House decides <em>who governs</em> and <em>what laws get passed first</em>.
             The Senate acts as a <em>democratic safeguard</em> — it can reject or force changes to legislation

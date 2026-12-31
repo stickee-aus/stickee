@@ -48,7 +48,8 @@ export function SignInScreen({
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] w-full max-w-sm flex-col justify-center px-6 py-12">
-      <h1 className="text-center text-2xl font-semibold tracking-tight text-foreground">
+      <p className="text-micro-label text-center">Account</p>
+      <h1 className="text-page-title mt-3 text-center">
         Follow your MPs, votes and elections
       </h1>
 

@@ -40,13 +40,13 @@ export default async function SenatorPage({
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Your reps
       </Link>
 
-      <div className="mb-4 flex items-start gap-5">
-        <MPAvatar id={senator.id} name={senator.name} partyColor={partyColor} />
+      <div className="mb-6 flex items-start gap-5 border-b border-border pb-8">
+        <MPAvatar id={senator.id} name={senator.name} partyColor={partyColor} size={88} />
         <div className="flex-1">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">{senator.name}</h1>
-          <p className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
-            <span>Senator for {STATE_LABEL[senator.state]}</span>
-            <span>Senate</span>
+          <p className="text-micro-label">Senate</p>
+          <h1 className="text-page-title mt-2">{senator.name}</h1>
+          <p className="mt-2 text-lead text-muted-foreground">
+            Senator for {STATE_LABEL[senator.state]}
           </p>
           <div className="mt-2 flex items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 border" style={{ backgroundColor: partyColor, borderColor: partyColor }} aria-hidden="true" />
@@ -64,7 +64,7 @@ export default async function SenatorPage({
       />
 
       <section className="mb-6 border-b border-border pb-5">
-        <h2 className="font-semibold text-foreground">What a senator can and cannot do</h2>
+        <h2 className="text-section-title">What a senator can and cannot do</h2>
         <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
           {SENATOR_RESPONSIBILITIES.map(item => (
             <li key={item} className="flex gap-2">

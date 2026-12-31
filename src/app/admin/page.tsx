@@ -315,7 +315,7 @@ export default async function AdminOverviewPage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
               Operations · Last {WINDOW_DAYS}d
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">

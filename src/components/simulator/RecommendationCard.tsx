@@ -32,7 +32,7 @@ export function RecommendationCard({ result, alternatives, onRerun }: Props) {
             <Sparkles size={14} />
           </div>
           <div>
-            <span className="font-mono text-[10px] tracking-widest uppercase block" style={{ color: '#2ec266' }}>
+            <span className="text-[10px] tracking-widest uppercase block" style={{ color: '#2ec266' }}>
               Best decision for the country
             </span>
             <p className="text-base font-medium text-foreground mt-0.5">{winner.label}</p>
@@ -40,7 +40,7 @@ export function RecommendationCard({ result, alternatives, onRerun }: Props) {
         </div>
         <button
           onClick={onRerun}
-          className="flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-2.5 py-1.5 border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+          className="flex items-center gap-1.5 text-[10px] tracking-widest uppercase px-2.5 py-1.5 border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
         >
           <RotateCw size={11} />
           Re-run
@@ -53,32 +53,32 @@ export function RecommendationCard({ result, alternatives, onRerun }: Props) {
 
       <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t" style={{ borderColor: '#1e1e20' }}>
         <div>
-          <span className="font-mono text-[10px] tracking-widest uppercase block" style={{ color: '#3a3a3e' }}>
+          <span className="text-[10px] tracking-widest uppercase block" style={{ color: '#3a3a3e' }}>
             Country score
           </span>
-          <p className="font-mono text-2xl mt-0.5" style={{ color: '#2ec266' }}>
+          <p className="text-2xl mt-0.5" style={{ color: '#2ec266' }}>
             {winnerOutcome.countryScore}<span className="text-xs text-muted-foreground/60 ml-1">/100</span>
           </p>
         </div>
         <div>
-          <span className="font-mono text-[10px] tracking-widest uppercase block" style={{ color: '#3a3a3e' }}>
+          <span className="text-[10px] tracking-widest uppercase block" style={{ color: '#3a3a3e' }}>
             Confidence
           </span>
-          <p className="font-mono text-2xl mt-0.5 text-foreground">
+          <p className="text-2xl mt-0.5 text-foreground">
             {winnerOutcome.confidence}<span className="text-xs text-muted-foreground/60 ml-1">%</span>
           </p>
         </div>
         <div>
-          <span className="font-mono text-[10px] tracking-widest uppercase block" style={{ color: '#3a3a3e' }}>
+          <span className="text-[10px] tracking-widest uppercase block" style={{ color: '#3a3a3e' }}>
             Population simulated
           </span>
-          <p className="font-mono text-2xl mt-0.5 text-foreground">
+          <p className="text-2xl mt-0.5 text-foreground">
             {(result.populationSize / 1_000_000).toFixed(1)}<span className="text-xs text-muted-foreground/60 ml-1">M</span>
           </p>
         </div>
       </div>
 
-      <p className="font-mono text-[9px] pt-2 border-t" style={{ color: '#3a3a3e', borderColor: '#1e1e20' }}>
+      <p className="text-[9px] pt-2 border-t" style={{ color: '#3a3a3e', borderColor: '#1e1e20' }}>
         Run · seed {result.seed.toString(36)} · {new Date(result.ranAt).toLocaleString('en-AU')} · This is a stylised
         prediction sandbox; real outcomes depend on factors not modelled here.
       </p>

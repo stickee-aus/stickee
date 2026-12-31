@@ -93,7 +93,7 @@ function CompositionList({ counts, total, expanded }: { counts: Record<string, n
           <li key={party} className="flex items-center gap-2 text-sm">
             <span className="h-2.5 w-2.5 shrink-0 border" style={{ backgroundColor: color, borderColor: color }} aria-hidden="true" />
             <span className="flex-1 text-foreground">{party}</span>
-            <span className="font-mono text-xs text-muted-foreground">{count} · {pct}%</span>
+            <span className="text-xs text-muted-foreground">{count} · {pct}%</span>
           </li>
         )
       })}

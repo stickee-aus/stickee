@@ -420,14 +420,14 @@ export function HouseChamber({ selectedBillId, highlightedMPId, showLiveResults 
         <div className="space-y-1.5">
           {showLiveResults ? (
             <div className="rounded-lg border border-border/50 bg-muted/40 px-3 py-2">
-              <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">Live election results</p>
+              <p className="text-[10px] tracking-widest uppercase text-muted-foreground">Live election results</p>
               <p className="mt-1 text-[11px] leading-snug text-muted-foreground/70">
                 Seat colours show called, leading, too close, or not enough data from official AEC updates.
               </p>
             </div>
           ) : selectedBillId ? (
             <div className="rounded-lg border border-border/50 bg-muted/40 px-3 py-2">
-              <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">By party position</p>
+              <p className="text-[10px] tracking-widest uppercase text-muted-foreground">By party position</p>
             </div>
           ) : null}
           <p className="text-[11px] text-muted-foreground/50 leading-snug">

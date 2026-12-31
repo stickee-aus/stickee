@@ -26,14 +26,14 @@ function TickerItem({ pillar }: { pillar: CivicPillar }) {
 
   return (
     <div className="flex items-center gap-3 px-8 border-r border-[#1e1e20] shrink-0">
-      <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground whitespace-nowrap">
+      <span className="text-[10px] tracking-widest uppercase text-muted-foreground whitespace-nowrap">
         {pillar.label}
       </span>
-      <span className={`font-mono text-[10px] font-medium px-1.5 py-0.5 ${gradeClass(grade)}`}>
+      <span className={`text-[10px] font-medium px-1.5 py-0.5 ${gradeClass(grade)}`}>
         {grade}
       </span>
       <span
-        className="font-mono text-[10px] tracking-wider whitespace-nowrap"
+        className="text-[10px] tracking-wider whitespace-nowrap"
         style={{ color: isImproving ? '#2ec266' : isWorsening ? '#f04747' : '#5a5a5e' }}
       >
         {trendLabel(pillar)}

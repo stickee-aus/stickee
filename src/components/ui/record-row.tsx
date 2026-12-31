@@ -39,7 +39,7 @@ export function RecordRow({ label, summary, meta, details, value, status, href, 
         {meta && <p className="text-metadata mt-0.5 normal-case tracking-normal">{meta}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        {value && <span className="font-mono text-sm text-foreground">{value}</span>}
+        {value && <span className="tabular-nums text-sm text-foreground">{value}</span>}
         {status}
         {href && <span aria-hidden="true" className="text-lg leading-none text-muted-foreground">›</span>}
       </div>
