@@ -34,7 +34,7 @@ export default async function ParliamentPage() {
 
       {/* Government vs Parliament — always visible, never collapsed */}
       <p className="mt-6 text-sm text-muted-foreground">
-        Government is broader than Parliament. Executive government — the Prime Minister, Cabinet, and departments — is not covered on this page.
+        Government is broader than Parliament. Executive government, including the Prime Minister, Cabinet, and departments, is not covered on this page.
       </p>
 
       <div className="mt-8">

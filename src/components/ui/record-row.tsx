@@ -7,6 +7,7 @@ export interface RecordRowProps {
   /** One-line plain-English description, rendered in body copy — not metadata styling. */
   summary?: string
   meta?: string
+  details?: string[]
   value?: ReactNode
   status?: ReactNode
   href?: string
@@ -19,7 +20,7 @@ export interface RecordRowProps {
  * over ArticleCard wherever a list is really a register, not a set of
  * distinct stories.
  */
-export function RecordRow({ label, summary, meta, value, status, href, className }: RecordRowProps) {
+export function RecordRow({ label, summary, meta, details, value, status, href, className }: RecordRowProps) {
   const content = (
     <div
       className={cn(
@@ -30,6 +31,11 @@ export function RecordRow({ label, summary, meta, value, status, href, className
       <div className="min-w-0">
         <p className="text-body-copy font-medium text-foreground">{label}</p>
         {summary && <p className="text-body-copy mt-0.5 line-clamp-2 text-muted-foreground">{summary}</p>}
+        {details && details.length > 0 && (
+          <p className="text-metadata mt-0.5 flex flex-wrap gap-x-3 gap-y-1 normal-case tracking-normal">
+            {details.map(item => <span key={item}>{item}</span>)}
+          </p>
+        )}
         {meta && <p className="text-metadata mt-0.5 normal-case tracking-normal">{meta}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-3">

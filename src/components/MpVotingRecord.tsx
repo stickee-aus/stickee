@@ -95,9 +95,10 @@ export function MpVotingRecord({ mpId, party }: { mpId: string; party: string })
           )}
           {analysis.partyLineKind === 'party' && (
             <p className="tabular-nums">
-              Party-line alignment {analysis.partyLineAligned} / {analysis.partyLineComparable}
-              {' · '}
-              Cross-floor votes {analysis.crossFloor}
+              <span className="flex flex-wrap gap-x-3 gap-y-1">
+                <span>Party-line alignment {analysis.partyLineAligned} / {analysis.partyLineComparable}</span>
+                <span>Cross-floor votes {analysis.crossFloor}</span>
+              </span>
             </p>
           )}
         </div>

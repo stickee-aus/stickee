@@ -69,7 +69,10 @@ export default async function MPPage({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-foreground">{mp.name}</h1>
-              <p className="text-muted-foreground">{mp.electorate} · House of Representatives</p>
+              <p className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+                <span>{mp.electorate}</span>
+                <span>House of Representatives</span>
+              </p>
             </div>
           </div>
           <div className="mt-2 flex items-center gap-2">
@@ -82,8 +85,8 @@ export default async function MPPage({
       <MetadataLine
         source={
           hasRecordedVotes
-            ? '48th Parliament House divisions · Parliament of Australia Hansard (via OpenAustralia)'
-            : '48th Parliament House divisions · Parliament of Australia Hansard (via OpenAustralia) · no recorded divisions for this MP'
+            ? '48th Parliament House divisions, Parliament of Australia Hansard (via OpenAustralia)'
+            : '48th Parliament House divisions, Parliament of Australia Hansard (via OpenAustralia), no recorded divisions for this MP'
         }
         publishedDate={
           votingProvenance.from && votingProvenance.to
@@ -94,9 +97,9 @@ export default async function MPPage({
         verification={hasRecordedVotes ? 'verified' : 'unverified'}
         className="mb-3"
       />
-      {votingProvenance.to && votingProvenance.retrieved && (
+      {votingProvenance.to && (
         <p className="mb-3 text-xs text-muted-foreground">
-          Data up to {formatCivicDate(votingProvenance.to)}. Retrieved {formatCivicDate(votingProvenance.retrieved)}.
+          Data up to {formatCivicDate(votingProvenance.to)}.
         </p>
       )}
       {mp.electorate === 'Farrer' && (

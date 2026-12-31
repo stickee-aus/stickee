@@ -282,7 +282,7 @@
     transition: transform 120ms var(--motion-easing), background-color var(--motion-duration) var(--motion-easing), opacity var(--motion-duration) var(--motion-easing);
   }
   .pressable:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   .shake {
@@ -336,8 +336,8 @@
   75% { transform: translateX(4px); }
 }
 @keyframes stickee-rise {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes stickee-check {
   to { stroke-dashoffset: 0; }
@@ -356,6 +356,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pressable:active { transform: none; }
+  .group\/button:active { transform: none; }
   .shake,
   .roll-up,
   .roll-down,

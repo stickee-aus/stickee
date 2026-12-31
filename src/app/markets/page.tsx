@@ -47,7 +47,7 @@ function MarketCard({
     <article className="flex h-full flex-col rounded-md border border-border bg-card p-4">
       <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>{market.category}</span>
-        <span>Sample · {market.resolvesBy}</span>
+        <span className="flex flex-wrap justify-end gap-x-3"><span>Sample</span><span className="tabular-nums">{market.resolvesBy}</span></span>
       </div>
       <h2 className="mt-2 text-base font-semibold leading-snug text-foreground">{market.question}</h2>
       <p className="tabular-nums mt-3 text-3xl font-semibold text-foreground">{market.probability}%</p>
@@ -78,14 +78,14 @@ function MarketCard({
           <button
             type="button"
             onClick={() => predict('yes')}
-            className="pressable min-h-11 rounded-md bg-[#E6F8F1] text-sm font-semibold text-[#047857]"
+            className="pressable min-h-11 rounded-sm bg-[#E6F8F1] text-sm font-semibold text-[#047857]"
           >
             Predict Yes
           </button>
           <button
             type="button"
             onClick={() => predict('no')}
-            className="pressable min-h-11 rounded-md bg-[#FDECEC] text-sm font-semibold text-[#B42318]"
+            className="pressable min-h-11 rounded-sm bg-[#FDECEC] text-sm font-semibold text-[#B42318]"
           >
             Predict No
           </button>
@@ -122,16 +122,14 @@ export default function MarketsPage() {
 
   return (
     <PageShell width="wide">
-      <div className="mb-5 rounded-md border border-border bg-card px-4 py-3">
-        <p className="text-sm font-semibold text-foreground">Free Points Only — No Real Money</p>
-        <p className="mt-1 text-sm text-muted-foreground">Points have no cash value.</p>
-      </div>
-
-      <div className="mb-4 flex items-end justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-foreground">Markets</h1>
-        <p className="text-right text-lg font-semibold text-foreground">
-          <RollingNumber value={hydrated ? balance : null} suffix=" pts" />
-        </p>
+      <div className="mb-4">
+        <div className="flex items-end justify-between gap-3">
+          <h1 className="text-2xl font-semibold text-foreground">Markets</h1>
+          <p className="shrink-0 whitespace-nowrap text-right text-lg font-semibold tabular-nums text-foreground">
+            <RollingNumber value={hydrated ? balance : null} suffix=" pts" />
+          </p>
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground">Free points only. Points have no cash value.</p>
       </div>
 
       <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
@@ -162,8 +160,10 @@ export default function MarketsPage() {
           {positions.map(position => (
             <div key={position.id} className="border-b border-border py-3">
               <p className="text-sm font-medium text-foreground">{position.question}</p>
-              <p className="tabular-nums mt-1 text-xs text-muted-foreground">
-                {position.direction.toUpperCase()} · {position.amount} pts · sample price {position.probability}%
+              <p className="tabular-nums mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                <span>{position.direction.toUpperCase()}</span>
+                <span>{position.amount} pts</span>
+                <span>sample price {position.probability}%</span>
               </p>
             </div>
           ))}
