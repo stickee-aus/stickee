@@ -6,8 +6,10 @@ import {
   formatDivisionDate,
   formatPercent,
   getDivisionRows,
+  votingProvenance,
   type RecordedVote,
 } from '@/lib/mp-voting'
+import { formatCivicDate } from '@/lib/civic-dates'
 
 const PAGE_SIZE = 20
 const FILTERS: Array<'All' | RecordedVote> = ['All', 'Aye', 'No', 'Absent']
@@ -28,19 +30,24 @@ export function MpVotingRecord({ mpId, party }: { mpId: string; party: string })
     })
   }, [rows, filter, query])
 
+  const dataNote = votingProvenance.to && votingProvenance.retrieved
+    ? `Data up to ${formatCivicDate(votingProvenance.to)}. Retrieved ${formatCivicDate(votingProvenance.retrieved)}.`
+    : null
+
   if (!analysis || analysis.voted === 0) {
     return (
       <>
         <section className="mb-6 border-b border-border pb-5">
           <h2 className="font-semibold text-foreground">Individual voting analysis</h2>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-            No recorded House divisions for this MP in the 48th Parliament Hansard extract.
+            No recorded votes yet.
           </p>
+          {dataNote && <p className="mt-2 text-xs text-muted-foreground">{dataNote}</p>}
         </section>
         <section>
           <h2 className="font-semibold text-foreground">Voting History</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            No recorded House divisions for this MP in the 48th Parliament Hansard extract.
+            No recorded votes yet.
           </p>
         </section>
       </>
@@ -98,6 +105,7 @@ export function MpVotingRecord({ mpId, party }: { mpId: string; party: string })
 
       <section>
         <h2 className="font-semibold text-foreground">Voting History</h2>
+        {dataNote && <p className="mt-2 text-xs text-muted-foreground">{dataNote}</p>}
         <div className="mt-3 flex flex-wrap gap-2">
           {FILTERS.map(item => (
             <button

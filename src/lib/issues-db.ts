@@ -1,5 +1,3 @@
-import { issueIndex, issues as mockIssues, getVoteSummary } from '@/lib/mock-data'
-import { issueMarkets as mockIssueMarkets, type IssueMarket, type PredictionMarket } from '@/lib/mock-market-data'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import {
   mapIssueMarketRecord,
@@ -8,6 +6,7 @@ import {
   type IssueWithStats,
   type IssuesDataSource,
 } from '@/lib/issues-data'
+import type { IssueMarket, PredictionMarket } from '@/lib/mock-market-data'
 
 interface DBIssueRow {
   id: string
@@ -48,27 +47,10 @@ function mapIssueRow(row: DBIssueRow): IssueWithStats {
   }
 }
 
-function getMockIssuesWithStats(): IssueWithStats[] {
-  return mockIssues.map(issue => ({
-    ...issue,
-    voteSummary: getVoteSummary(issue.id),
-  }))
-}
-
-function getMockIssueWithStats(issueId: string): IssueWithStats | null {
-  const issue = issueIndex[issueId]
-  if (!issue) return null
-
-  return {
-    ...issue,
-    voteSummary: getVoteSummary(issueId),
-  }
-}
-
 export async function getIssuesPageData(): Promise<{
   issues: IssueWithStats[]
   markets: Record<string, IssueMarket>
-  /** 'database' only when every issue and market below is real Supabase data — never assume otherwise. */
+  /** 'database' only when the issues below are real Supabase rows. An empty list is still database data. */
   source: IssuesDataSource
 }> {
   try {
@@ -85,12 +67,12 @@ export async function getIssuesPageData(): Promise<{
         .eq('is_test_fixture', false),
     ])
 
+    if (issuesRes.error || marketsRes.error) {
+      return { issues: [], markets: {}, source: 'unavailable' }
+    }
+
     const issueRows = (issuesRes.data ?? []) as DBIssueRow[]
     const marketRows = (marketsRes.data ?? []) as IssueMarketRecord[]
-
-    if (issueRows.length === 0) {
-      return { issues: getMockIssuesWithStats(), markets: mockIssueMarkets, source: 'mock' }
-    }
 
     return {
       issues: issueRows.map(mapIssueRow),
@@ -100,23 +82,15 @@ export async function getIssuesPageData(): Promise<{
       source: 'database',
     }
   } catch {
-    return { issues: getMockIssuesWithStats(), markets: mockIssueMarkets, source: 'mock' }
+    return { issues: [], markets: {}, source: 'unavailable' }
   }
 }
 
 export async function getIssueDetailData(issueId: string): Promise<{
   issue: IssueWithStats
-  /**
-   * The canonical Forecasts-page market shape (same mapper/eligibility rules
-   * as /predictions), never the older IssueMarket type. Only ever populated
-   * from a real issue_markets row — the mock fallback below intentionally
-   * returns null here, never a demo market, per ISSUE_DETAIL_V1_REPORT.md's
-   * "no mock fallback" rule for the Forecasts section.
-   */
   market: PredictionMarket | null
-  /** 'database' only when the issue itself is real Supabase data — never assume otherwise. */
-  source: IssuesDataSource
-} | null> {
+  source: 'database'
+} | { unavailable: true } | null> {
   try {
     const supabase = await createServerSupabaseClient()
     const [issueRes, marketRes] = await Promise.all([
@@ -134,6 +108,8 @@ export async function getIssueDetailData(issueId: string): Promise<{
         .maybeSingle(),
     ])
 
+    if (issueRes.error || marketRes.error) return { unavailable: true }
+
     if (issueRes.data) {
       return {
         issue: mapIssueRow(issueRes.data as DBIssueRow),
@@ -141,16 +117,9 @@ export async function getIssueDetailData(issueId: string): Promise<{
         source: 'database',
       }
     }
+
+    return null
   } catch {
-    // Fall through to mock data.
-  }
-
-  const issue = getMockIssueWithStats(issueId)
-  if (!issue) return null
-
-  return {
-    issue,
-    market: null,
-    source: 'mock',
+    return { unavailable: true }
   }
 }

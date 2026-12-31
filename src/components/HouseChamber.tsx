@@ -31,12 +31,12 @@ function formatElectionUpdatedAt(value: string | null) {
 
 // ─── Chamber seat layout ──────────────────────────────────────────────────────
 // 150 seats ordered as: Labor (0–93) | Greens (94) | Ind (95–104) | CA (105)
-//                       | KAP (106) | One Nation (107) | Coalition (108–149)
+//                       | KAP (106) | One Nation (107–108) | Coalition (109–149)
 //
 // SVG viewBox: 0 0 900 560
 //   Government (left):  seat indices 0–93  (94 Labor seats)
-//   Crossbench (centre): seat indices 94–107 (14 seats)
-//   Opposition (right): seat indices 108–149 (42 Coalition seats)
+//   Crossbench (centre): seat indices 94–108 (15 seats)
+//   Opposition (right): seat indices 109–149 (41 Coalition seats)
 //   Speaker's chair:    bottom centre (450, 530)
 
 interface SeatPos {
@@ -50,8 +50,8 @@ interface SeatPos {
 // Arc centre is at (CX, CY) below the SVG; seats fan upward in concentric arcs.
 // Positions are sorted left→right by angle so that:
 //   - Labor (seatIndex 0–93)   maps to the LEFT side of the arc  (government)
-//   - Crossbench (94–107)      maps to the CENTRE
-//   - Coalition (108–149)      maps to the RIGHT side            (opposition)
+//   - Crossbench (94–108)      maps to the CENTRE
+//   - Coalition (109–149)      maps to the RIGHT side            (opposition)
 function buildChamberPositions(): SeatPos[] {
   const CX       = 450
   const CY       = 560           // arc centre, below SVG bottom edge
@@ -91,7 +91,7 @@ function buildChamberPositions(): SeatPos[] {
     x: Math.round(p.x * 100) / 100,
     y: Math.round(p.y * 100) / 100,
     seatIndex: idx,
-    section: idx < 94 ? 'govt' : idx >= 108 ? 'opp' : 'cross',
+    section: idx < 94 ? 'govt' : idx >= 109 ? 'opp' : 'cross',
   }))
 }
 

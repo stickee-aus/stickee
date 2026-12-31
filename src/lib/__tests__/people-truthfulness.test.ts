@@ -133,7 +133,7 @@ describe('/mp/[id] — genuine MP identity is retained, fabricated records are n
 
   it('shows an honest empty state when an MP has no recorded divisions', () => {
     const record = read('src/components/MpVotingRecord.tsx')
-    expect(record).toContain('No recorded House divisions for this MP in the 48th Parliament Hansard extract.')
+    expect(record).toContain('No recorded votes yet.')
     expect(record).not.toContain('PARTY_VOTE_MAP')
   })
 })

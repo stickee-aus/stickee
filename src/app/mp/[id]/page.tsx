@@ -8,6 +8,8 @@ import { MetadataLine } from '@/components/ui/metadata-line'
 import { ArrowLeft, Users } from 'lucide-react'
 import { MpVotingRecord } from '@/components/MpVotingRecord'
 import { analyseMpVotes, formatDivisionDate, votingProvenance } from '@/lib/mp-voting'
+import { formatCivicDate } from '@/lib/civic-dates'
+import { FARRER_MEMBER_PROVENANCE } from '@/lib/mock-data'
 
 // A per-MP "Stickee Score" used to be shown here, described as reflecting
 // how consistently the MP votes with the majority. It has been removed: the
@@ -88,9 +90,33 @@ export default async function MPPage({
             ? `${formatDivisionDate(votingProvenance.from)} – ${formatDivisionDate(votingProvenance.to)}`
             : undefined
         }
+        retrievedDate={votingProvenance.retrieved ? formatCivicDate(votingProvenance.retrieved) : undefined}
         verification={hasRecordedVotes ? 'verified' : 'unverified'}
         className="mb-3"
       />
+      {votingProvenance.to && votingProvenance.retrieved && (
+        <p className="mb-3 text-xs text-muted-foreground">
+          Data up to {formatCivicDate(votingProvenance.to)}. Retrieved {formatCivicDate(votingProvenance.retrieved)}.
+        </p>
+      )}
+      {mp.electorate === 'Farrer' && (
+        <p className="mb-6 text-xs leading-relaxed text-muted-foreground">
+          Member for Farrer since the {formatCivicDate(FARRER_MEMBER_PROVENANCE.elected)} by-election.
+          Declared elected {formatCivicDate(FARRER_MEMBER_PROVENANCE.declared)}.
+          Sworn in {formatCivicDate(FARRER_MEMBER_PROVENANCE.swornIn)}.
+          {' '}
+          Sources:{' '}
+          {FARRER_MEMBER_PROVENANCE.sources.map((source, index) => (
+            <span key={source.url}>
+              {index > 0 ? '; ' : ''}
+              <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+                {source.label}
+              </a>
+            </span>
+          ))}
+          . House divisions before {formatCivicDate(FARRER_MEMBER_PROVENANCE.swornIn)} belong to the previous member, {FARRER_MEMBER_PROVENANCE.previousMember}, and are not shown here.
+        </p>
+      )}
       {portrait && (
         <p className="mb-8 text-xs text-muted-foreground">
           Portrait:{' '}

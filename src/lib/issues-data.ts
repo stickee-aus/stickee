@@ -16,7 +16,7 @@ export interface IssueWithStats extends Issue {
 }
 
 /** Where a given page's data actually came from — never assume 'database' without checking. */
-export type IssuesDataSource = 'database' | 'mock'
+export type IssuesDataSource = 'database' | 'unavailable'
 
 export interface IssueMarketRecord {
   issue_id: string

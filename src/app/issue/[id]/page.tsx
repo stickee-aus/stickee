@@ -6,9 +6,9 @@ import { PageShell } from '@/components/ui/page-shell'
 import { PageHeader } from '@/components/ui/page-header'
 import { SectionHeader } from '@/components/ui/section-header'
 import { RecordRow } from '@/components/ui/record-row'
-import { StatusLabel } from '@/components/ui/status-label'
 import { EvidenceBlock } from '@/components/ui/evidence-block'
 import { LinkButton } from '@/components/LinkButton'
+import { EmptyState } from '@/components/ui/empty-state'
 import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react'
 import { getIssueResponsibilityGraph, selectVerifiedEntries, type IssueResponsibilityGraph } from '@/lib/responsibility-db'
 import { IssueResponsibilitySection } from '@/components/IssueResponsibilitySection'
@@ -22,6 +22,23 @@ const STATUS_TEXT: Record<string, string> = {
 export default async function IssuePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const data = await getIssueDetailData(id)
+  if (data && 'unavailable' in data) {
+    return (
+      <PageShell width="narrow">
+        <Link
+          href="/issues"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to Issues
+        </Link>
+        <EmptyState
+          variant="unavailable"
+          title="This issue could not be loaded"
+          description="Stickee could not read the issues record. No sample issue is shown in its place."
+        />
+      </PageShell>
+    )
+  }
   if (!data) notFound()
 
   const { issue, source } = data
@@ -57,16 +74,6 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Issues
       </Link>
-
-      {!isVerified && (
-        <div className="mb-8 flex items-start gap-3 rounded-[var(--radius)] border border-border bg-muted/40 p-4">
-          <StatusLabel status="demo" />
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            Demo content — this issue is not yet backed by a real parliamentary record. The title, summary,
-            positions, and figures shown below are illustrative, not verified.
-          </p>
-        </div>
-      )}
 
       {/* 1. Overview */}
       <PageHeader
@@ -148,7 +155,7 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
               ? (issue.sourceUrl
                   ? 'Sourced analysis, citation above.'
                   : 'Sourced analysis — a specific citation for these positions has not yet been added.')
-              : 'Demo content — not sourced.'}
+              : 'No verified data available.'}
           </p>
         </div>
       </section>

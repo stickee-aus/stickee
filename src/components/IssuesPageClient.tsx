@@ -53,7 +53,7 @@ function IssueRow({
       meta={metaParts.length > 0 ? metaParts.join(' · ') : undefined}
       status={
         <span className="text-sm text-muted-foreground">
-          {config.label}{source === 'mock' ? ' · Demo' : ''}
+          {config.label}
         </span>
       }
     />
@@ -79,7 +79,7 @@ export function IssuesPageClient({
         eyebrow="Australia · Issues"
         title="Issues"
         summary="What major problems is Australia dealing with, and why do they matter?"
-        metadata={{ verification: source === 'database' ? 'verified' : 'demo' }}
+        metadata={{ verification: source === 'database' ? 'verified' : 'unverified' }}
         metric={{ value: issues.length, label: 'Issues tracked' }}
       />
 
@@ -88,7 +88,19 @@ export function IssuesPageClient({
       </div>
 
       <div className="mt-2">
-        {filtered.length === 0 ? (
+        {source === 'unavailable' ? (
+          <EmptyState
+            variant="unavailable"
+            title="Issues could not be loaded"
+            description="Stickee could not read the issues record. No sample issues are shown in its place."
+          />
+        ) : issues.length === 0 ? (
+          <EmptyState
+            variant="no-data"
+            title="No verified issues are available"
+            description="No verified data available."
+          />
+        ) : filtered.length === 0 ? (
           <EmptyState title="No issues match this filter" description="Try a different status filter." />
         ) : (
           <div role="list">

@@ -2,12 +2,10 @@ import type { NextRequest } from 'next/server'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { createAdminSupabaseClient } from '@/lib/supabase-admin'
 import { getRankedFeed } from '@/lib/feed/ranker'
-import { FEED_POSTS } from '@/lib/mock-feed-data'
 
 /**
  * GET /api/feed/ranked
- * Returns a ranked feed. Falls back to the bundled mock data if no posts
- * exist in feed_posts yet (helps local dev before agents have run).
+ * Returns a ranked feed. An empty feed stays empty; sample posts are not substituted.
  */
 export async function GET(request: NextRequest) {
   const url = request.nextUrl
@@ -55,13 +53,5 @@ export async function GET(request: NextRequest) {
     limit,
   })
 
-  // Fallback to the mock fixture if the DB is empty (fresh dev environment).
-  if (ranked.length === 0) {
-    return Response.json({
-      posts: FEED_POSTS.slice(0, limit),
-      source: 'mock-fallback',
-    })
-  }
-
-  return Response.json({ posts: ranked, source: 'ranked' })
+  return Response.json({ posts: ranked, source: ranked.length === 0 ? 'empty' : 'ranked' })
 }

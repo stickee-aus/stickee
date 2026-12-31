@@ -1,7 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import {
   buildLiveParliamentPayload,
-  buildMockParliamentPayload,
   type ParliamentSourceMember,
 } from '@/lib/live-parliament'
 
@@ -125,8 +124,8 @@ export async function GET() {
       )
     }
   } catch {
-    // Fall through to mock payload.
+    return Response.json({ error: 'Parliament members could not be loaded.' }, { status: 503 })
   }
 
-  return Response.json(buildMockParliamentPayload())
+  return Response.json({ error: 'No verified parliament members are available.' }, { status: 503 })
 }
