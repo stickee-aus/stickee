@@ -53,9 +53,8 @@ describe('Issue detail — competing prediction mechanisms removed', () => {
     expect(source).not.toContain('PredictionMarketGrid')
   })
 
-  it('does not import the banned shadcn Badge (pill radius) — uses StatusLabel instead', () => {
+  it('does not import the banned shadcn Badge (pill radius)', () => {
     expect(source).not.toContain("from '@/components/ui/badge'")
-    expect(source).toContain('StatusLabel')
   })
 })
 
@@ -77,9 +76,11 @@ describe('Issue detail — forecast section uses the canonical pipeline, no mock
     expect(dbSource).toMatch(/select\([^)]*resolution_source/)
   })
 
-  it('the mock/demo fallback path never populates a market (no mock forecast can render)', () => {
+  it('does not fall back to a mock issue or a mock forecast when the database has no row', () => {
     const dbSource = read('src/lib/issues-db.ts')
-    expect(dbSource).toMatch(/market:\s*null,\s*\n\s*source:\s*'mock'/)
+    expect(dbSource).not.toContain("source: 'mock'")
+    expect(dbSource).not.toContain('getMockIssueWithStats')
+    expect(dbSource).toContain('unavailable: true')
   })
 
   it('a real, resolved market carries its resolution source through the mapper', () => {

@@ -148,8 +148,15 @@ async function main() {
   const mps = parseMps(mpSource)
   if (mps.length !== 150) throw new Error(`Expected 150 MPs, found ${mps.length}`)
 
+  // Former members stay in the vote file under their own id. Their divisions
+  // are never copied onto the member who later won the same seat.
+  const formerMembers = [
+    { id: 'former-sussan-ley', name: 'Sussan Ley', party: 'Coalition', electorate: 'Farrer' },
+  ]
+  const voteSubjects = [...mps, ...formerMembers]
+
   const divisions = []
-  const votes = Object.fromEntries(mps.map(mp => [mp.id, []]))
+  const votes = Object.fromEntries(voteSubjects.map(mp => [mp.id, []]))
   const unmatched = new Map()
 
   for (const file of files) {
@@ -179,16 +186,16 @@ async function main() {
 
       const voted = new Map()
       for (const name of ayes) {
-        const mp = matchMp(name, mps)
+        const mp = matchMp(name, voteSubjects)
         if (!mp) unmatched.set(name.replace(/\s*\(Teller\)\s*/i, ''), (unmatched.get(name) ?? 0) + 1)
         else voted.set(mp.id, 'A')
       }
       for (const name of noes) {
-        const mp = matchMp(name, mps)
+        const mp = matchMp(name, voteSubjects)
         if (!mp) unmatched.set(name.replace(/\s*\(Teller\)\s*/i, ''), (unmatched.get(name) ?? 0) + 1)
         else voted.set(mp.id, 'N')
       }
-      for (const mp of mps) {
+      for (const mp of voteSubjects) {
         votes[mp.id].push(voted.get(mp.id) ?? '-')
       }
     })

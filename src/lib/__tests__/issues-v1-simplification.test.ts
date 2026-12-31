@@ -114,9 +114,10 @@ describe('Issues list — required content is present', () => {
     expect(source).not.toContain('rounded-full')
   })
 
-  it('labels demo/mock content honestly and does not advertise forecasts', () => {
-    expect(source).toContain("source === 'mock'")
-    expect(source).toContain('Demo')
+  it('does not fall back to sample issues and does not advertise forecasts', () => {
+    expect(source).not.toContain("source === 'mock'")
+    expect(source).toContain('No verified issues are available')
+    expect(source).toContain('Issues could not be loaded')
     expect(source).not.toContain('Forecast available')
   })
 
@@ -162,15 +163,18 @@ describe('RecordRow — extended, not duplicated', () => {
 describe('issues-db — truthful data-source classification', () => {
   const source = read('src/lib/issues-db.ts')
 
-  it('getIssuesPageData reports whether the response is real or mock data', () => {
+  it('getIssuesPageData returns database rows or an unavailable state, never mock issues', () => {
     expect(source).toContain("source: 'database'")
-    expect(source).toContain("source: 'mock'")
+    expect(source).toContain("source: 'unavailable'")
+    expect(source).not.toContain('mockIssues')
+    expect(source).not.toContain("source: 'mock'")
   })
 
-  it('getIssueDetailData reports whether the response is real or mock data', () => {
+  it('getIssueDetailData returns a database issue, a missing issue, or an unavailable state', () => {
     const detailFn = source.slice(source.indexOf('export async function getIssueDetailData'))
     expect(detailFn).toContain("source: 'database'")
-    expect(detailFn).toContain("source: 'mock'")
+    expect(detailFn).toContain('unavailable: true')
+    expect(detailFn).not.toContain("source: 'mock'")
   })
 
   it('fetches source_url and updated_at so real citations and dates can be shown', () => {
@@ -182,9 +186,10 @@ describe('issues-db — truthful data-source classification', () => {
 describe('Issue detail — immediately visible fabricated content is gated on real data', () => {
   const source = read('src/app/issue/[id]/page.tsx')
 
-  it('shows a demo-content banner when the data source is not the database', () => {
-    expect(source).toContain('!isVerified')
-    expect(source).toContain('Demo content')
+  it('shows an error state when the issue record cannot be loaded, and does not render a sample issue', () => {
+    expect(source).toContain('unavailable')
+    expect(source).toContain('This issue could not be loaded')
+    expect(source).not.toContain('Demo content')
   })
 
   // ISSUE_DETAIL_V1_REPORT.md went further than this batch: mp_yes_count/

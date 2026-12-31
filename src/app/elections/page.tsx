@@ -11,6 +11,7 @@ import {
   STATE_AND_TERRITORY_ELECTIONS,
 } from '@/data/election-calendar'
 import { STATE_GET_READY } from '@/data/state-get-ready'
+import { formatCivicDate } from '@/lib/civic-dates'
 
 export const metadata: Metadata = {
   title: 'Elections — Stickee',
@@ -25,6 +26,7 @@ export default function ElectionsPage() {
         eyebrow="Australia · Elections"
         title="Elections"
         summary="When elections are due, and the steps you can take before a date is set."
+        metadata={{ source: `Dates verified ${formatCivicDate(ELECTION_CALENDAR_RETRIEVED)}` }}
       />
 
       <ElectionWindowCard />
@@ -68,7 +70,7 @@ export default function ElectionsPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">Retrieved {ELECTION_CALENDAR_RETRIEVED}.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Dates verified {ELECTION_CALENDAR_RETRIEVED}.</p>
         <div className="mt-4 space-y-2">
           {STATE_AND_TERRITORY_ELECTIONS.map(entry => {
             const code = Object.entries({

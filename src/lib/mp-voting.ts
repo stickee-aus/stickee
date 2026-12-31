@@ -1,5 +1,5 @@
 import records from '@/data/mp-voting-records.json'
-import { MPs } from '@/lib/mock-data'
+import { FARRER_MEMBER_PROVENANCE, MPs } from '@/lib/mock-data'
 
 export type RecordedVote = 'Aye' | 'No' | 'Absent'
 
@@ -38,6 +38,15 @@ const VOTE_LABEL: Record<string, RecordedVote> = {
 
 export const votingProvenance = records.provenance
 
+const VOTE_FROM: Record<string, string> = {
+  'mp-coalition-18': FARRER_MEMBER_PROVENANCE.swornIn,
+}
+
+function inVoteWindow(mpId: string, date: string) {
+  const from = VOTE_FROM[mpId]
+  return !from || date >= from
+}
+
 export function getDivisionRows(mpId: string): MpDivisionRow[] {
   const encoded = records.votes[mpId as keyof typeof records.votes]
   if (!encoded) return []
@@ -46,6 +55,7 @@ export function getDivisionRows(mpId: string): MpDivisionRow[] {
       ...division,
       vote: VOTE_LABEL[encoded[index] ?? '-'] ?? 'Absent',
     }))
+    .filter(division => inVoteWindow(mpId, division.date))
     .reverse()
 }
 
@@ -53,10 +63,14 @@ export function analyseMpVotes(mpId: string, party: string): MpVotingAnalysis | 
   const encoded = records.votes[mpId as keyof typeof records.votes]
   if (!encoded) return null
 
-  const aye = [...encoded].filter(vote => vote === 'A').length
-  const no = [...encoded].filter(vote => vote === 'N').length
+  const windowIndexes = records.divisions
+    .map((division, index) => ({ division, index }))
+    .filter(item => inVoteWindow(mpId, item.division.date))
+
+  const aye = windowIndexes.filter(item => encoded[item.index] === 'A').length
+  const no = windowIndexes.filter(item => encoded[item.index] === 'N').length
   const voted = aye + no
-  const divisionCount = records.divisions.length
+  const divisionCount = windowIndexes.length
   const peers = MPs.filter(mp => mp.party === party && mp.id !== mpId)
 
   let partyLineAligned = 0
@@ -64,13 +78,13 @@ export function analyseMpVotes(mpId: string, party: string): MpVotingAnalysis | 
   let partyLineComparable = 0
 
   if (party !== 'Independent' && peers.length > 0) {
-    for (let index = 0; index < divisionCount; index += 1) {
-      const vote = encoded[index]
+    for (const item of windowIndexes) {
+      const vote = encoded[item.index]
       if (vote !== 'A' && vote !== 'N') continue
       let peerAye = 0
       let peerNo = 0
       for (const peer of peers) {
-        const peerVote = records.votes[peer.id as keyof typeof records.votes]?.[index]
+        const peerVote = records.votes[peer.id as keyof typeof records.votes]?.[item.index]
         if (peerVote === 'A') peerAye += 1
         if (peerVote === 'N') peerNo += 1
       }

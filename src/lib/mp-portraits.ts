@@ -5,8 +5,8 @@ export interface MpPortrait {
 }
 
 // Verified portrait URLs. APH images were checked HTTP 200 as image/jpeg.
-// Sussan Ley is no longer listed on the current APH members photo page, so her
-// portrait comes from Wikimedia Commons rather than a different sitting member.
+// Farrer is held by David Farley (APH MPID 62329). If that portrait fails to
+// load, MPAvatar falls back to initials.
 export const MP_PORTRAITS: Record<string, MpPortrait> = {
   'mp-ca-1': {
     url: "https://www.aph.gov.au/api/parliamentarian/265980/image",
@@ -99,9 +99,9 @@ export const MP_PORTRAITS: Record<string, MpPortrait> = {
     sourceUrl: "https://www.aph.gov.au/Senators_and_Members/Parliamentarian?MPID=109556",
   },
   'mp-coalition-18': {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Sussan_Ley_2019_%28Higher_Quality%29.jpg/330px-Sussan_Ley_2019_%28Higher_Quality%29.jpg",
-    source: "Wikimedia Commons",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sussan_Ley_2019_(Higher_Quality).jpg",
+    url: "https://www.aph.gov.au/api/parliamentarian/62329/image",
+    source: "Parliament of Australia",
+    sourceUrl: "https://www.aph.gov.au/Senators_and_Members/Parliamentarian?MPID=62329",
   },
   'mp-coalition-19': {
     url: "https://www.aph.gov.au/api/parliamentarian/265585/image",

@@ -14,7 +14,7 @@ export const PARTY_COLORS: Record<string, string> = {
 }
 
 // ─── 150-seat layout ──────────────────────────────────────────────────────────
-// Order: Labor (0–93) | Greens (94) | Independent (95–104) | CA (105) | KAP (106) | One Nation (107) | Coalition (108–149)
+// Order: Labor (0–93) | Greens (94) | Independent (95–104) | CA (105) | KAP (106) | One Nation (107–108) | Coalition (109–149)
 export const SEAT_LAYOUT: Array<{ party: string; mpId: string }> = [
   // Labor: 94
   ...Array.from({ length: 94 },  (_, i) => ({ party: 'Labor',                        mpId: `mp-labor-${i + 1}` })),
@@ -26,10 +26,11 @@ export const SEAT_LAYOUT: Array<{ party: string; mpId: string }> = [
   { party: 'Centre Alliance',     mpId: 'mp-ca-1' },
   // Katter's: 1
   { party: "Katter's Australian Party", mpId: 'mp-kap-1' },
-  // One Nation: 1
+  // One Nation: 2
   { party: 'One Nation',          mpId: 'mp-onenat-1' },
-  // Coalition: 42
-  ...Array.from({ length: 42 },  (_, i) => ({ party: 'Coalition',                    mpId: `mp-coalition-${i + 1}` })),
+  { party: 'One Nation',          mpId: 'mp-coalition-18' },
+  // Coalition: 41
+  ...Array.from({ length: 42 }, (_, i) => i + 1).filter(n => n !== 18).map(n => ({ party: 'Coalition', mpId: `mp-coalition-${n}` })),
 ]
 
 // ─── MPs ─────────────────────────────────────────────────────────────────────
@@ -152,28 +153,30 @@ export const MPs: MP[] = [
   // ── Katter's Australian Party (1) ───────────────────────────────────────────
   { id: 'mp-kap-1', name: 'Bob Katter', party: "Katter's Australian Party", electorate: 'Kennedy', seatIndex: 106, stickeeScore: 0 },
 
-  // ── One Nation (1) ──────────────────────────────────────────────────────────
+  // ── One Nation (2) ──────────────────────────────────────────────────────────
   { id: 'mp-onenat-1', name: 'Barnaby Joyce', party: 'One Nation', electorate: 'New England', seatIndex: 107, stickeeScore: 0 },
+  // Farrer: David Farley, elected at the 9 May 2026 by-election and declared on 28 May 2026.
+  // Sources: Australian Electoral Commission, Farrer by-election; Parliament of Australia, MPID 62329.
+  { id: 'mp-coalition-18', name: 'David Farley', party: 'One Nation', electorate: 'Farrer', seatIndex: 108, stickeeScore: 0 },
 
-  // ── Coalition: National (14) + Liberal (28) = 42 ────────────────────────────
-  { id: 'mp-coalition-1',  name: 'Mary Aldred',         party: 'Coalition', electorate: 'Monash',      seatIndex: 108, stickeeScore: 0 },
-  { id: 'mp-coalition-2',  name: 'David Batt',           party: 'Coalition', electorate: 'Hinkler',     seatIndex: 109, stickeeScore: 0 },
-  { id: 'mp-coalition-3',  name: 'Angie Bell',           party: 'Coalition', electorate: 'Moncrieff',   seatIndex: 110, stickeeScore: 0 },
-  { id: 'mp-coalition-4',  name: 'Sam Birrell',          party: 'Coalition', electorate: 'Nicholls',    seatIndex: 111, stickeeScore: 0 },
-  { id: 'mp-coalition-5',  name: 'Colin Boyce',          party: 'Coalition', electorate: 'Flynn',       seatIndex: 112, stickeeScore: 0 },
-  { id: 'mp-coalition-6',  name: 'Scott Buchholz',       party: 'Coalition', electorate: 'Wright',      seatIndex: 113, stickeeScore: 0 },
-  { id: 'mp-coalition-7',  name: 'Cameron Caldwell',     party: 'Coalition', electorate: 'Fadden',      seatIndex: 114, stickeeScore: 0 },
-  { id: 'mp-coalition-8',  name: 'Jamie Chaffey',        party: 'Coalition', electorate: 'Parkes',      seatIndex: 115, stickeeScore: 0 },
-  { id: 'mp-coalition-9',  name: 'Darren Chester',       party: 'Coalition', electorate: 'Gippsland',   seatIndex: 116, stickeeScore: 0 },
-  { id: 'mp-coalition-10', name: 'Pat Conaghan',         party: 'Coalition', electorate: 'Cowper',      seatIndex: 117, stickeeScore: 0 },
-  { id: 'mp-coalition-11', name: 'Garth Hamilton',       party: 'Coalition', electorate: 'Groom',       seatIndex: 118, stickeeScore: 0 },
-  { id: 'mp-coalition-12', name: 'Andrew Hastie',        party: 'Coalition', electorate: 'Canning',     seatIndex: 119, stickeeScore: 0 },
-  { id: 'mp-coalition-13', name: 'Alex Hawke',           party: 'Coalition', electorate: 'Mitchell',    seatIndex: 120, stickeeScore: 0 },
-  { id: 'mp-coalition-14', name: 'Kevin Hogan',          party: 'Coalition', electorate: 'Page',        seatIndex: 121, stickeeScore: 0 },
-  { id: 'mp-coalition-15', name: 'Simon Kennedy',        party: 'Coalition', electorate: 'Cook',        seatIndex: 122, stickeeScore: 0 },
-  { id: 'mp-coalition-16', name: 'Michelle Landry',      party: 'Coalition', electorate: 'Capricornia', seatIndex: 123, stickeeScore: 0 },
-  { id: 'mp-coalition-17', name: 'Julian Leeser',        party: 'Coalition', electorate: 'Berowra',     seatIndex: 124, stickeeScore: 0 },
-  { id: 'mp-coalition-18', name: 'Sussan Ley',           party: 'Coalition', electorate: 'Farrer',      seatIndex: 125, stickeeScore: 0 },
+  // ── Coalition: 41 seats after the Farrer by-election ────────────────────────
+  { id: 'mp-coalition-1',  name: 'Mary Aldred',         party: 'Coalition', electorate: 'Monash',      seatIndex: 109, stickeeScore: 0 },
+  { id: 'mp-coalition-2',  name: 'David Batt',           party: 'Coalition', electorate: 'Hinkler',     seatIndex: 110, stickeeScore: 0 },
+  { id: 'mp-coalition-3',  name: 'Angie Bell',           party: 'Coalition', electorate: 'Moncrieff',   seatIndex: 111, stickeeScore: 0 },
+  { id: 'mp-coalition-4',  name: 'Sam Birrell',          party: 'Coalition', electorate: 'Nicholls',    seatIndex: 112, stickeeScore: 0 },
+  { id: 'mp-coalition-5',  name: 'Colin Boyce',          party: 'Coalition', electorate: 'Flynn',       seatIndex: 113, stickeeScore: 0 },
+  { id: 'mp-coalition-6',  name: 'Scott Buchholz',       party: 'Coalition', electorate: 'Wright',      seatIndex: 114, stickeeScore: 0 },
+  { id: 'mp-coalition-7',  name: 'Cameron Caldwell',     party: 'Coalition', electorate: 'Fadden',      seatIndex: 115, stickeeScore: 0 },
+  { id: 'mp-coalition-8',  name: 'Jamie Chaffey',        party: 'Coalition', electorate: 'Parkes',      seatIndex: 116, stickeeScore: 0 },
+  { id: 'mp-coalition-9',  name: 'Darren Chester',       party: 'Coalition', electorate: 'Gippsland',   seatIndex: 117, stickeeScore: 0 },
+  { id: 'mp-coalition-10', name: 'Pat Conaghan',         party: 'Coalition', electorate: 'Cowper',      seatIndex: 118, stickeeScore: 0 },
+  { id: 'mp-coalition-11', name: 'Garth Hamilton',       party: 'Coalition', electorate: 'Groom',       seatIndex: 119, stickeeScore: 0 },
+  { id: 'mp-coalition-12', name: 'Andrew Hastie',        party: 'Coalition', electorate: 'Canning',     seatIndex: 120, stickeeScore: 0 },
+  { id: 'mp-coalition-13', name: 'Alex Hawke',           party: 'Coalition', electorate: 'Mitchell',    seatIndex: 121, stickeeScore: 0 },
+  { id: 'mp-coalition-14', name: 'Kevin Hogan',          party: 'Coalition', electorate: 'Page',        seatIndex: 122, stickeeScore: 0 },
+  { id: 'mp-coalition-15', name: 'Simon Kennedy',        party: 'Coalition', electorate: 'Cook',        seatIndex: 123, stickeeScore: 0 },
+  { id: 'mp-coalition-16', name: 'Michelle Landry',      party: 'Coalition', electorate: 'Capricornia', seatIndex: 124, stickeeScore: 0 },
+  { id: 'mp-coalition-17', name: 'Julian Leeser',        party: 'Coalition', electorate: 'Berowra',     seatIndex: 125, stickeeScore: 0 },
   { id: 'mp-coalition-19', name: 'David Littleproud',    party: 'Coalition', electorate: 'Maranoa',     seatIndex: 126, stickeeScore: 0 },
   { id: 'mp-coalition-20', name: 'Melissa McIntosh',     party: 'Coalition', electorate: 'Lindsay',     seatIndex: 127, stickeeScore: 0 },
   { id: 'mp-coalition-21', name: 'Zoe McKenzie',         party: 'Coalition', electorate: 'Flinders',    seatIndex: 128, stickeeScore: 0 },
@@ -201,6 +204,32 @@ export const MPs: MP[] = [
 ]
 
 export const MPIndex: Record<string, MP> = Object.fromEntries(MPs.map(mp => [mp.id, mp]))
+
+// Current member for Farrer. Sussan Ley resigned; her House division record
+// stays on former-sussan-ley and is not shown as David Farley's votes.
+export const FARRER_MEMBER_PROVENANCE = {
+  name: 'David Farley',
+  party: 'One Nation',
+  electorate: 'Farrer',
+  elected: '2026-05-09',
+  declared: '2026-05-28',
+  swornIn: '2026-06-02',
+  previousMember: 'Sussan Ley',
+  sources: [
+    {
+      label: 'Australian Electoral Commission, Farrer by-election',
+      url: 'https://www.aec.gov.au/Elections/supplementary_by_elections/2026-farrer/index.htm',
+    },
+    {
+      label: 'Parliament of Australia, Mr David Farley MP',
+      url: 'https://www.aph.gov.au/Senators_and_Members/Parliamentarian?MPID=62329',
+    },
+    {
+      label: 'House Hansard, Members Sworn, 2 June 2026',
+      url: 'https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29161%2F0003%22',
+    },
+  ],
+} as const
 
 export const issues: Issue[] = [
   {

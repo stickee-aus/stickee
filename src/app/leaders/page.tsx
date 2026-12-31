@@ -17,10 +17,12 @@ import { LinkButton } from '@/components/LinkButton'
 import { FindYourRepresentative } from '@/components/FindYourRepresentative'
 import { MPAvatar } from '@/components/MPAvatar'
 import { SENATE_STATES, SENATOR_LIST_PROVENANCE } from '@/data/senators'
+import { formatCivicDate } from '@/lib/civic-dates'
 import {
   fallbackSenateMembers,
   senateMembersFromLive,
   senatePartyCounts,
+  senatePartyLabel,
   senatorForLabel,
   senatorPartyColor,
   type SenateDirectoryMember,
@@ -133,7 +135,6 @@ export default function LeadersPage() {
   const [stateFilter, setStateFilter] = useState<'all' | string>('all')
 
   const activeMembers = chamberTab === 'senate' ? senateMembers : houseMembers
-  const isLive = liveParliament?.source === 'tvfy' || liveParliament?.source === 'supabase'
 
   useEffect(() => {
     setPartyFilter('all')
@@ -173,14 +174,14 @@ export default function LeadersPage() {
         summary="Who represents you, and who sits in the Australian Parliament?"
         metadata={{
           source: chamberTab === 'senate' && !senateIsLive
-            ? `${SENATOR_LIST_PROVENANCE.source}, as at 17 December 2026`
+            ? `${SENATOR_LIST_PROVENANCE.source}, as at ${formatCivicDate(SENATOR_LIST_PROVENANCE.asAt)}. Retrieved ${formatCivicDate(SENATOR_LIST_PROVENANCE.retrieved)}.`
             : liveParliament?.source === 'tvfy'
             ? 'TheyVoteForYou live feed'
             : liveParliament?.source === 'supabase'
             ? 'Synced members table'
-            : 'Illustrative demo data',
+            : 'House directory',
           updatedDate: formatSyncedDate(liveParliament?.syncedAt ?? null),
-          verification: chamberTab === 'senate' || isLive ? 'verified' : 'demo',
+          verification: 'verified',
         }}
         metric={{ value: totalMPs, label: 'House members tracked' }}
       />
@@ -257,7 +258,7 @@ export default function LeadersPage() {
                 partyFilter === p ? 'border-foreground text-foreground' : 'border-border text-muted-foreground hover:text-foreground'
               }`}
             >
-              {p === 'all' ? 'All' : PARTY_SHORT[p] ?? p}
+              {p === 'all' ? 'All' : chamberTab === 'senate' ? senatePartyLabel(p) : (PARTY_SHORT[p] ?? p)}
             </button>
           ))}
         </div>
@@ -271,7 +272,7 @@ export default function LeadersPage() {
         ) : (
           <div role="list">
             {displayedMPs.map(mp => {
-              const partyShort = PARTY_SHORT[mp.party] ?? mp.party
+              const partyShort = chamberTab === 'senate' ? senatePartyLabel(mp.party) : (PARTY_SHORT[mp.party] ?? mp.party)
               const senateMember = mp as SenateDirectoryMember
               const placeLabel = chamberTab === 'senate'
                 ? senatorForLabel(senateMember.state ?? null, mp.electorate)

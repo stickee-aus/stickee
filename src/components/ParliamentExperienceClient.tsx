@@ -13,7 +13,6 @@ import { LinkButton } from '@/components/LinkButton'
 import { EmptyState } from '@/components/ui/empty-state'
 import { useElectorate } from '@/hooks/useElectorate'
 import {
-  billVoteRows as mockBillRows,
   selectTodaysAction,
   parliamentSupportPct,
   ELECTORATE_MP_MAP as mockElectorateMPMap,
@@ -92,7 +91,7 @@ export function ParliamentExperienceClient({
   // wherever a claim on this page depends on it. Never silently treated as equivalent.
   const source: 'database' | 'mock' = bills && bills.length > 0 ? 'database' : 'mock'
 
-  const houseBills = bills ?? mockBillRows
+  const houseBills = useMemo(() => bills ?? [], [bills])
   const MPIndex = memberIndex ?? mockMPIndex
   const ELECTORATE_MP_MAP = electorateMPMap ?? mockElectorateMPMap
 

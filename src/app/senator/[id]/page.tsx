@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { SENATOR_INDEX, SENATOR_LIST_PROVENANCE, STATE_LABEL } from '@/data/senators'
-import { senatorPartyColor } from '@/lib/senate-directory'
+import { senatePartyLabel, senatorPartyColor } from '@/lib/senate-directory'
 import { MPAvatar } from '@/components/MPAvatar'
 import { PageShell } from '@/components/ui/page-shell'
 import { MetadataLine } from '@/components/ui/metadata-line'
@@ -41,7 +41,7 @@ export default async function SenatorPage({
           <p className="text-muted-foreground">Senator for {STATE_LABEL[senator.state]} · Senate</p>
           <div className="mt-2 flex items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 border" style={{ backgroundColor: partyColor, borderColor: partyColor }} aria-hidden="true" />
-            <span className="text-sm font-medium text-foreground">{senator.party}</span>
+            <span className="text-sm font-medium text-foreground">{senatePartyLabel(senator.party)}</span>
           </div>
         </div>
       </div>

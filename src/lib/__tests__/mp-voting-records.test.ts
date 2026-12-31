@@ -38,9 +38,26 @@ describe('48th Parliament House division dataset', () => {
     expect(getDivisionRows('mp-labor-28').every(row => row.vote === 'Absent')).toBe(true)
   })
 
-  it('covers 149 of 150 MPs with at least one recorded division', () => {
-    const withVotes = Object.values(records.votes).filter(encoded => /[AN]/.test(encoded))
-    expect(Object.keys(records.votes)).toHaveLength(150)
+  it('covers 149 of 150 current MPs with at least one recorded division', () => {
+    const currentIds = Object.keys(records.votes).filter(id => id.startsWith('mp-'))
+    const withVotes = currentIds.filter(id => /[AN]/.test(records.votes[id]))
+    expect(currentIds).toHaveLength(150)
     expect(withVotes).toHaveLength(149)
+  })
+
+  it('keeps Sussan Ley votes on her own record and gives Farley only post-swearing-in votes', () => {
+    const ley = records.votes['former-sussan-ley']
+    const farley = records.votes['mp-coalition-18']
+    expect(ley).toBeTruthy()
+    expect([...ley].filter(vote => vote === 'A' || vote === 'N')).toHaveLength(11)
+    expect(analyseMpVotes('mp-coalition-18', 'One Nation')?.voted).toBe(123)
+    const farleyRows = getDivisionRows('mp-coalition-18')
+    expect(farleyRows.every(row => row.date >= '2026-06-02')).toBe(true)
+    expect(farleyRows.some(row => row.vote === 'Aye' || row.vote === 'No')).toBe(true)
+    for (let index = 0; index < records.divisions.length; index += 1) {
+      const leyVoted = ley[index] === 'A' || ley[index] === 'N'
+      const farleyVoted = farley[index] === 'A' || farley[index] === 'N'
+      expect(leyVoted && farleyVoted).toBe(false)
+    }
   })
 })

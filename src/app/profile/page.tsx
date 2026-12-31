@@ -6,8 +6,6 @@ import { User, TrendingUp, MessageSquare, ArrowRight, LogIn, CheckCircle2, Share
 import { StreakBadge } from '@/components/StreakBadge'
 import { StreakMilestone } from '@/components/StreakMilestone'
 import { BadgeGrid, BadgeStrip, BadgeToastWatcher } from '@/components/BadgeDisplay'
-import { CIVIC_PILLARS } from '@/lib/mock-civic-data'
-import { PillarGradeChip } from '@/components/PillarGradeChip'
 import { useAuthStatus } from '@/hooks/useAuthStatus'
 import { useStreak, FREEZE_COST_PTS } from '@/hooks/useStreak'
 import { useWallet } from '@/hooks/useWallet'
@@ -100,14 +98,7 @@ function PredictionsTab() {
 function IssuesTab() {
   return (
     <div className="space-y-4">
-      <p className="text-xs text-muted-foreground">National issues, at a glance.</p>
-      <div className="grid grid-cols-5 gap-2">
-        {CIVIC_PILLARS.map(pillar => (
-          <Link key={pillar.id} href="/issues">
-            <PillarGradeChip pillar={pillar} />
-          </Link>
-        ))}
-      </div>
+      <p className="text-xs text-muted-foreground">National issue grades are not shown. No verified civic pillar scores are available.</p>
       <div className="rounded-xl border border-border/50 bg-card/80 p-4 text-center">
         <p className="text-xs text-muted-foreground mb-2">Personal issue tracking isn&apos;t available yet.</p>
         <Link href="/issues" className="inline-flex items-center gap-2 text-xs font-medium text-primary hover:text-primary/80 transition-colors">

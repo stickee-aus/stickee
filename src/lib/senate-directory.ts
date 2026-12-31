@@ -82,6 +82,13 @@ export function senatePartyCounts(members: Array<{ party: string }>): Record<str
   }, {})
 }
 
+export function senatePartyLabel(party: string): string {
+  if (party === 'One Nation' || party === 'ONP' || party === "Pauline Hanson's One Nation" || party === "Pauline Hanson's One Nation Party") {
+    return "Pauline Hanson's One Nation"
+  }
+  return party
+}
+
 export function senatorPartyColor(party: string): string {
   if (party === 'Australian Labor Party' || party === 'Labor') return '#E53935'
   if (party === 'Australian Greens' || party === 'Greens') return '#2E7D32'
@@ -94,7 +101,7 @@ export function senatorPartyColor(party: string): string {
   ) {
     return '#1565C0'
   }
-  if (party === 'One Nation') return '#FF6F00'
+  if (party === 'One Nation' || party === "Pauline Hanson's One Nation") return '#FF6F00'
   if (party === 'Independent') return '#EC407A'
   if (party === 'Jacqui Lambie Network') return '#7C3AED'
   if (party === 'United Australia Party') return '#F59E0B'

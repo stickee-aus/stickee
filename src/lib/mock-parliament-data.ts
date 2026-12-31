@@ -114,7 +114,7 @@ export const billVoteRows: BillVoteRow[] = [
     sparkline: [51, 53, 54, 56, 55, 57, 58, 59, 58, 60, 61, 60, 62, 62],
     parties: {
       'Labor':       { party: 'Labor',       direction: 'for',     forCount: 94, againstCount: 0,  abstainCount: 0, totalSeats: 94, keyMPs: ['Anthony Albanese', 'Jim Chalmers'] },
-      'Coalition':   { party: 'Coalition',   direction: 'against', forCount: 0,  againstCount: 42, abstainCount: 0, totalSeats: 42, keyMPs: ['Angus Taylor', 'Sussan Ley'] },
+      'Coalition':   { party: 'Coalition',   direction: 'against', forCount: 0,  againstCount: 41, abstainCount: 0, totalSeats: 41, keyMPs: ['Angus Taylor', 'David Littleproud'] },
       'Greens':      { party: 'Greens',      direction: 'for',     forCount: 1,  againstCount: 0,  abstainCount: 0, totalSeats: 1,  keyMPs: ['Elizabeth Watson-Brown'] },
       'Independent': { party: 'Independent', direction: 'for',     forCount: 10, againstCount: 0,  abstainCount: 0, totalSeats: 10, keyMPs: ['Zali Steggall', 'Allegra Spender'] },
       'Centre Alliance':           { party: 'Centre Alliance',           direction: 'for',     forCount: 1, againstCount: 0, abstainCount: 0, totalSeats: 1, keyMPs: ['Rebekha Sharkie'] },
@@ -344,14 +344,14 @@ export const MP_STATES: Record<string, string> = {
   'mp-ind-7': 'NSW', 'mp-ind-8': 'NSW', 'mp-ind-9': 'NSW',
   'mp-ind-10': 'TAS',
   // Centre Alliance, KAP & One Nation
-  'mp-ca-1': 'SA', 'mp-kap-1': 'QLD', 'mp-onenat-1': 'NSW',
-  // Coalition (42: Nationals 14 + Liberals 28; Joyce moved to One Nation)
+  'mp-ca-1': 'SA', 'mp-kap-1': 'QLD', 'mp-onenat-1': 'NSW', 'mp-coalition-18': 'NSW',
+  // Coalition (41 after the Farrer by-election)
   'mp-coalition-1': 'VIC',  'mp-coalition-2': 'QLD',  'mp-coalition-3': 'QLD',
   'mp-coalition-4': 'VIC',  'mp-coalition-5': 'QLD',  'mp-coalition-6': 'QLD',
   'mp-coalition-7': 'QLD',  'mp-coalition-8': 'NSW',  'mp-coalition-9': 'VIC',
   'mp-coalition-10': 'NSW', 'mp-coalition-11': 'QLD', 'mp-coalition-12': 'WA',
   'mp-coalition-13': 'NSW', 'mp-coalition-14': 'NSW', 'mp-coalition-15': 'NSW',
-  'mp-coalition-16': 'QLD', 'mp-coalition-17': 'NSW', 'mp-coalition-18': 'NSW',
+  'mp-coalition-16': 'QLD', 'mp-coalition-17': 'NSW',
   'mp-coalition-19': 'QLD', 'mp-coalition-20': 'NSW', 'mp-coalition-21': 'VIC',
   'mp-coalition-22': 'NSW', 'mp-coalition-23': 'QLD', 'mp-coalition-24': 'QLD',
   'mp-coalition-25': 'SA',  'mp-coalition-26': 'NSW', 'mp-coalition-27': 'QLD',
@@ -574,10 +574,10 @@ export function simulateBillOutcomes(
 
 export const BASE_SEAT_COUNTS: Record<string, number> = {
   'Labor': 94,
-  'Coalition': 42,
+  'Coalition': 41,
   'Greens': 1,
   'Independent': 10,
   'Centre Alliance': 1,
   "Katter's Australian Party": 1,
-  'One Nation': 1,
+  'One Nation': 2,
 }

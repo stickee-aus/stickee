@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ParliamentPage() {
-  // Try to load real data from Supabase; fall back to mock data if DB is empty.
+  // Load real parliamentary records. An empty database is shown as empty, not as sample bills.
   const dbData = await getParliamentDBData().catch(() => null)
   const isLive = !!dbData
 
@@ -26,8 +26,8 @@ export default async function ParliamentPage() {
         title="Parliament"
         summary="What is Federal Parliament doing right now, and who represents you there?"
         metadata={{
-          source: isLive ? 'TheyVoteForYou · Parliament of Australia' : 'Illustrative demo data',
-          verification: isLive ? 'verified' : 'demo',
+          source: isLive ? 'TheyVoteForYou · Parliament of Australia' : 'No verified parliamentary record available',
+          verification: isLive ? 'verified' : 'unverified',
         }}
         metric={{ value: dbData?.members.length ?? 150, label: 'MPs tracked' }}
       />
