@@ -3,6 +3,7 @@ import { ParliamentExperienceClient } from '@/components/ParliamentExperienceCli
 import { getParliamentDBData } from '@/lib/parliament-db'
 import { PageShell } from '@/components/ui/page-shell'
 import { PageHeader } from '@/components/ui/page-header'
+import { ParliamentLegislationLists } from '@/components/ParliamentLegislationLists'
 
 export const metadata: Metadata = {
   title: 'Parliament — Stickee',
@@ -36,6 +37,10 @@ export default async function ParliamentPage() {
       <p className="mt-6 text-sm text-muted-foreground">
         Government is broader than Parliament. Executive government, including the Prime Minister, Cabinet, and departments, is not covered on this page.
       </p>
+
+      <div className="mt-8">
+        <ParliamentLegislationLists />
+      </div>
 
       <div className="mt-8">
         <ParliamentExperienceClient

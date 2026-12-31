@@ -97,9 +97,9 @@ export default async function MPPage({
         verification={hasRecordedVotes ? 'verified' : 'unverified'}
         className="mb-3"
       />
-      {votingProvenance.to && (
+      {(votingProvenance.dataUpTo ?? votingProvenance.to) && (
         <p className="mb-3 text-xs text-muted-foreground">
-          Data up to {formatCivicDate(votingProvenance.to)}.
+          Data up to {formatCivicDate(votingProvenance.dataUpTo ?? votingProvenance.to)}.
         </p>
       )}
       {mp.electorate === 'Farrer' && (

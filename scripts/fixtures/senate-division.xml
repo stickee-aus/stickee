@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<hansard>
+  <title>Treasury Laws Amendment Bill 2026</title>
+  <title>Second Reading</title>
+  <division>
+    <division.result>Question agreed to.</division.result>
+    <ayes>
+      <num.votes>2</num.votes>
+      <names>
+        <name>Waters, L.</name>
+        <name>Hanson-Young, S. C. (Teller)</name>
+      </names>
+    </ayes>
+    <noes>
+      <num.votes>2</num.votes>
+      <names>
+        <name>Canavan, M.</name>
+        <name>Nampijinpa Price, J.</name>
+      </names>
+    </noes>
+  </division>
+  <division>
+    <division.result>Question negatived.</division.result>
+    <ayes>
+      <num.votes>1</num.votes>
+      <names>
+        <name>Pocock, B.</name>
+      </names>
+    </ayes>
+    <noes>
+      <num.votes>1</num.votes>
+      <names>
+        <name>Pocock, D. W. (Teller)</name>
+      </names>
+    </noes>
+  </division>
+</hansard>

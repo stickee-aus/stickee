@@ -1,0 +1,68 @@
+name: Sync parliament data
+
+on:
+  workflow_dispatch:
+  # Proposed schedule, disabled until separately approved.
+  # Sitting days: about every 30 minutes from 9:00 to 21:00 AEST.
+  # Otherwise: about 10:30 and 19:00 AEST.
+  # GitHub cron is UTC. The lines below use AEST (UTC+10).
+  # schedule:
+  #   - cron: '0,30 23 * * *'
+  #   - cron: '0,30 0-10 * * *'
+  #   - cron: '30 0 * * *'
+  #   - cron: '0 9 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Sync House and Senate divisions
+        id: divisions
+        continue-on-error: true
+        run: node scripts/sync-hansard-divisions.mjs
+
+      - name: Sync bills
+        id: bills
+        continue-on-error: true
+        run: node scripts/sync-bills.mjs
+
+      - name: Sync Acts
+        id: acts
+        continue-on-error: true
+        run: node scripts/sync-acts.mjs
+
+      - name: Validate datasets
+        id: validate
+        continue-on-error: true
+        run: node scripts/validate-parliament-data.mjs
+
+      - name: Commit changed data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/mp-voting-records.json src/data/senate-voting-records.json src/data/bills.json src/data/acts.json
+          if git diff --cached --quiet; then
+            echo "No parliament data changes"
+          else
+            git commit -m "Sync parliament divisions, bills, and Acts"
+            git push
+          fi
+
+      - name: Fail if a sync or validation failed
+        if: steps.divisions.outcome != 'success' || steps.bills.outcome != 'success' || steps.acts.outcome != 'success' || steps.validate.outcome != 'success'
+        run: |
+          echo "divisions=${{ steps.divisions.outcome }}"
+          echo "bills=${{ steps.bills.outcome }}"
+          echo "acts=${{ steps.acts.outcome }}"
+          echo "validate=${{ steps.validate.outcome }}"
+          exit 1
