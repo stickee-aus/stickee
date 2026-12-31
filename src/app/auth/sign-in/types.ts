@@ -23,3 +23,13 @@ export const initialPasswordSignInState: PasswordSignInState = {
   email: '',
   error: null,
 }
+
+export interface OtpVerifyState {
+  email: string
+  error: string | null
+}
+
+export const initialOtpVerifyState: OtpVerifyState = {
+  email: '',
+  error: null,
+}

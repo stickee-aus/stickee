@@ -1,20 +1,11 @@
-import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import SignUpStepper from './SignUpStepper'
+import { redirect } from 'next/navigation'
 
-export const metadata: Metadata = {
-  title: 'Sign up — Stickee',
-  description: 'Create your Stickee account in a few quick steps.',
-}
-
-export default function SignUpPage() {
-  return (
-    <Suspense fallback={
-      <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center">
-        <span className="font-mono text-xs text-muted-foreground">Loading...</span>
-      </div>
-    }>
-      <SignUpStepper />
-    </Suspense>
-  )
+export default async function SignUpPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; redirect?: string }>
+}) {
+  const params = await searchParams
+  const next = params.next ?? params.redirect
+  redirect(next ? `/auth/sign-in?next=${encodeURIComponent(next)}` : '/auth/sign-in')
 }
