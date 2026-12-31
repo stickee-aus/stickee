@@ -11,6 +11,7 @@ import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ObjectivesTracker } from '@/components/ObjectivesTracker'
 
+// Inter is the app's sans-serif face, self-hosted so the production build does not fetch Google Fonts.
 const inter = localFont({
   src: [
     { path: '../fonts/inter-latin.woff2', weight: '400', style: 'normal' },
