@@ -1,7 +1,15 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PageShell } from '@/components/ui/page-shell'
 import { PageHeader } from '@/components/ui/page-header'
 import { SectionHeader } from '@/components/ui/section-header'
+import { ElectionWindowCard } from '@/components/ElectionWindowCard'
+import { ElectionsReady } from '@/components/ElectionsReady'
+import {
+  ELECTION_CALENDAR_RETRIEVED,
+  FEDERAL_BY_ELECTION_NOTE,
+  STATE_AND_TERRITORY_ELECTIONS,
+} from '@/data/election-calendar'
 
 export const metadata: Metadata = {
   title: 'Elections — Stickee',
@@ -9,60 +17,74 @@ export const metadata: Metadata = {
     'Australian election basics: enrolment, how to vote, and how to find your electorate. Stickee is independent and not affiliated with the AEC.',
 }
 
-const AEC_LINKS = [
-  { href: 'https://check.aec.gov.au/', title: 'Check your enrolment' },
-  { href: 'https://www.aec.gov.au/Voting/How_to_vote/', title: 'How to vote' },
-  { href: 'https://electorate.aec.gov.au/', title: 'Find your electorate' },
-]
-
 export default function ElectionsPage() {
   return (
     <PageShell>
       <PageHeader
         eyebrow="Australia · Elections"
         title="Elections"
-        summary="Federal election dates and official AEC links."
+        summary="When elections are due, and the steps you can take before a date is set."
       />
 
-      <section className="mt-8">
-        <SectionHeader title="Next federal election" />
-        <div className="mt-4 space-y-3 text-body-copy text-muted-foreground leading-relaxed">
-          <p>
-            No date has been set. The Australian Electoral Commission says the next federal election is due
-            between August 2027 and May 2028. The Prime Minister chooses the date. The AEC does not set it.
-          </p>
-          <p>
-            Source:{' '}
-            <a
-              href="https://aec.gov.au/media/2026/07-23.htm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-foreground"
-            >
-              AEC, 23 July 2026
-            </a>
-            .
-          </p>
-        </div>
+      <ElectionWindowCard />
+
+      <section className="mt-10">
+        <SectionHeader title="Get ready" />
+        <ElectionsReady />
       </section>
 
       <section className="mt-10">
-        <SectionHeader title="AEC links" />
-        <ul className="mt-4">
-          {AEC_LINKS.map(item => (
-            <li key={item.href} className="border-b border-border">
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-11 items-center justify-between gap-3 py-3 text-base font-medium text-foreground"
-              >
-                <span>{item.title}</span>
-                <span aria-hidden="true" className="text-muted-foreground">›</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <SectionHeader title="State and territory elections" />
+        <p className="mt-3 text-sm text-muted-foreground">
+          Dates below come from each electoral commission. A fixed-cycle date follows the commission&apos;s published rule. A due-by date means the polling day is not fixed.
+        </p>
+        <div className="mt-4 overflow-x-auto border border-border">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-border bg-card text-xs uppercase tracking-widest text-muted-foreground">
+              <tr>
+                <th className="px-3 py-2 font-medium">Jurisdiction</th>
+                <th className="px-3 py-2 font-medium">Election</th>
+                <th className="px-3 py-2 font-medium">Date</th>
+                <th className="px-3 py-2 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {STATE_AND_TERRITORY_ELECTIONS.map(entry => (
+                <tr key={entry.jurisdiction} className="border-b border-border align-top">
+                  <td className="px-3 py-3 text-foreground">{entry.jurisdiction}</td>
+                  <td className="px-3 py-3 text-muted-foreground">{entry.election}</td>
+                  <td className="px-3 py-3 tabular-nums text-foreground">{entry.dateLabel}</td>
+                  <td className="px-3 py-3 text-muted-foreground">
+                    {entry.certainty}
+                    <span className="mt-1 block text-xs">
+                      <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+                        {entry.source}
+                      </a>
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">Retrieved {ELECTION_CALENDAR_RETRIEVED}.</p>
+      </section>
+
+      <section className="mt-10">
+        <SectionHeader title="Federal by-elections" />
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{FEDERAL_BY_ELECTION_NOTE.text}</p>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Source:{' '}
+          <a href={FEDERAL_BY_ELECTION_NOTE.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+            {FEDERAL_BY_ELECTION_NOTE.source}
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className="mt-10 flex flex-wrap gap-3">
+        <Link href="/reps" className="border border-border bg-card px-3 py-2 text-sm text-foreground">Your reps</Link>
+        <Link href="/markets" className="border border-border bg-card px-3 py-2 text-sm text-foreground">Markets</Link>
       </section>
 
       <section className="mt-10 border-t border-border pt-6">

@@ -48,7 +48,7 @@ export default function RootLayout({
               </a>
               <Navbar />
               <CommandPalette />
-              <main id="main-content" tabIndex={-1} className="flex-1 pb-44 md:pb-24 focus:outline-none">{children}</main>
+              <main id="main-content" tabIndex={-1} className="flex-1 pb-[calc(11rem+var(--cookie-banner-space,0px))] md:pb-[calc(6rem+var(--cookie-banner-space,0px))] focus:outline-none">{children}</main>
               <SiteFooter />
               <BottomNav />
               <CookieBanner />
