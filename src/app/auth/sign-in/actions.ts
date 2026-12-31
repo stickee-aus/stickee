@@ -8,7 +8,8 @@ import { createClient } from '@supabase/supabase-js'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { getTrustedSiteOrigin } from '@/lib/site-url'
 import { getPostAuthRedirectPath, normalizeReturnPath } from '@/lib/admin-auth'
-import type { SignInState, PasswordSignInState } from './types'
+import { getEnabledAuthProviders } from '@/lib/auth-providers'
+import type { SignInState, PasswordSignInState, OtpVerifyState } from './types'
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -70,7 +71,10 @@ export async function sendMagicLink(
     const supabase = createOtpClient()
     const { error } = await supabase.auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: callbackUrl.toString() },
+      options: {
+        emailRedirectTo: callbackUrl.toString(),
+        shouldCreateUser: true,
+      },
     })
 
     if (error) return { email, error: error.message, sent: false }
@@ -112,9 +116,39 @@ export async function signInWithPassword(
   redirect(await getPostAuthRedirectPath(supabase, next))
 }
 
-// ─── Google OAuth ────────────────────────────────────────────────────────────
+export async function verifyEmailCode(
+  _prevState: OtpVerifyState,
+  formData: FormData,
+): Promise<OtpVerifyState> {
+  const email = String(formData.get('email') ?? '').trim()
+  const token = String(formData.get('token') ?? '').replace(/\D/g, '')
+  const next = getRequestedPath(formData)
 
-export async function signInWithGoogle(formData?: FormData) {
+  if (!email || !isValidEmail(email)) {
+    return { email, error: 'Enter a valid email address.' }
+  }
+  if (token.length !== 6) {
+    return { email, error: 'Enter the 6-digit code from your email.' }
+  }
+
+  const supabase = await createServerSupabaseClient()
+  const { error } = await supabase.auth.verifyOtp({
+    email,
+    token,
+    type: 'email',
+  })
+
+  if (error) return { email, error: error.message }
+
+  redirect(await getPostAuthRedirectPath(supabase, next))
+}
+
+async function signInWithProvider(provider: 'google' | 'apple', formData?: FormData) {
+  const enabled = await getEnabledAuthProviders()
+  if (!enabled[provider]) {
+    throw new Error(`${provider === 'google' ? 'Google' : 'Apple'} sign-in is not enabled.`)
+  }
+
   const origin = await getRequestOrigin()
   if (!origin) throw new Error('Unable to determine origin for OAuth redirect.')
 
@@ -124,7 +158,7 @@ export async function signInWithGoogle(formData?: FormData) {
 
   const supabase = await createServerSupabaseClient()
   const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
+    provider,
     options: {
       redirectTo: callbackUrl.toString(),
     },
@@ -134,6 +168,14 @@ export async function signInWithGoogle(formData?: FormData) {
   if (!data?.url) throw new Error('Supabase did not return an OAuth URL.')
 
   redirect(data.url)
+}
+
+export async function signInWithGoogle(formData?: FormData) {
+  return signInWithProvider('google', formData)
+}
+
+export async function signInWithApple(formData?: FormData) {
+  return signInWithProvider('apple', formData)
 }
 
 // ─── Sign out ────────────────────────────────────────────────────────────────

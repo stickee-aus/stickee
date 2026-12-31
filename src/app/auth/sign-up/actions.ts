@@ -147,7 +147,7 @@ export async function signUpWithPassword(
     email,
     password,
     options: {
-      emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next || '/onboarding')}`,
+      emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next || '/')}`,
       data: {
         display_name: displayName,
         full_name: displayName, // some providers expect this key
@@ -167,5 +167,5 @@ export async function signUpWithPassword(
   }
 
   // Account created and session active.
-  redirect(await getPostAuthRedirectPath(supabase, next || '/onboarding'))
+  redirect(await getPostAuthRedirectPath(supabase, next || '/'))
 }

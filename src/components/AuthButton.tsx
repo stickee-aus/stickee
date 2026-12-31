@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
 import { useAuthStatus } from '@/hooks/useAuthStatus'
@@ -15,6 +15,7 @@ const configured = !!(SUPABASE_URL && SUPABASE_KEY && SUPABASE_URL.startsWith('h
 export function AuthButton() {
   const [user, setUser] = useState<User | null>(null)
   const router = useRouter()
+  const pathname = usePathname()
   const auth = useAuthStatus()
 
   useEffect(() => {
@@ -62,7 +63,7 @@ export function AuthButton() {
   }
 
   return (
-    <Link href="/auth/sign-in">
+    <Link href={`/auth/sign-in?next=${encodeURIComponent(pathname || '/')}`}>
       <Button variant="ghost" size="sm" className="text-muted-foreground">
         Sign in
       </Button>
