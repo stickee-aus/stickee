@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { connection } from 'next/server'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { PageShell } from '@/components/ui/page-shell'
@@ -9,7 +10,8 @@ import { ObjectivesProgressCard } from '@/components/ObjectivesProgressCard'
 import { StickeeForecastList } from '@/components/StickeeForecastList'
 import { OutsideMarketList } from '@/components/OutsideMarketList'
 import { getStickeeForecasts } from '@/lib/stickee-forecasts'
-import { getOutsideMarketEvents } from '@/lib/outside-markets'
+import { getOddsSnapshot } from '@/lib/odds-snapshot'
+import { MarketCountdown } from '@/components/MarketCountdown'
 
 export const metadata: Metadata = {
   title: 'Stickee — Australian politics, made clear',
@@ -25,10 +27,9 @@ const DOORS = [
 ]
 
 export default async function HomePage() {
-  const [stickee, outside] = await Promise.all([
-    getStickeeForecasts(),
-    getOutsideMarketEvents(),
-  ])
+  await connection()
+  const stickee = await getStickeeForecasts()
+  const outside = getOddsSnapshot()
 
   return (
     <div className="bg-background">
@@ -61,7 +62,12 @@ export default async function HomePage() {
               <StickeeForecastList forecasts={stickee.forecasts} limit={3} />
             </div>
           </section>
-          <OutsideMarketList events={outside.events.slice(0, 2)} fetchedAt={outside.fetchedAt} error={outside.error} />
+          <MarketCountdown />
+          <OutsideMarketList
+            events={outside.events.slice(0, 2)}
+            capturedAt={outside.capturedAt}
+            error={outside.events.length === 0 ? 'No Australian Polymarket snapshot is available.' : null}
+          />
           <ObjectivesProgressCard />
           <section>
             <SectionHeader title="Pages" />
