@@ -35,6 +35,11 @@ describe('Light theme heading font is sans-serif', () => {
 
   it('loads Inter and does not force a dark class on html', () => {
     expect(layout).toMatch(/Inter/)
+    expect(layout).toContain("from 'next/font/local'")
+    expect(layout).toContain('../fonts/inter-latin.woff2')
+    expect(layout).toContain("variable: '--font-sans'")
+    expect(layout).toContain('${inter.variable}')
+    expect(readFileSync(path.join(repoRoot, 'src/fonts/inter-latin.woff2')).byteLength).toBeGreaterThan(1000)
     expect(layout).not.toMatch(/\bdark\b/)
   })
 
