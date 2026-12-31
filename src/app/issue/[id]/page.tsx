@@ -171,7 +171,7 @@ export default async function IssuePage({ params }: { params: Promise<{ id: stri
             No verified, sourced record of the individual actions behind this status (e.g. a bill introduced,
             a committee inquiry, a vote scheduled) is available yet. Stickee does not yet have a real,
             per-event government-action data model — see the owner decisions in{' '}
-            <span className="font-mono text-xs">ISSUE_DETAIL_V1_REPORT.md</span>.
+            <span className="text-xs">ISSUE_DETAIL_V1_REPORT.md</span>.
           </p>
         </div>
       </section>

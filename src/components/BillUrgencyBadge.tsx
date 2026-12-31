@@ -46,7 +46,7 @@ export function BillUrgencyBadge({ urgency, countdown }: BillUrgencyBadgeProps) 
   const showPulse = PULSE_URGENCIES.includes(urgency)
   return (
     <span
-      className="inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest"
+      className="inline-flex items-center gap-1.5 border px-2 py-0.5 text-[9px] uppercase tracking-widest"
       style={{ color, borderColor }}
     >
       {showPulse && (

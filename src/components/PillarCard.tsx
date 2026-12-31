@@ -54,7 +54,7 @@ function TrendBadge({ pct, positiveWhenUp }: { pct: number; positiveWhenUp: bool
   const Icon      = isNeutral ? Minus : pct > 0 ? ArrowUpRight : ArrowDownRight
   const sign      = pct > 0 ? '+' : ''
   return (
-    <span className="inline-flex items-center gap-0.5 font-mono text-xs" style={{ color }}>
+    <span className="inline-flex items-center gap-0.5 text-xs" style={{ color }}>
       <Icon className="h-3 w-3" />
       {sign}{Math.abs(pct).toFixed(1)}%
     </span>
@@ -72,14 +72,14 @@ function MetricRow({ metric }: { metric: CivicMetric }) {
       />
       <div className="flex-1 min-w-0">
         <p className="text-xs text-foreground truncate">{metric.label}</p>
-        <p className="font-mono text-[11px] text-muted-foreground truncate hidden sm:block">{metric.insight}</p>
+        <p className="text-[11px] text-muted-foreground truncate hidden sm:block">{metric.insight}</p>
       </div>
       <div className="shrink-0 hidden sm:block">
         <Sparkline data={metric.timeSeries.map(p => p.value)} status={metric.status} />
       </div>
       <div className="shrink-0 text-right">
         <TrendBadge pct={metric.trendPercent} positiveWhenUp={metric.positiveWhenUp} />
-        <p className="font-mono text-[11px] text-muted-foreground mt-0.5">
+        <p className="text-[11px] text-muted-foreground mt-0.5">
           {metric.value.toFixed(1)}{metric.unit}
         </p>
       </div>
@@ -111,7 +111,7 @@ export function PillarCard({ pillar, showGrade = false }: PillarCardProps) {
       >
         {showGrade ? (
           <span
-            className="font-mono text-xs font-medium px-2 py-0.5 border shrink-0 min-w-[28px] text-center"
+            className="text-xs font-medium px-2 py-0.5 border shrink-0 min-w-[28px] text-center"
             style={gs}
           >
             {g}
@@ -125,7 +125,7 @@ export function PillarCard({ pillar, showGrade = false }: PillarCardProps) {
 
         <div className="flex-1 min-w-0">
           <div className="text-sm font-medium text-foreground">{pillar.label}</div>
-          <div className="font-mono text-[11px] text-muted-foreground mt-0.5 truncate hidden sm:block">
+          <div className="text-[11px] text-muted-foreground mt-0.5 truncate hidden sm:block">
             {pillar.headline}
           </div>
         </div>
@@ -140,20 +140,20 @@ export function PillarCard({ pillar, showGrade = false }: PillarCardProps) {
         </div>
 
         <span
-          className="font-mono text-xs shrink-0 w-24 text-right hidden sm:block"
+          className="text-xs shrink-0 w-24 text-right hidden sm:block"
           style={{ color: trendColor }}
         >
           {trendLabel}
         </span>
 
-        <span className="font-mono text-xs text-muted-foreground shrink-0 w-4 text-center">
+        <span className="text-xs text-muted-foreground shrink-0 w-4 text-center">
           {expanded ? '−' : '+'}
         </span>
       </button>
 
       {expanded && (
         <div className="px-1 pb-6">
-          <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground mb-3">
+          <p className="text-[10px] tracking-widest uppercase text-muted-foreground mb-3">
             {pillar.metrics.length} indicators
           </p>
           {pillar.metrics.map(m => (

@@ -361,11 +361,11 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
   return (
     <div className="space-y-6">
       <section className="border-b border-border pb-4">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
           Admin · Activity
         </p>
-        <h1 className="mt-2 font-mono text-2xl text-foreground">Activity feed</h1>
-        <p className="mt-2 font-mono text-xs text-muted-foreground">
+        <h1 className="mt-2 text-2xl text-foreground">Activity feed</h1>
+        <p className="mt-2 text-xs text-muted-foreground">
           Unified, time-ordered stream of signups, content, reactions, donations, reports and moderation actions across the platform.
         </p>
       </section>
@@ -380,7 +380,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
             <a
               key={f.value}
               href={href}
-              className={`inline-flex items-center gap-2 px-3 h-8 font-mono text-[10px] uppercase tracking-widest border ${
+              className={`inline-flex items-center gap-2 px-3 h-8 text-[10px] uppercase tracking-widest border ${
                 active
                   ? 'bg-foreground text-background border-foreground'
                   : 'border-border text-muted-foreground hover:text-foreground'
@@ -397,16 +397,16 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
       <section className="border border-border">
         <div className="flex items-center gap-2 border-b border-border px-5 py-4">
           <Activity className="h-4 w-4 text-muted-foreground" />
-          <h2 className="font-mono text-sm text-foreground">
+          <h2 className="text-sm text-foreground">
             {filter === 'all' ? 'All events' : FILTERS.find(f => f.value === filter)?.label}
-            <span className="ml-2 font-mono text-[10px] text-muted-foreground">
+            <span className="ml-2 text-[10px] text-muted-foreground">
               {visible.length} of {filtered.length}
             </span>
           </h2>
         </div>
         <div className="divide-y divide-border">
           {visible.length === 0 ? (
-            <p className="px-5 py-8 font-mono text-xs text-muted-foreground">
+            <p className="px-5 py-8 text-xs text-muted-foreground">
               No events to show. Activity will appear here as users sign up, post, donate or get moderated.
             </p>
           ) : (
@@ -416,24 +416,24 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
               return (
                 <div key={event.id} className="grid gap-3 px-5 py-4 md:grid-cols-[110px_1fr_auto] items-start">
                   <span
-                    className="inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[9px] uppercase tracking-widest w-fit"
+                    className="inline-flex items-center gap-1.5 px-2 py-1 text-[9px] uppercase tracking-widest w-fit"
                     style={tone}
                   >
                     <meta.Icon className="h-3 w-3" />
                     {meta.label}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-xs text-foreground truncate">{event.summary}</p>
+                    <p className="text-xs text-foreground truncate">{event.summary}</p>
                     {event.details && (
-                      <p className="mt-1 font-mono text-[10px] text-muted-foreground break-words">
+                      <p className="mt-1 text-[10px] text-muted-foreground break-words">
                         {event.details}
                       </p>
                     )}
                     {event.actor && (
-                      <p className="mt-1 font-mono text-[10px] text-muted-foreground">by {event.actor}</p>
+                      <p className="mt-1 text-[10px] text-muted-foreground">by {event.actor}</p>
                     )}
                   </div>
-                  <span className="font-mono text-[10px] text-muted-foreground whitespace-nowrap">
+                  <span className="text-[10px] text-muted-foreground whitespace-nowrap">
                     {formatRelative(event.createdAt)}
                   </span>
                 </div>
@@ -447,7 +447,7 @@ export default async function AdminActivityPage({ searchParams }: { searchParams
         <div className="flex justify-center">
           <a
             href={`/admin/activity?${filter !== 'all' ? `type=${filter}&` : ''}limit=${Math.min(500, limit + PAGE_SIZE)}`}
-            className="border border-border px-5 h-10 inline-flex items-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
+            className="border border-border px-5 h-10 inline-flex items-center text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground"
           >
             Load more
           </a>

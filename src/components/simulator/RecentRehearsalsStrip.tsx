@@ -27,12 +27,12 @@ export function RecentRehearsalsStrip({ limit = 3, variant = 'default', classNam
     <section className={`space-y-2 ${className ?? ''}`}>
       {variant === 'default' && (
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+          <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
             Recent rehearsals · saved on this device
           </span>
           <Link
             href="/simulator"
-            className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+            className="text-[10px] tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
           >
             New simulation <ArrowRight size={10} />
           </Link>
@@ -53,18 +53,18 @@ export function RecentRehearsalsStrip({ limit = 3, variant = 'default', classNam
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="font-mono text-[9px] tracking-widest uppercase flex items-center gap-1"
+                  className="text-[9px] tracking-widest uppercase flex items-center gap-1"
                   style={{ color: accent }}
                 >
                   <Sparkles size={9} />
                   {DOMAIN_LABEL[run.domain]}
                 </span>
-                <span className="font-mono text-[10px] tabular-nums" style={{ color: scoreColor }}>
+                <span className="text-[10px] tabular-nums" style={{ color: scoreColor }}>
                   {score}<span className="text-muted-foreground/50 text-[8px] ml-0.5">/100</span>
                 </span>
               </div>
               <p className="text-xs font-medium text-foreground leading-snug line-clamp-2">{run.scenarioTitle}</p>
-              <p className="font-mono text-[10px]" style={{ color: '#5a5a5e' }}>
+              <p className="text-[10px]" style={{ color: '#5a5a5e' }}>
                 Best: <span className="text-foreground/80">{run.recommendedLabel}</span>
               </p>
             </Link>

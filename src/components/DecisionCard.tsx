@@ -144,7 +144,7 @@ function SocialProofReveal({
       style={{ background: `${highlight}08`, borderColor: `${highlight}30` }}
     >
       {/* Headline */}
-      <p className="font-mono text-[10px] leading-relaxed" style={{ color: highlight }}>
+      <p className="text-[10px] leading-relaxed" style={{ color: highlight }}>
         {isWithMajority
           ? `✓ You're with the majority — ${agreedPct}% of ${participants.toLocaleString()} Australians agree.`
           : `You're in the minority — only ${agreedPct}% of ${participants.toLocaleString()} Australians agree.`}
@@ -152,7 +152,7 @@ function SocialProofReveal({
 
       {/* Agreement bar */}
       <div className="space-y-0.5">
-        <div className="flex items-center justify-between font-mono text-[9px]" style={{ color: '#5a5a5e' }}>
+        <div className="flex items-center justify-between text-[9px]" style={{ color: '#5a5a5e' }}>
           <span>YES  {prob}%</span>
           <span>NO  {100 - prob}%</span>
         </div>
@@ -180,7 +180,7 @@ function SocialProofReveal({
             }}
           >
             <span
-              className="absolute -top-4 left-1/2 -translate-x-1/2 font-mono text-[7px] whitespace-nowrap"
+              className="absolute -top-4 left-1/2 -translate-x-1/2 text-[7px] whitespace-nowrap"
               style={{ color: highlight }}
             >
               you

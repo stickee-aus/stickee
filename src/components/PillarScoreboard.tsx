@@ -62,7 +62,7 @@ function InsightChip({ insight }: { insight: CivicInsight }) {
         </p>
         <p className="text-sm font-medium text-foreground truncate">{insight.label}</p>
       </div>
-      <span className={`ml-auto text-xs font-mono font-semibold flex-shrink-0 ${INSIGHT_STATUS_COLOR[insight.status]}`}>
+      <span className={`ml-auto text-xs font-semibold flex-shrink-0 ${INSIGHT_STATUS_COLOR[insight.status]}`}>
         {sign}{insight.trendPercent.toFixed(1)}%
       </span>
     </div>

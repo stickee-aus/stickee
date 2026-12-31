@@ -240,15 +240,15 @@ export function CommandPalette() {
         {/* Footer hint */}
         <div className="flex items-center gap-4 border-t border-border/40 px-4 py-2">
           <span className="text-[10px] text-muted-foreground/60">
-            <kbd className="rounded bg-muted px-1 py-0.5 text-[9px] font-mono">↑↓</kbd> navigate
+            <kbd className="rounded bg-muted px-1 py-0.5 text-[9px]">↑↓</kbd> navigate
           </span>
           <span className="text-[10px] text-muted-foreground/60">
-            <kbd className="rounded bg-muted px-1 py-0.5 text-[9px] font-mono">↵</kbd> open
+            <kbd className="rounded bg-muted px-1 py-0.5 text-[9px]">↵</kbd> open
           </span>
           <span className="text-[10px] text-muted-foreground/60">
-            <kbd className="rounded bg-muted px-1 py-0.5 text-[9px] font-mono">esc</kbd> close
+            <kbd className="rounded bg-muted px-1 py-0.5 text-[9px]">esc</kbd> close
           </span>
-          <span className="ml-auto font-mono text-[10px] text-muted-foreground/40">
+          <span className="ml-auto text-[10px] text-muted-foreground/40">
             {ALL_ITEMS.length} items indexed
           </span>
         </div>

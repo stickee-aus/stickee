@@ -29,22 +29,25 @@ const NEW_PRIMITIVES = [
   'src/components/ui/empty-state.tsx',
 ]
 
-describe('Light theme heading font is sans-serif', () => {
+describe('Light theme heading font is the editorial serif', () => {
   const layout = read('src/app/layout.tsx')
   const css = read('src/app/globals.css')
 
-  it('loads Inter and does not force a dark class on html', () => {
+  it('loads Inter and Source Serif 4 and does not force a dark class on html', () => {
     expect(layout).toMatch(/Inter/)
     expect(layout).toContain("from 'next/font/local'")
     expect(layout).toContain('../fonts/inter-latin.woff2')
     expect(layout).toContain("variable: '--font-sans'")
     expect(layout).toContain('${inter.variable}')
+    expect(layout).toContain('../fonts/source-serif-4-latin-400.woff2')
+    expect(layout).toContain("variable: '--font-serif'")
     expect(readFileSync(path.join(repoRoot, 'src/fonts/inter-latin.woff2')).byteLength).toBeGreaterThan(1000)
+    expect(readFileSync(path.join(repoRoot, 'src/fonts/source-serif-4-latin-400.woff2')).byteLength).toBeGreaterThan(1000)
     expect(layout).not.toMatch(/\bdark\b/)
   })
 
-  it('points --font-heading at var(--font-sans)', () => {
-    expect(css).toMatch(/--font-heading:\s*var\(--font-sans\)/)
+  it('points --font-heading at var(--font-serif)', () => {
+    expect(css).toMatch(/--font-heading:\s*var\(--font-serif\)/)
   })
 })
 
@@ -62,7 +65,9 @@ describe('Phase 1 — one canonical colour/radius token system', () => {
   it('does not default to the old dark trading-terminal background', () => {
     expect(css).not.toMatch(/--background:\s*#0a0a0b/)
     expect(css).not.toMatch(/--paper:\s*#0B1120/)
-    expect(css).toMatch(/--paper:\s*#F8FAFC/)
+    expect(css).toMatch(/--paper:\s*#f6f1e7/)
+    expect(css).toMatch(/--ink:\s*#1c1915/)
+    expect(css).toMatch(/--line:\s*#d9d0c3/)
   })
 
   it('removes the off-palette Kalshi accent theme tokens', () => {

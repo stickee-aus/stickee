@@ -52,7 +52,7 @@ export function UnderlineTabs({ items, value, onChange, className }: UnderlineTa
       })}
       <span
         aria-hidden="true"
-        className="absolute bottom-0 h-0.5 bg-[var(--line-strong)] transition-[left,width] duration-200"
+        className="absolute bottom-0 h-0.5 bg-[var(--civic-accent)] transition-[left,width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{ left: indicator.left, width: indicator.width }}
       />
     </div>

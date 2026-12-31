@@ -11,7 +11,7 @@ import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ObjectivesTracker } from '@/components/ObjectivesTracker'
 
-// Inter is the app's sans-serif face, self-hosted so the production build does not fetch Google Fonts.
+// Inter is the UI sans, self-hosted so the production build does not fetch Google Fonts.
 const inter = localFont({
   src: [
     { path: '../fonts/inter-latin.woff2', weight: '400', style: 'normal' },
@@ -23,12 +23,15 @@ const inter = localFont({
   display: 'swap',
 })
 
-const ibmPlexMono = localFont({
+// Source Serif 4 is the editorial headline face, self-hosted under the SIL Open Font License.
+const sourceSerif = localFont({
   src: [
-    { path: '../fonts/ibm-plex-mono-400.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/ibm-plex-mono-500.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/source-serif-4-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/source-serif-4-latin-600.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/source-serif-4-latin-700.woff2', weight: '700', style: 'normal' },
+    { path: '../fonts/source-serif-4-latin-400-italic.woff2', weight: '400', style: 'italic' },
   ],
-  variable: '--font-geist-mono',
+  variable: '--font-serif',
   display: 'swap',
 })
 
@@ -45,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${sourceSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
@@ -57,7 +60,7 @@ export default function RootLayout({
               </a>
               <Navbar />
               <CommandPalette />
-              <main id="main-content" tabIndex={-1} className="flex-1 pb-[calc(11rem+var(--cookie-banner-space,0px))] md:pb-[calc(6rem+var(--cookie-banner-space,0px))] focus:outline-none">{children}</main>
+              <main id="main-content" tabIndex={-1} className="page-enter flex-1 pb-[calc(11rem+var(--cookie-banner-space,0px))] md:pb-[calc(6rem+var(--cookie-banner-space,0px))] focus:outline-none">{children}</main>
               <SiteFooter />
               <BottomNav />
               <CookieBanner />

@@ -23,7 +23,7 @@ export function ParliamentLegislationLists() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="font-semibold text-foreground">Bills debated in Parliament</h2>
+        <h2 className="text-section-title">Bills debated in Parliament</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Derived from Hansard; not the official bills register.
         </p>

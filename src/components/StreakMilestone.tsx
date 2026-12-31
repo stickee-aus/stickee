@@ -47,20 +47,20 @@ export function StreakMilestone({ count, onDismiss }: StreakMilestoneProps) {
           <Flame className="h-5 w-5" style={{ color: '#f5a623' }} />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-mono text-sm font-medium text-foreground">
+          <p className="text-sm font-medium text-foreground">
             {cfg.emoji} {cfg.title}
           </p>
-          <p className="font-mono text-xs text-muted-foreground mt-1 leading-relaxed">
+          <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
             {cfg.body}
           </p>
           <div className="flex items-center gap-2 mt-2">
             <span
-              className="font-mono text-[10px] tracking-widest uppercase px-2 py-0.5"
+              className="text-[10px] tracking-widest uppercase px-2 py-0.5"
               style={{ color: '#2ec266', border: '1px solid #2ec26630', background: '#041008' }}
             >
               +{cfg.bonus.toLocaleString()} pts
             </span>
-            <span className="font-mono text-[9px] text-muted-foreground">
+            <span className="text-[9px] text-muted-foreground">
               Added to your wallet
             </span>
           </div>
@@ -73,7 +73,7 @@ export function StreakMilestone({ count, onDismiss }: StreakMilestoneProps) {
         if (!next) return null
         return (
           <div className="mt-3 pt-3 border-t border-border">
-            <p className="font-mono text-[9px] text-muted-foreground">
+            <p className="text-[9px] text-muted-foreground">
               Next milestone: {next}-day streak ({next - count} days away)
             </p>
           </div>

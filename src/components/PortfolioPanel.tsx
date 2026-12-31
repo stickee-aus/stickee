@@ -17,7 +17,7 @@ const CAT_COLORS: Record<string, string> = {
 function CategoryPill({ category }: { category: string }) {
   return (
     <span
-      className="font-mono text-[8px] tracking-widest uppercase px-1.5 py-0.5 rounded-sm"
+      className="text-[8px] tracking-widest uppercase px-1.5 py-0.5 rounded-sm"
       style={{ color: CAT_COLORS[category] ?? '#5a5a5e', border: `1px solid ${CAT_COLORS[category] ?? '#5a5a5e'}30` }}
     >
       {category === 'mp-vote' ? 'MP' : category}
@@ -46,14 +46,14 @@ function PositionCard({ position }: { position: Position }) {
           <div className="flex items-center gap-1.5 mb-1">
             <CategoryPill category={position.category} />
             <span
-              className="font-mono text-[9px] tracking-widest uppercase"
+              className="text-[9px] tracking-widest uppercase"
               style={{ color: accent }}
             >
               {isYes ? '▲ YES' : '▼ NO'}
             </span>
             {!isOpen && (
               <span
-                className="font-mono text-[9px] tracking-widest uppercase"
+                className="text-[9px] tracking-widest uppercase"
                 style={{ color: position.status === 'won' ? '#2ec266' : '#f04747' }}
               >
                 {position.status === 'won' ? '✓ WON' : '✗ LOST'}
@@ -66,13 +66,13 @@ function PositionCard({ position }: { position: Position }) {
 
       <div className="flex items-center justify-between pt-1 border-t" style={{ borderColor: '#1e1e20' }}>
         <div className="space-y-0.5">
-          <p className="font-mono text-[9px]" style={{ color: '#5a5a5e' }}>
+          <p className="text-[9px]" style={{ color: '#5a5a5e' }}>
             Staked · Bought @ {position.price}¢
           </p>
-          <p className="font-mono text-xs text-foreground">{position.amount.toLocaleString()} pts</p>
+          <p className="text-xs text-foreground">{position.amount.toLocaleString()} pts</p>
         </div>
         <div className="text-right space-y-0.5">
-          <p className="font-mono text-[9px]" style={{ color: '#5a5a5e' }}>
+          <p className="text-[9px]" style={{ color: '#5a5a5e' }}>
             {isOpen ? 'If correct' : 'Profit'}
           </p>
           <div className="flex items-center justify-end gap-1">
@@ -80,7 +80,7 @@ function PositionCard({ position }: { position: Position }) {
               ? <TrendingUp size={10} style={{ color: '#2ec266' }} />
               : <TrendingDown size={10} style={{ color: '#f04747' }} />
             }
-            <p className="font-mono text-xs" style={{ color: profit > 0 ? '#2ec266' : '#f04747' }}>
+            <p className="text-xs" style={{ color: profit > 0 ? '#2ec266' : '#f04747' }}>
               {profit > 0 ? '+' : ''}{profit.toLocaleString()} pts
             </p>
           </div>
@@ -95,10 +95,10 @@ function PositionCard({ position }: { position: Position }) {
 function EmptyPositions() {
   return (
     <div className="py-10 text-center">
-      <p className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+      <p className="text-[10px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
         No open positions
       </p>
-      <p className="font-mono text-[10px] mt-1" style={{ color: '#2a2a2e' }}>
+      <p className="text-[10px] mt-1" style={{ color: '#2a2a2e' }}>
         Stake on a market below to get started
       </p>
     </div>
@@ -141,14 +141,14 @@ export function PortfolioPanel({
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Coins size={14} style={{ color: '#5a5a5e' }} />
-            <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#5a5a5e' }}>
+            <span className="text-[10px] tracking-widest uppercase" style={{ color: '#5a5a5e' }}>
               Your Wallet
             </span>
           </div>
           {onReset && (
             <button
               onClick={onReset}
-              className="flex items-center gap-1 font-mono text-[9px] tracking-widest uppercase px-2 py-1 rounded transition-colors"
+              className="flex items-center gap-1 text-[9px] tracking-widest uppercase px-2 py-1 rounded transition-colors"
               style={{ color: '#3a3a3e', background: '#1e1e20' }}
               title="Reset wallet"
             >
@@ -161,27 +161,27 @@ export function PortfolioPanel({
         {/* Balance strip */}
         <div className="grid grid-cols-3 gap-4">
           <div>
-            <p className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3e' }}>Balance</p>
-            <p className="font-mono text-xl font-normal text-foreground">{balance.toLocaleString()}</p>
-            <p className="font-mono text-[9px]" style={{ color: '#3a3a3e' }}>pts available</p>
+            <p className="text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3e' }}>Balance</p>
+            <p className="text-xl font-normal text-foreground">{balance.toLocaleString()}</p>
+            <p className="text-[9px]" style={{ color: '#3a3a3e' }}>pts available</p>
           </div>
           <div>
-            <p className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3e' }}>In markets</p>
-            <p className="font-mono text-xl font-normal text-foreground">{totalStaked.toLocaleString()}</p>
-            <p className="font-mono text-[9px]" style={{ color: '#3a3a3e' }}>pts staked</p>
+            <p className="text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3e' }}>In markets</p>
+            <p className="text-xl font-normal text-foreground">{totalStaked.toLocaleString()}</p>
+            <p className="text-[9px]" style={{ color: '#3a3a3e' }}>pts staked</p>
           </div>
           <div>
-            <p className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3e' }}>If all win</p>
-            <p className="font-mono text-xl font-normal" style={{ color: '#2ec266' }}>{Math.round(totalPotential).toLocaleString()}</p>
-            <p className="font-mono text-[9px]" style={{ color: '#3a3a3e' }}>pts payout</p>
+            <p className="text-[9px] tracking-widest uppercase mb-1" style={{ color: '#3a3a3e' }}>If all win</p>
+            <p className="text-xl font-normal" style={{ color: '#2ec266' }}>{Math.round(totalPotential).toLocaleString()}</p>
+            <p className="text-[9px]" style={{ color: '#3a3a3e' }}>pts payout</p>
           </div>
         </div>
 
         {/* Net P&L bar */}
         {(netChange !== 0 || pnlRealized !== 0) && (
           <div className="mt-4 pt-3 border-t flex items-center justify-between" style={{ borderColor: '#1e1e20' }}>
-            <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>Net P&amp;L</span>
-            <span className="font-mono text-xs" style={{ color: netColor }}>
+            <span className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>Net P&amp;L</span>
+            <span className="text-xs" style={{ color: netColor }}>
               {netChange >= 0 ? '+' : ''}{netChange.toLocaleString()} pts
             </span>
           </div>
@@ -190,7 +190,7 @@ export function PortfolioPanel({
 
       {/* Open positions */}
       <div className="px-5 py-4">
-        <p className="font-mono text-[9px] tracking-widest uppercase mb-3" style={{ color: '#3a3a3e' }}>
+        <p className="text-[9px] tracking-widest uppercase mb-3" style={{ color: '#3a3a3e' }}>
           Open positions ({openPositions.length})
         </p>
         {openPositions.length === 0 ? (
@@ -209,7 +209,7 @@ export function PortfolioPanel({
             onClick={() => setShowClosed(v => !v)}
             className="flex items-center gap-1.5 py-3 w-full text-left"
           >
-            <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+            <span className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
               Resolved ({closedPositions.length})
             </span>
             <ChevronDown

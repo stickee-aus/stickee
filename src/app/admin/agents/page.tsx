@@ -119,7 +119,7 @@ export default async function AgentsPage() {
     <div className="space-y-8">
       {/* ── Header ─────────────────────────────────────────────────── */}
       <section className="space-y-2">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
           System · Background agents
         </p>
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -250,10 +250,10 @@ export default async function AgentsPage() {
                     {r.agent_id}
                   </Link>
                   <p className="text-xs text-muted-foreground truncate">{r.summary ?? '—'}</p>
-                  <span className="font-mono text-[10px] text-muted-foreground whitespace-nowrap">
+                  <span className="text-[10px] text-muted-foreground whitespace-nowrap">
                     {r.items_written} writes
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground whitespace-nowrap">
+                  <span className="text-[10px] text-muted-foreground whitespace-nowrap">
                     {durMs !== null ? `${(durMs / 1000).toFixed(1)}s` : 'running…'}
                   </span>
                   <span
@@ -276,8 +276,8 @@ export default async function AgentsPage() {
 function Stat({ label, value, accent }: { label: string; value: string; accent?: string }) {
   return (
     <div className="text-right">
-      <p className="font-mono text-xl font-normal mb-1" style={{ color: accent ?? '#e8e8e6' }}>{value}</p>
-      <p className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>{label}</p>
+      <p className="text-xl font-normal mb-1" style={{ color: accent ?? '#e8e8e6' }}>{value}</p>
+      <p className="text-[10px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>{label}</p>
     </div>
   )
 }
@@ -287,7 +287,7 @@ function KV({ label, value, accent, mono }: { label: string; value: string; acce
     <div>
       <dt className="text-[9px] tracking-widest uppercase text-muted-foreground">{label}</dt>
       <dd
-        className={`mt-1 text-xs ${mono ? 'font-mono' : ''} text-foreground truncate`}
+        className={`mt-1 text-xs ${mono ? '' : ''} text-foreground truncate`}
         style={accent ? { color: accent } : undefined}
       >
         {value}

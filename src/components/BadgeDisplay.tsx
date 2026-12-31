@@ -41,7 +41,7 @@ export function BadgeChip({ def, earned, earnedAt, size = 'md' }: BadgeChipProps
 
       {/* Label */}
       <span
-        className="font-mono text-center leading-tight"
+        className="text-center leading-tight"
         style={{
           fontSize: isSmall ? '8px' : '9px',
           color: earned ? def.color : '#5a5a5e',
@@ -54,7 +54,7 @@ export function BadgeChip({ def, earned, earnedAt, size = 'md' }: BadgeChipProps
       {/* Earned date */}
       {earned && earnedAt && !isSmall && (
         <span
-          className="font-mono"
+          className=""
           style={{ fontSize: '7px', color: '#3a3a3e' }}
         >
           {new Date(earnedAt).toLocaleDateString('en-AU', { month: 'short', year: '2-digit' })}
@@ -107,7 +107,7 @@ export function BadgeGrid({ showLocked = true }: BadgeGridProps) {
             }}
           />
         </div>
-        <span className="font-mono text-[10px] shrink-0" style={{ color: '#3a3a3e' }}>
+        <span className="text-[10px] shrink-0" style={{ color: '#3a3a3e' }}>
           {earnedDefs.length}/{earnedDefs.length + lockedDefs.length} earned
         </span>
       </div>
@@ -119,7 +119,7 @@ export function BadgeGrid({ showLocked = true }: BadgeGridProps) {
 
         return (
           <div key={cat} className="space-y-2">
-            <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
+            <p className="text-[9px] tracking-widest uppercase" style={{ color: '#3a3a3e' }}>
               {CATEGORY_LABELS[cat]}
             </p>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
@@ -181,7 +181,7 @@ export function BadgeStrip({ max = 5 }: { max?: number }) {
         </span>
       ))}
       {overflow > 0 && (
-        <span className="font-mono text-[9px]" style={{ color: '#3a3a3e' }}>
+        <span className="text-[9px]" style={{ color: '#3a3a3e' }}>
           +{overflow}
         </span>
       )}

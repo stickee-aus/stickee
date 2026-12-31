@@ -73,7 +73,7 @@ export function DonateAmountForm({ donationUrl }: DonateAmountFormProps) {
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full border border-border bg-card p-5">
       <div className="grid grid-cols-2 border border-border">
         {(['once', 'monthly'] as Cadence[]).map(option => {
           const active = cadence === option
@@ -82,12 +82,7 @@ export function DonateAmountForm({ donationUrl }: DonateAmountFormProps) {
               key={option}
               type="button"
               onClick={() => setCadence(option)}
-              className="h-12 font-mono text-xs font-medium uppercase tracking-widest transition-colors"
-              style={{
-                background: active ? '#1e1e20' : 'transparent',
-                color: active ? '#e8e8e6' : '#5a5a5e',
-                boxShadow: active ? 'inset 0 0 0 1px #e8e8e6' : 'none',
-              }}
+              className={`pressable min-h-12 text-sm font-medium ${active ? 'bg-foreground text-background' : 'bg-transparent text-muted-foreground'}`}
             >
               {option === 'once' ? 'One-time' : 'Monthly'}
             </button>
@@ -95,11 +90,9 @@ export function DonateAmountForm({ donationUrl }: DonateAmountFormProps) {
         })}
       </div>
 
-      <p className="mt-6 mb-2 font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
-        Amount
-      </p>
+      <p className="text-micro-label mt-6 mb-2">Amount</p>
 
-      <div className="grid grid-cols-3 border border-border bg-card">
+      <div className="grid grid-cols-3 border border-border">
         {AMOUNTS.map(value => {
           const active = !customMode && selectedAmount === value
           return (
@@ -107,12 +100,7 @@ export function DonateAmountForm({ donationUrl }: DonateAmountFormProps) {
               key={value}
               type="button"
               onClick={() => chooseAmount(value)}
-              className="h-16 border-r border-b border-border font-mono text-base transition-colors last:border-r-0 hover:bg-secondary/60"
-              style={{
-                background: active ? '#1e1e20' : 'transparent',
-                color: active ? '#e8e8e6' : '#5a5a5e',
-                boxShadow: active ? 'inset 0 0 0 1px #e8e8e6' : 'none',
-              }}
+              className={`pressable min-h-16 border-r border-b border-border text-base tabular-nums last:border-r-0 ${active ? 'bg-foreground text-background' : 'text-foreground'}`}
             >
               ${value}
             </button>
@@ -121,55 +109,44 @@ export function DonateAmountForm({ donationUrl }: DonateAmountFormProps) {
         <button
           type="button"
           onClick={() => setCustomMode(true)}
-          className="h-16 border-b border-border font-mono text-base transition-colors hover:bg-secondary/60"
-          style={{
-            background: customMode ? '#1e1e20' : 'transparent',
-            color: customMode ? '#e8e8e6' : '#5a5a5e',
-            boxShadow: customMode ? 'inset 0 0 0 1px #e8e8e6' : 'none',
-          }}
+          className={`pressable min-h-16 border-b border-border text-base ${customMode ? 'bg-foreground text-background' : 'text-foreground'}`}
         >
           Custom
         </button>
       </div>
 
       {customMode && (
-        <label className="mt-2 flex h-14 items-center border border-border bg-card px-4">
-          <span className="font-mono text-lg text-muted-foreground">$</span>
+        <label className="mt-3 flex min-h-12 items-center border border-border bg-background px-4">
+          <span className="text-lg text-muted-foreground">$</span>
           <input
             type="number"
             min="1"
             inputMode="decimal"
             value={customAmount}
             onChange={event => setCustomAmount(event.target.value)}
-            className="ml-2 w-full bg-transparent font-mono text-base text-foreground outline-none placeholder:text-muted-foreground"
+            className="ml-2 w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
             placeholder="Enter amount"
           />
-          <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">AUD</span>
+          <span className="text-xs uppercase tracking-widest text-muted-foreground">AUD</span>
         </label>
       )}
 
-      <div className="border-x border-b border-border bg-background px-5 py-5">
-        <div className="flex items-end justify-between gap-4">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
-            Your contribution
-          </p>
-          <div className="text-right">
-            <p className="font-mono text-4xl font-normal text-foreground">
-              ${amount || 0}
-            </p>
-            <p className="font-mono text-xs text-muted-foreground mt-1">{cadenceLabel}</p>
-          </div>
+      <div className="mt-5 flex items-end justify-between gap-4 border-t border-border pt-5">
+        <p className="text-micro-label">Your contribution</p>
+        <div className="text-right">
+          <p className="tabular-nums font-heading text-4xl text-foreground">${amount || 0}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{cadenceLabel}</p>
         </div>
       </div>
 
       {cadence === 'monthly' && (
-        <p className="mt-3 border border-border px-3 py-2 font-mono text-[10px] leading-relaxed text-muted-foreground">
-          Monthly support gives Stickee predictable runway without ads, agendas, or paywalls.
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Monthly support gives Stickee predictable runway without ads or paywalls.
         </p>
       )}
 
       {error && (
-        <p className="mt-3 border px-3 py-2 font-mono text-[10px] leading-relaxed" style={{ borderColor: '#3a1414', color: '#f04747' }}>
+        <p className="mt-3 border border-[var(--status-negative)] px-3 py-2 text-sm text-[var(--status-negative)]" role="alert">
           {error}
         </p>
       )}
@@ -179,13 +156,12 @@ export function DonateAmountForm({ donationUrl }: DonateAmountFormProps) {
         onClick={startCheckout}
         disabled={!canDonate || loading}
         aria-disabled={!canDonate}
-        className="mt-4 flex h-14 w-full items-center justify-center px-4 text-center font-mono text-sm font-medium uppercase tracking-widest transition-opacity disabled:pointer-events-none disabled:opacity-40"
-        style={{ background: '#e8e8e6', color: '#0a0a0b' }}
+        className="pressable mt-4 flex min-h-12 w-full items-center justify-center bg-foreground px-4 text-sm font-medium text-background disabled:opacity-40"
       >
         {loading ? 'Starting checkout...' : `Donate $${amount || 0}`}
       </button>
 
-      <p className="mt-5 flex items-start gap-2 font-mono text-[10px] leading-relaxed text-muted-foreground">
+      <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
         <LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         Secure payment powered by Stripe. Stickee does not store your payment information.
       </p>

@@ -81,7 +81,7 @@ export default async function AgentDetailPage({
       </div>
 
       <section className="space-y-2">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
           Agent · {agent.id}
         </p>
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -137,10 +137,10 @@ export default async function AgentDetailPage({
                   <p className="text-xs text-muted-foreground">
                     {r.summary ?? r.error ?? '—'}
                   </p>
-                  <span className="font-mono text-[10px] text-muted-foreground whitespace-nowrap">
+                  <span className="text-[10px] text-muted-foreground whitespace-nowrap">
                     {r.items_processed} read · {r.items_written} write
                   </span>
-                  <span className="font-mono text-[10px] text-muted-foreground whitespace-nowrap">
+                  <span className="text-[10px] text-muted-foreground whitespace-nowrap">
                     {durMs !== null ? `${(durMs / 1000).toFixed(1)}s` : 'running…'}
                   </span>
                 </div>
@@ -169,7 +169,7 @@ function Tile({ label, value, accent, mono }: { label: string; value: string; ac
     <div className="rounded-md border border-border bg-card/40 p-4">
       <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{label}</p>
       <p
-        className={`mt-2 text-lg ${mono ? 'font-mono' : ''} text-foreground`}
+        className={`mt-2 text-lg ${mono ? '' : ''} text-foreground`}
         style={accent ? { color: accent } : undefined}
       >
         {value}

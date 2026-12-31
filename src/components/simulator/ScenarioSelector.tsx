@@ -35,7 +35,7 @@ export function ScenarioSelector({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+        <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
           Step 1 · Pick a seed scenario
         </span>
         <div className="flex items-center gap-0">
@@ -43,7 +43,7 @@ export function ScenarioSelector({
             <button
               key={d}
               onClick={() => onDomainChange(d)}
-              className="font-mono text-[10px] tracking-widest uppercase px-3 py-1 border-b-2 transition-colors"
+              className="text-[10px] tracking-widest uppercase px-3 py-1 border-b-2 transition-colors"
               style={{
                 color:       domainFilter === d ? '#e8e8e6' : '#5a5a5e',
                 borderColor: domainFilter === d ? '#e8e8e6' : 'transparent',
@@ -81,13 +81,13 @@ export function ScenarioSelector({
                     <Icon size={14} />
                   </div>
                   <span
-                    className="font-mono text-[9px] tracking-widest uppercase"
+                    className="text-[9px] tracking-widest uppercase"
                     style={{ color: accent }}
                   >
                     {DOMAIN_LABEL[s.domain]}
                   </span>
                 </div>
-                <span className="font-mono text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
+                <span className="text-[9px] uppercase tracking-widest" style={{ color: '#3a3a3e' }}>
                   {new Date(s.seededAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}
                 </span>
               </div>

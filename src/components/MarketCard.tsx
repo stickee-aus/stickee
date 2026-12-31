@@ -152,7 +152,7 @@ export function MarketThumbnail({
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/10" />
       {(failed || !market.imageUrl) && (
         <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-foreground/70">
+          <span className="text-[10px] tracking-widest uppercase text-foreground/70">
             {market.topic}
           </span>
         </div>
@@ -186,8 +186,8 @@ export function ProbabilityHistoryChart({
   return (
     <div className="rounded-md border border-border bg-secondary/25 p-3">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <span className="font-mono text-[9px] tracking-widest uppercase text-muted-foreground">14d probability</span>
-        <span className="font-mono text-[10px] text-foreground">
+        <span className="text-[9px] tracking-widest uppercase text-muted-foreground">14d probability</span>
+        <span className="text-[10px] text-foreground">
           {points[0]}%{' -> '}{points[points.length - 1]}%
         </span>
       </div>
@@ -214,16 +214,16 @@ export function MarketNewsTimeline({ market }: { market: PredictionMarket }) {
     <div className="rounded-md border border-border bg-secondary/20 p-3">
       <div className="mb-3 flex items-center gap-2">
         <Newspaper size={13} className="text-muted-foreground" />
-        <span className="font-mono text-[9px] tracking-widest uppercase text-muted-foreground">Why it moved</span>
+        <span className="text-[9px] tracking-widest uppercase text-muted-foreground">Why it moved</span>
       </div>
       <div className="space-y-3">
         {events.map(event => (
           <div key={`${event.date}-${event.label}`} className="grid grid-cols-[54px_1fr] gap-3">
-            <span className="font-mono text-[9px] leading-relaxed text-muted-foreground">{event.date}</span>
+            <span className="text-[9px] leading-relaxed text-muted-foreground">{event.date}</span>
             <div className="border-l border-border pl-3">
               <div className="mb-0.5 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: impactColor(event.impact) }} />
-                <span className="font-mono text-[9px] tracking-widest uppercase text-foreground/80">{event.label}</span>
+                <span className="text-[9px] tracking-widest uppercase text-foreground/80">{event.label}</span>
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">{event.summary}</p>
             </div>
@@ -241,15 +241,15 @@ export function BullBearCase({ market }: { market: PredictionMarket }) {
     <div className="rounded-md border border-border bg-secondary/20 p-3">
       <div className="mb-3 flex items-center gap-2">
         <Bot size={13} className="text-muted-foreground" />
-        <span className="font-mono text-[9px] tracking-widest uppercase text-muted-foreground">AI bull / bear case</span>
+        <span className="text-[9px] tracking-widest uppercase text-muted-foreground">AI bull / bear case</span>
       </div>
       <div className="grid gap-2">
         <div className="rounded-md border border-[#2ec26626] bg-[#2ec2660d] p-3">
-          <p className="mb-1 font-mono text-[9px] tracking-widest uppercase text-[#2ec266]">Bull case</p>
+          <p className="mb-1 text-[9px] tracking-widest uppercase text-[#2ec266]">Bull case</p>
           <p className="text-xs leading-relaxed text-foreground/75">{market.bullCase ?? 'YES strengthens if the next verified signal confirms the market thesis.'}</p>
         </div>
         <div className="rounded-md border border-[#f0474726] bg-[#f047470d] p-3">
-          <p className="mb-1 font-mono text-[9px] tracking-widest uppercase text-[#f04747]">Bear case</p>
+          <p className="mb-1 text-[9px] tracking-widest uppercase text-[#f04747]">Bear case</p>
           <p className="text-xs leading-relaxed text-foreground/75">{market.bearCase ?? 'NO gains if implementation stalls or fresh evidence undercuts the current probability.'}</p>
         </div>
       </div>
@@ -265,15 +265,15 @@ export function SimulatorComparison({ market }: { market: PredictionMarket }) {
     <div className="rounded-md border border-[#2ec26624] bg-[#041008] p-3">
       <div className="mb-3 flex items-center gap-2">
         <GitCompare size={13} className="text-[#2ec266]" />
-        <span className="font-mono text-[9px] tracking-widest uppercase text-[#2ec266]">What happens next</span>
+        <span className="text-[9px] tracking-widest uppercase text-[#2ec266]">What happens next</span>
       </div>
       <div className="grid gap-2">
         <div className="grid grid-cols-[34px_1fr] gap-2">
-          <span className="font-mono text-[9px] tracking-widest uppercase text-[#2ec266]">Yes</span>
+          <span className="text-[9px] tracking-widest uppercase text-[#2ec266]">Yes</span>
           <p className="text-xs leading-relaxed text-foreground/75">{comparison.yes}</p>
         </div>
         <div className="grid grid-cols-[34px_1fr] gap-2">
-          <span className="font-mono text-[9px] tracking-widest uppercase text-[#f04747]">No</span>
+          <span className="text-[9px] tracking-widest uppercase text-[#f04747]">No</span>
           <p className="text-xs leading-relaxed text-foreground/75">{comparison.no}</p>
         </div>
         <p className="border-t border-[#2ec2661f] pt-2 text-xs leading-relaxed text-muted-foreground">

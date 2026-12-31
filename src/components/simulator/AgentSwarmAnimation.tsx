@@ -71,11 +71,11 @@ export function AgentSwarmAnimation({ status }: Props) {
       style={{ background: '#0a0a0b', borderColor: '#1e1e20' }}
     >
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+        <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
           Synthetic electorate · {AGENT_COHORTS.length} cohorts · {(TOTAL_POPULATION / 1_000_000).toFixed(1)}M agents
         </span>
         <span
-          className="font-mono text-[10px] tracking-widest uppercase"
+          className="text-[10px] tracking-widest uppercase"
           style={{ color: status === 'running' ? '#f5a623' : status === 'done' ? '#2ec266' : '#3a3a3e' }}
         >
           {status === 'running' ? 'Simulating…' : status === 'done' ? 'Settled' : 'Idle'}
@@ -112,7 +112,7 @@ export function AgentSwarmAnimation({ status }: Props) {
         })}
       </svg>
 
-      <div className="flex items-center gap-4 font-mono text-[10px]" style={{ color: '#5a5a5e' }}>
+      <div className="flex items-center gap-4 text-[10px]" style={{ color: '#5a5a5e' }}>
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full" style={{ background: LEAN_COLOR.progressive }} />
           Progressive

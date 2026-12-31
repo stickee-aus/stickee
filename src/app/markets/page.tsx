@@ -49,11 +49,11 @@ function MarketCard({
         <span>{market.category}</span>
         <span className="flex flex-wrap justify-end gap-x-3"><span>Sample</span><span className="tabular-nums">{market.resolvesBy}</span></span>
       </div>
-      <h2 className="mt-2 text-base font-semibold leading-snug text-foreground">{market.question}</h2>
-      <p className="tabular-nums mt-3 text-3xl font-semibold text-foreground">{market.probability}%</p>
+      <h2 className="text-card-title mt-2">{market.question}</h2>
+      <p className="tabular-nums mt-3 font-heading text-4xl text-foreground">{market.probability}%</p>
       <div className="mt-2 flex h-1.5 overflow-hidden rounded-md bg-muted">
-        <div className="bg-[var(--status-positive)]" style={{ width: `${market.probability}%` }} />
-        <div className="bg-[var(--status-negative)]" style={{ width: `${100 - market.probability}%` }} />
+        <div className="bg-[var(--ink)]" style={{ width: `${market.probability}%` }} />
+        <div className="bg-[var(--line-strong)]" style={{ width: `${100 - market.probability}%` }} />
       </div>
       <p className="tabular-nums mt-2 text-xs text-muted-foreground">Sample pool {market.pool.toLocaleString('en-AU')} pts</p>
       <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{market.resolution}</p>
@@ -78,14 +78,14 @@ function MarketCard({
           <button
             type="button"
             onClick={() => predict('yes')}
-            className="pressable min-h-11 rounded-sm bg-[#E6F8F1] text-sm font-semibold text-[#047857]"
+            className="pressable min-h-11 border border-border bg-background text-sm font-semibold text-foreground"
           >
             Predict Yes
           </button>
           <button
             type="button"
             onClick={() => predict('no')}
-            className="pressable min-h-11 rounded-sm bg-[#FDECEC] text-sm font-semibold text-[#B42318]"
+            className="pressable min-h-11 border border-border bg-background text-sm font-semibold text-foreground"
           >
             Predict No
           </button>
@@ -122,23 +122,25 @@ export default function MarketsPage() {
 
   return (
     <PageShell width="wide">
-      <div className="mb-4">
-        <div className="flex items-end justify-between gap-3">
-          <h1 className="text-2xl font-semibold text-foreground">Markets</h1>
-          <p className="shrink-0 whitespace-nowrap text-right text-lg font-semibold tabular-nums text-foreground">
-            <RollingNumber value={hydrated ? balance : null} suffix=" pts" />
-          </p>
+      <div className="mb-6 flex items-end justify-between gap-3 border-b border-border pb-6">
+        <div>
+          <p className="text-micro-label">Australia · Forecasts</p>
+          <h1 className="text-page-title mt-2">Markets</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Free points only. Points have no cash value. Sample figures are labelled.</p>
         </div>
-        <p className="mt-1 text-sm text-muted-foreground">Free points only. Points have no cash value.</p>
+        <p className="shrink-0 whitespace-nowrap text-right font-heading text-3xl tabular-nums text-foreground">
+          <RollingNumber value={hydrated ? balance : null} suffix=" pts" />
+        </p>
       </div>
 
-      <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
+      <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
         {categories.map(item => (
           <button
             key={item}
             type="button"
+            aria-pressed={category === item}
             onClick={() => setCategory(item)}
-            className={`min-h-9 shrink-0 rounded-md border px-3 text-sm ${category === item ? 'border-foreground bg-foreground text-background' : 'border-border bg-card text-foreground'}`}
+            className={`chip pressable shrink-0 ${category === item ? 'is-active' : ''}`}
           >
             {item}
           </button>

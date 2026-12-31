@@ -40,15 +40,16 @@ export default async function BillPage({
 
   return (
     <PageShell width="narrow">
-      <Link href="/parliament" className="mb-6 inline-flex text-sm text-muted-foreground hover:text-foreground">
+      <Link href="/parliament" className="mb-8 inline-flex text-sm text-muted-foreground hover:text-foreground">
         Back to Parliament
       </Link>
-      <h1 className="text-2xl font-bold tracking-tight text-foreground">{bill.title}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <p className="text-micro-label">Parliament · Bill</p>
+      <h1 className="text-page-title mt-3">{bill.title}</h1>
+      <p className="mt-3 text-sm text-muted-foreground">
         Derived from Hansard; not the official bills register.
       </p>
-      <p className="mt-3 text-sm text-foreground">{bill.status}</p>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="mt-4 text-body-copy text-foreground">{bill.status}</p>
+      <p className="mt-3 text-sm text-muted-foreground">
         {bill.chambers.join(', ')}
         {', '}
         first debated {formatCivicDate(bill.firstDebated)}
@@ -57,7 +58,7 @@ export default async function BillPage({
         {', '}
         {bill.divisionCount} {bill.divisionCount === 1 ? 'division' : 'divisions'}
       </p>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="mt-3 text-sm text-muted-foreground">
         <a href={bill.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
           OpenAustralia debate
         </a>
@@ -71,31 +72,42 @@ export default async function BillPage({
         )}
       </p>
       {billsData.provenance.dataUpTo && (
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="mt-3 text-sm text-muted-foreground">
           Data up to {formatCivicDate(billsData.provenance.dataUpTo)}.
         </p>
       )}
 
-      <section className="mt-8">
-        <h2 className="font-semibold text-foreground">Divisions</h2>
+      <section className="mt-10">
+        <h2 className="text-section-title">Divisions</h2>
         {bill.divisions.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">No division was recorded on this bill in the Hansard extract.</p>
+          <p className="mt-3 text-sm text-muted-foreground">No division was recorded on this bill in the Hansard extract.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-border border border-border bg-card">
-            {bill.divisions.map(division => (
-              <li key={`${division.chamber}-${division.id}`} className="px-3 py-3">
-                <p className="text-xs tabular-nums text-muted-foreground">{formatCivicDate(division.date)}</p>
-                <p className="mt-0.5 text-sm text-foreground">{division.chamber}</p>
-                <p className="mt-1 text-xs tabular-nums text-muted-foreground">
-                  {division.outcome} {division.ayes}–{division.noes}
-                  {', '}
-                  <a href={division.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
-                    Hansard
-                  </a>
-                </p>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-4 overflow-x-auto border border-border bg-card">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Chamber</th>
+                  <th>Result</th>
+                  <th>Hansard</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bill.divisions.map(division => (
+                  <tr key={`${division.chamber}-${division.id}`}>
+                    <td className="tabular-nums">{formatCivicDate(division.date)}</td>
+                    <td>{division.chamber}</td>
+                    <td className="tabular-nums">{division.outcome} {division.ayes}–{division.noes}</td>
+                    <td>
+                      <a href={division.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+                        Hansard
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </PageShell>

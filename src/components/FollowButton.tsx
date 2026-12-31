@@ -23,7 +23,7 @@ export function FollowButton({ userId, size = 'md', className = '' }: FollowButt
     <button
       onClick={e => { e.preventDefault(); e.stopPropagation(); toggle(userId) }}
       className={[
-        'inline-flex items-center font-mono tracking-widest uppercase transition-all shrink-0',
+        'inline-flex items-center tracking-widest uppercase transition-all shrink-0',
         sizeClasses,
         followed
           ? 'border border-border text-muted-foreground hover:border-red-500/50 hover:text-red-400'

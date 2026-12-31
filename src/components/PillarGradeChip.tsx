@@ -56,8 +56,8 @@ export function PillarGradeChip({ pillar, onClick, compact = false }: PillarGrad
         style={{ borderColor: gs.borderColor, background: gs.background }}
       >
         <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: gs.color }} />
-        <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: gs.color }}>{pillar.label}</span>
-        <span className="font-mono text-xs font-medium" style={{ color: gs.color }}>{grade}</span>
+        <span className="text-[10px] uppercase tracking-wider" style={{ color: gs.color }}>{pillar.label}</span>
+        <span className="text-xs font-medium" style={{ color: gs.color }}>{grade}</span>
       </Tag>
     )
   }
@@ -69,8 +69,8 @@ export function PillarGradeChip({ pillar, onClick, compact = false }: PillarGrad
       style={{ borderColor: gs.borderColor, background: gs.background }}
     >
       <Icon className="h-5 w-5 shrink-0" style={{ color: gs.color }} />
-      <span className="font-mono text-2xl font-normal" style={{ color: gs.color }}>{grade}</span>
-      <span className="font-mono text-[9px] uppercase tracking-widest text-center" style={{ color: gs.color, opacity: 0.7 }}>
+      <span className="text-2xl font-normal" style={{ color: gs.color }}>{grade}</span>
+      <span className="text-[9px] uppercase tracking-widest text-center" style={{ color: gs.color, opacity: 0.7 }}>
         {pillar.label}
       </span>
       <TrendIcon className="h-3 w-3" style={{ color: trendColor }} />

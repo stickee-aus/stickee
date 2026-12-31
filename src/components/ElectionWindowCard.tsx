@@ -14,9 +14,9 @@ export function ElectionWindowCard() {
   const monthsToEnd = monthsUntil(FEDERAL_ELECTION_WINDOW.end)
 
   return (
-    <section className="mt-8 border border-border bg-card p-4">
-      <p className="text-xs uppercase tracking-widest text-muted-foreground">Next federal election</p>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">{FEDERAL_ELECTION_WINDOW.label}</h2>
+    <section className="mt-8 border border-border bg-card p-6">
+      <p className="text-micro-label">Next federal election</p>
+      <h2 className="text-section-title mt-2">{FEDERAL_ELECTION_WINDOW.label}</h2>
 
       <ol className="mt-4 space-y-3 border-l border-border pl-4">
         <li>

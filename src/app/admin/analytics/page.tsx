@@ -304,11 +304,11 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
   return (
     <div className="space-y-6">
       <section className="border-b border-border pb-4">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
           Admin · Analytics
         </p>
-        <h1 className="mt-2 font-mono text-2xl text-foreground">Analytics</h1>
-        <p className="mt-2 font-mono text-xs text-muted-foreground">
+        <h1 className="mt-2 text-2xl text-foreground">Analytics</h1>
+        <p className="mt-2 text-xs text-muted-foreground">
           Last {days} days · all charts UTC. {' '}
           <a className="underline decoration-border hover:text-foreground" href="/admin/analytics?days=7">7d</a>
           {' · '}
@@ -323,10 +323,10 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <div className="border border-border p-5">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-muted-foreground" />
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Signups</p>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Signups</p>
           </div>
-          <p className="mt-3 font-mono text-3xl text-foreground">{totalSignups}</p>
-          <p className="mt-1 font-mono text-[10px] text-muted-foreground">{onboardingPct}% completed onboarding</p>
+          <p className="mt-3 text-3xl text-foreground">{totalSignups}</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">{onboardingPct}% completed onboarding</p>
           <div className="mt-3 text-foreground">
             <Sparkline data={signupBuckets} />
           </div>
@@ -335,10 +335,10 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <div className="border border-border p-5">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">DAU / WAU</p>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">DAU / WAU</p>
           </div>
-          <p className="mt-3 font-mono text-3xl text-foreground">{dauToday}<span className="text-muted-foreground"> / {wauNow}</span></p>
-          <p className="mt-1 font-mono text-[10px] text-muted-foreground">Distinct active users (engagement)</p>
+          <p className="mt-3 text-3xl text-foreground">{dauToday}<span className="text-muted-foreground"> / {wauNow}</span></p>
+          <p className="mt-1 text-[10px] text-muted-foreground">Distinct active users (engagement)</p>
           <div className="mt-3 text-foreground">
             <Sparkline data={dauBuckets} />
           </div>
@@ -347,10 +347,10 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <div className="border border-border p-5">
           <div className="flex items-center gap-2">
             <MessageSquare className="h-4 w-4 text-muted-foreground" />
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Engagement</p>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Engagement</p>
           </div>
-          <p className="mt-3 font-mono text-3xl text-foreground">{totalPredictions + totalComments}</p>
-          <p className="mt-1 font-mono text-[10px] text-muted-foreground">{totalPredictions} predictions · {totalComments} comments</p>
+          <p className="mt-3 text-3xl text-foreground">{totalPredictions + totalComments}</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">{totalPredictions} predictions · {totalComments} comments</p>
           <div className="mt-3 text-foreground">
             <Sparkline data={predictionBuckets} />
           </div>
@@ -359,10 +359,10 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <div className="border border-border p-5">
           <div className="flex items-center gap-2">
             <DollarSign className="h-4 w-4 text-muted-foreground" />
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Donations</p>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Donations</p>
           </div>
-          <p className="mt-3 font-mono text-3xl text-foreground">{formatAud(paidTotal)}</p>
-          <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+          <p className="mt-3 text-3xl text-foreground">{formatAud(paidTotal)}</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">
             {paidDonations.length}/{donationStarted} paid · {donationConversion}% conversion
           </p>
           <div className="mt-3" style={{ color: '#2ec266' }}>
@@ -375,8 +375,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       <section className="grid gap-3 lg:grid-cols-2">
         <div className="border border-border p-5 text-foreground">
           <div className="flex items-center justify-between">
-            <h2 className="font-mono text-sm">Signups per day</h2>
-            <span className="font-mono text-[10px] text-muted-foreground">{days}d</span>
+            <h2 className="text-sm">Signups per day</h2>
+            <span className="text-[10px] text-muted-foreground">{days}d</span>
           </div>
           <div className="mt-4">
             <BarChart data={signupBuckets} label="signups" />
@@ -385,8 +385,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
         <div className="border border-border p-5 text-foreground">
           <div className="flex items-center justify-between">
-            <h2 className="font-mono text-sm">DAU (engagement)</h2>
-            <span className="font-mono text-[10px] text-muted-foreground">{days}d</span>
+            <h2 className="text-sm">DAU (engagement)</h2>
+            <span className="text-[10px] text-muted-foreground">{days}d</span>
           </div>
           <div className="mt-4">
             <BarChart data={dauBuckets} label="active users" accent="#5b9bd5" />
@@ -395,8 +395,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
         <div className="border border-border p-5 text-foreground">
           <div className="flex items-center justify-between">
-            <h2 className="font-mono text-sm">Predictions per day</h2>
-            <span className="font-mono text-[10px] text-muted-foreground">{days}d</span>
+            <h2 className="text-sm">Predictions per day</h2>
+            <span className="text-[10px] text-muted-foreground">{days}d</span>
           </div>
           <div className="mt-4">
             <BarChart data={predictionBuckets} label="predictions" />
@@ -405,8 +405,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
         <div className="border border-border p-5 text-foreground">
           <div className="flex items-center justify-between">
-            <h2 className="font-mono text-sm">Comments + reactions per day</h2>
-            <span className="font-mono text-[10px] text-muted-foreground">{days}d</span>
+            <h2 className="text-sm">Comments + reactions per day</h2>
+            <span className="text-[10px] text-muted-foreground">{days}d</span>
           </div>
           <div className="mt-4">
             <BarChart
@@ -421,8 +421,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
         <div className="border border-border p-5 text-foreground">
           <div className="flex items-center justify-between">
-            <h2 className="font-mono text-sm">Bill pressure actions per day</h2>
-            <span className="font-mono text-[10px] text-muted-foreground">{days}d</span>
+            <h2 className="text-sm">Bill pressure actions per day</h2>
+            <span className="text-[10px] text-muted-foreground">{days}d</span>
           </div>
           <div className="mt-4">
             <BarChart data={pressureBuckets} label="actions" accent="#e0a800" />
@@ -431,8 +431,8 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
         <div className="border border-border p-5" style={{ color: '#2ec266' }}>
           <div className="flex items-center justify-between">
-            <h2 className="font-mono text-sm text-foreground">Paid donations per day (AUD)</h2>
-            <span className="font-mono text-[10px] text-muted-foreground">{days}d</span>
+            <h2 className="text-sm text-foreground">Paid donations per day (AUD)</h2>
+            <span className="text-[10px] text-muted-foreground">{days}d</span>
           </div>
           <div className="mt-4">
             <BarChart data={donationBuckets} label="AUD" accent="#2ec266" />
@@ -445,11 +445,11 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <div className="border border-border">
           <div className="flex items-center gap-2 border-b border-border px-5 py-4">
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
-            <h2 className="font-mono text-sm text-foreground">Top users by civic score</h2>
+            <h2 className="text-sm text-foreground">Top users by civic score</h2>
           </div>
           <div className="divide-y divide-border">
             {topUsers.length === 0 ? (
-              <p className="px-5 py-6 font-mono text-xs text-muted-foreground">No users yet.</p>
+              <p className="px-5 py-6 text-xs text-muted-foreground">No users yet.</p>
             ) : (
               topUsers.map(u => {
                 const score = u.civic_score ?? 0
@@ -457,10 +457,10 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
                 return (
                   <div key={u.user_id} className="px-5 py-3">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="font-mono text-xs text-foreground truncate">
+                      <p className="text-xs text-foreground truncate">
                         {u.display_name ?? (u.handle ? `@${u.handle}` : u.user_id.slice(0, 8))}
                       </p>
-                      <span className="font-mono text-[10px] text-muted-foreground">{score}</span>
+                      <span className="text-[10px] text-muted-foreground">{score}</span>
                     </div>
                     <div className="mt-2 h-1.5 bg-muted/40">
                       <div className="h-full" style={{ width: `${pct}%`, background: '#e8e8e6' }} />
@@ -475,19 +475,19 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         <div className="border border-border">
           <div className="flex items-center gap-2 border-b border-border px-5 py-4">
             <MessageSquare className="h-4 w-4 text-muted-foreground" />
-            <h2 className="font-mono text-sm text-foreground">Top commenters · {days}d</h2>
+            <h2 className="text-sm text-foreground">Top commenters · {days}d</h2>
           </div>
           <div className="divide-y divide-border">
             {topCommenters.length === 0 ? (
-              <p className="px-5 py-6 font-mono text-xs text-muted-foreground">No comments in window.</p>
+              <p className="px-5 py-6 text-xs text-muted-foreground">No comments in window.</p>
             ) : (
               topCommenters.map(c => {
                 const pct = Math.round((c.count / topCommentersMax) * 100)
                 return (
                   <div key={c.label} className="px-5 py-3">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="font-mono text-xs text-foreground truncate">{c.label}</p>
-                      <span className="font-mono text-[10px] text-muted-foreground">{c.count}</span>
+                      <p className="text-xs text-foreground truncate">{c.label}</p>
+                      <span className="text-[10px] text-muted-foreground">{c.count}</span>
                     </div>
                     <div className="mt-2 h-1.5 bg-muted/40">
                       <div className="h-full" style={{ width: `${pct}%`, background: '#5b9bd5' }} />

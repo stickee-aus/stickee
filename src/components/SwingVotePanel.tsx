@@ -12,17 +12,17 @@ import type { Issue } from '@/types'
 
 function LeanBadge({ lean }: { lean: SwingLean }) {
   if (lean === 'leaning-for') return (
-    <span className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#2ec266', borderColor: '#0e3020' }}>
+    <span className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#2ec266', borderColor: '#0e3020' }}>
       For
     </span>
   )
   if (lean === 'leaning-against') return (
-    <span className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f04747', borderColor: '#3a1414' }}>
+    <span className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f04747', borderColor: '#3a1414' }}>
       Against
     </span>
   )
   return (
-    <span className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f5a623', borderColor: '#3a2e10' }}>
+    <span className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f5a623', borderColor: '#3a2e10' }}>
       Undecided
     </span>
   )
@@ -32,17 +32,17 @@ function LeanBadge({ lean }: { lean: SwingLean }) {
 
 function StrategicBadge({ impact }: { impact: SwingMP['strategicImpact'] }) {
   if (impact === 'decisive') return (
-    <span className="flex items-center gap-0.5 font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f04747', borderColor: '#3a1414' }}>
+    <span className="flex items-center gap-0.5 text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f04747', borderColor: '#3a1414' }}>
       <Flame size={7} /> Decisive
     </span>
   )
   if (impact === 'significant') return (
-    <span className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f5a623', borderColor: '#3a2e10' }}>
+    <span className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#f5a623', borderColor: '#3a2e10' }}>
       Significant
     </span>
   )
   return (
-    <span className="font-mono text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#5a5a5e', borderColor: '#1e1e20' }}>
+    <span className="text-[9px] uppercase tracking-widest border px-1.5 py-0.5" style={{ color: '#5a5a5e', borderColor: '#1e1e20' }}>
       Symbolic
     </span>
   )
@@ -57,7 +57,7 @@ function PressureBar({ value }: { value: number }) {
       <div className="flex-1 h-px bg-border overflow-hidden" style={{ height: '3px' }}>
         <div className="h-full transition-all duration-500" style={{ width: `${value}%`, backgroundColor: color }} />
       </div>
-      <span className="font-mono text-[9px] text-muted-foreground shrink-0 w-5 text-right">{value}</span>
+      <span className="text-[9px] text-muted-foreground shrink-0 w-5 text-right">{value}</span>
     </div>
   )
 }
@@ -81,21 +81,21 @@ function SwingMPCard({ mp, onEmail }: { mp: SwingMP; onEmail: (mp: SwingMP) => v
         {/* Header */}
         <div className="flex items-center gap-2">
           <div
-            className="w-7 h-7 flex items-center justify-center font-mono text-[9px] font-medium shrink-0"
+            className="w-7 h-7 flex items-center justify-center text-[9px] font-medium shrink-0"
             style={{ background: `${partyColor}20`, color: partyColor }}
           >
             {mp.name.split(' ').map((n: string) => n[0]).slice(0, 2).join('')}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[10px] text-foreground truncate leading-tight">{mp.name}</p>
-            <p className="font-mono text-[9px] text-muted-foreground truncate">{mp.electorate}</p>
+            <p className="text-[10px] text-foreground truncate leading-tight">{mp.name}</p>
+            <p className="text-[9px] text-muted-foreground truncate">{mp.electorate}</p>
           </div>
         </div>
 
         {/* Badges */}
         <div className="flex items-center gap-1 flex-wrap">
           <span
-            className="font-mono text-[9px] uppercase tracking-widest border px-1 py-0.5"
+            className="text-[9px] uppercase tracking-widest border px-1 py-0.5"
             style={{ borderColor: `${partyColor}40`, color: partyColor }}
           >
             {partyShort}
@@ -106,17 +106,17 @@ function SwingMPCard({ mp, onEmail }: { mp: SwingMP; onEmail: (mp: SwingMP) => v
 
         {/* Recent change */}
         {mp.recentStanceChange && (
-          <p className="font-mono text-[9px]" style={{ color: '#f5a623' }}>
+          <p className="text-[9px]" style={{ color: '#f5a623' }}>
             ⚡ {mp.recentStanceChange}
           </p>
         )}
 
         {/* Reason */}
-        <p className="font-mono text-[10px] text-muted-foreground leading-snug">{mp.reason}</p>
+        <p className="text-[10px] text-muted-foreground leading-snug">{mp.reason}</p>
 
         {/* Pressure */}
         <div>
-          <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground/50">Pressure</span>
+          <span className="text-[9px] uppercase tracking-widest text-muted-foreground/50">Pressure</span>
           <PressureBar value={mp.pressureReceived} />
         </div>
 
@@ -125,7 +125,7 @@ function SwingMPCard({ mp, onEmail }: { mp: SwingMP; onEmail: (mp: SwingMP) => v
           const frame = getMomentumFrame(mp.contactCount, mp.weeklyContactGrowth ?? 0, null)
           const color = frame.color === 'rising' ? '#2ec266' : frame.color === 'falling' ? '#f04747' : '#5a5a5e'
           return (
-            <div className="flex items-center gap-1 font-mono text-[9px]" style={{ color }}>
+            <div className="flex items-center gap-1 text-[9px]" style={{ color }}>
               <Users size={8} className="shrink-0" />
               {frame.arrow === 'up' && <TrendingUp size={8} />}
               {frame.arrow === 'down' && <TrendingDown size={8} />}
@@ -138,8 +138,8 @@ function SwingMPCard({ mp, onEmail }: { mp: SwingMP; onEmail: (mp: SwingMP) => v
         {/* Expanded detail */}
         {expanded && (
           <div className="pt-2 border-t border-border space-y-1 animate-in fade-in duration-150">
-            <p className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">Why this MP matters</p>
-            <p className="font-mono text-[10px] text-muted-foreground leading-snug">
+            <p className="text-[9px] uppercase tracking-widest text-muted-foreground">Why this MP matters</p>
+            <p className="text-[10px] text-muted-foreground leading-snug">
               {mp.strategicImpact === 'decisive'
                 ? `This vote may hinge on ${mp.name.split(' ')[0]}. A flip here changes the outcome.`
                 : mp.strategicImpact === 'significant'
@@ -154,14 +154,14 @@ function SwingMPCard({ mp, onEmail }: { mp: SwingMP; onEmail: (mp: SwingMP) => v
       <div className="flex gap-1 px-3 pb-3">
         <button
           onClick={() => setExpanded(v => !v)}
-          className="flex items-center justify-center gap-1 border border-border px-2 py-1.5 font-mono text-[10px] text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+          className="flex items-center justify-center gap-1 border border-border px-2 py-1.5 text-[10px] text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
           aria-label={expanded ? 'Collapse' : 'Expand'}
         >
           {expanded ? <ChevronUp size={10} /> : <ChevronDown size={10} />}
         </button>
         <button
           onClick={() => onEmail(mp)}
-          className="flex-1 flex items-center justify-center gap-1.5 border px-2 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors hover:opacity-70"
+          className="flex-1 flex items-center justify-center gap-1.5 border px-2 py-1.5 text-[10px] uppercase tracking-widest transition-colors hover:opacity-70"
           style={{ borderColor: '#0e3020', color: '#2ec266' }}
         >
           <Mail size={10} />
@@ -212,15 +212,15 @@ export function SwingVotePanel({ billId, billName, totalFor, totalAgainst }: Swi
         <div className="flex items-start gap-2">
           <Target size={13} className="mt-0.5 shrink-0" style={{ color: '#f5a623' }} />
           <div>
-            <p className="font-mono text-xs text-foreground font-medium leading-tight">Deciding Votes</p>
-            <p className="font-mono text-[10px] text-muted-foreground mt-0.5">
+            <p className="text-xs text-foreground font-medium leading-tight">Deciding Votes</p>
+            <p className="text-[10px] text-muted-foreground mt-0.5">
               {swingMPs.length} MPs could swing this · {undecidedCount} undecided
               {isClose && <span className="ml-2" style={{ color: '#f04747' }}>· Margin: {margin} seats</span>}
             </p>
           </div>
         </div>
         {decisive.length > 0 && (
-          <span className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-widest border px-2 py-0.5 shrink-0" style={{ color: '#f04747', borderColor: '#3a1414' }}>
+          <span className="flex items-center gap-1 text-[9px] uppercase tracking-widest border px-2 py-0.5 shrink-0" style={{ color: '#f04747', borderColor: '#3a1414' }}>
             <Flame size={9} /> {decisive.length} decisive
           </span>
         )}
@@ -229,8 +229,8 @@ export function SwingVotePanel({ billId, billName, totalFor, totalAgainst }: Swi
       {/* Tight margin alert */}
       {isClose && (
         <div className="mb-3 border-l-2 border-red-500 pl-3 py-1">
-          <p className="font-mono text-[10px]" style={{ color: '#f04747' }}>Knife-edge vote</p>
-          <p className="font-mono text-[10px] text-muted-foreground mt-0.5">
+          <p className="text-[10px]" style={{ color: '#f04747' }}>Knife-edge vote</p>
+          <p className="text-[10px] text-muted-foreground mt-0.5">
             Margin: {margin} seat{margin !== 1 ? 's' : ''}. One decisive MP flips the outcome.
           </p>
         </div>

@@ -90,13 +90,13 @@ export function SimulatorClient() {
     <div className="mx-auto max-w-5xl px-6 py-10 space-y-10">
       {/* ── Page header ──────────────────────────────────────────────────── */}
       <div>
-        <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground mb-2">
+        <p className="text-[10px] tracking-widest uppercase text-muted-foreground mb-2">
           Australia · Decision Simulator{initial.isEntity && initial.ref && (
             <> · {initial.ref.type}</>
           )}
         </p>
         <h1
-          className="font-mono font-normal leading-none text-foreground"
+          className="font-normal leading-none text-foreground"
           style={{ fontSize: 'clamp(36px, 7vw, 56px)', letterSpacing: '-0.02em' }}
         >
           {initial.isEntity ? scenario.title : 'Rehearse the future.'}
@@ -131,13 +131,13 @@ export function SimulatorClient() {
       {/* ── Step 3: Run ──────────────────────────────────────────────────── */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+          <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
             Step {initial.isEntity ? '2' : '3'} · Run the simulation
           </span>
           <button
             onClick={handleRun}
             disabled={!canRun}
-            className="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase px-4 py-2 bg-foreground text-background hover:opacity-80 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 text-[10px] tracking-widest uppercase px-4 py-2 bg-foreground text-background hover:opacity-80 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Play size={11} />
             {status === 'running' ? 'Running…' : status === 'done' ? 'Re-run simulation' : 'Run simulation'}
@@ -156,11 +156,11 @@ export function SimulatorClient() {
           />
           <div>
             <div className="flex items-center justify-between py-3 border-b border-border mb-4">
-              <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+              <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
                 Side-by-side outcomes
               </span>
               {summary && (
-                <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#5a5a5e' }}>
+                <span className="text-[10px] tracking-widest uppercase" style={{ color: '#5a5a5e' }}>
                   Best: {alternatives.find(a => a.id === summary.alternativeId)?.label}
                 </span>
               )}

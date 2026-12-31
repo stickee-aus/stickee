@@ -64,15 +64,15 @@ export function EmptyState({ variant, icon, title, description, action, classNam
   const resolvedDescription = description ?? preset?.description
 
   return (
-    <div className={cn('flex flex-col items-center justify-center gap-3 py-12 text-center', className)}>
+    <div className={cn('flex flex-col items-center justify-center gap-4 border border-border bg-card px-6 py-12 text-center', className)}>
       {Icon && (
         <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius)] border border-border bg-muted/40">
           <Icon className="h-5 w-5 text-muted-foreground" />
         </div>
       )}
-      <div className="space-y-1">
-        <p className="text-sm font-medium text-foreground">{resolvedTitle}</p>
-        {resolvedDescription && <p className="mx-auto max-w-sm text-xs text-muted-foreground">{resolvedDescription}</p>}
+      <div className="space-y-2">
+        <p className="text-card-title">{resolvedTitle}</p>
+        {resolvedDescription && <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">{resolvedDescription}</p>}
       </div>
       {action && <div className="mt-1">{action}</div>}
     </div>

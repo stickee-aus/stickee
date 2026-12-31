@@ -27,10 +27,12 @@ export default async function ParliamentPage() {
         title="Parliament"
         summary="What is Federal Parliament doing right now, and who represents you there?"
         metadata={{
-          source: isLive ? 'TheyVoteForYou · Parliament of Australia' : 'No verified parliamentary record available',
+          source: isLive
+            ? 'TheyVoteForYou · Parliament of Australia'
+            : 'Hansard-derived bills list; member database unavailable in this environment',
           verification: isLive ? 'verified' : 'unverified',
         }}
-        metric={{ value: dbData?.members.length ?? 150, label: 'MPs tracked' }}
+        metric={{ value: dbData?.members.length ?? 0, label: 'MPs tracked' }}
       />
 
       {/* Government vs Parliament — always visible, never collapsed */}
