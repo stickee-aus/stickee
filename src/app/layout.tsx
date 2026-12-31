@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, IBM_Plex_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Navbar } from '@/components/Navbar'
@@ -11,16 +11,24 @@ import { CookieBanner } from '@/components/CookieBanner'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ObjectivesTracker } from '@/components/ObjectivesTracker'
 
-const inter = Inter({
+const inter = localFont({
+  src: [
+    { path: '../fonts/inter-latin.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/inter-latin.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/inter-latin.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/inter-latin.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-sans',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  display: 'swap',
 })
 
-const ibmPlexMono = IBM_Plex_Mono({
+const ibmPlexMono = localFont({
+  src: [
+    { path: '../fonts/ibm-plex-mono-400.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/ibm-plex-mono-500.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-geist-mono',
-  subsets: ['latin'],
-  weight: ['400', '500'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
