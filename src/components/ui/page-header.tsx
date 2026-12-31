@@ -48,7 +48,7 @@ export function PageHeader({
         <div className="flex shrink-0 items-end gap-6">
           {metric && (
             <div className="text-right">
-              <div className="font-heading text-4xl font-semibold text-foreground">{metric.value}</div>
+              <div className="font-heading text-4xl font-semibold tabular-nums text-foreground">{metric.value}</div>
               <p className="text-micro-label mt-1">{metric.label}</p>
             </div>
           )}

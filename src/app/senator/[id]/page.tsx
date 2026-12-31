@@ -38,7 +38,10 @@ export default async function SenatorPage({
         <MPAvatar id={senator.id} name={senator.name} partyColor={partyColor} />
         <div className="flex-1">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">{senator.name}</h1>
-          <p className="text-muted-foreground">Senator for {STATE_LABEL[senator.state]} · Senate</p>
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+            <span>Senator for {STATE_LABEL[senator.state]}</span>
+            <span>Senate</span>
+          </p>
           <div className="mt-2 flex items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 border" style={{ backgroundColor: partyColor, borderColor: partyColor }} aria-hidden="true" />
             <span className="text-sm font-medium text-foreground">{senatePartyLabel(senator.party)}</span>

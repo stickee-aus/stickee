@@ -20,11 +20,11 @@ export function ElectionWindowCard() {
 
       <ol className="mt-4 space-y-3 border-l border-border pl-4">
         <li>
-          <p className="text-sm font-medium text-foreground">Window opens · August 2027</p>
+          <p className="flex flex-wrap gap-x-3 text-sm font-medium text-foreground"><span>Window opens</span><span>August 2027</span></p>
           <p className="text-sm tabular-nums text-muted-foreground">{monthsToStart} months from this month</p>
         </li>
         <li>
-          <p className="text-sm font-medium text-foreground">Window closes · May 2028</p>
+          <p className="flex flex-wrap gap-x-3 text-sm font-medium text-foreground"><span>Window closes</span><span>May 2028</span></p>
           <p className="text-sm tabular-nums text-muted-foreground">{monthsToEnd} months from this month</p>
         </li>
       </ol>

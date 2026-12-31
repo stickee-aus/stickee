@@ -21,8 +21,7 @@ export default function ParliamentLoading() {
         </div>
       </div>
 
-      {/* Government vs Parliament block skeleton */}
-      <div className="mt-8 space-y-2 border border-border bg-muted/20 px-5 py-4">
+      <div className="mt-6 space-y-2">
         <Skeleton className="h-3 w-full max-w-lg" />
         <Skeleton className="h-3 w-full max-w-md" />
       </div>

@@ -52,8 +52,8 @@ export default function HomePage() {
                   <h2 className="mt-2 text-sm font-semibold leading-snug text-foreground">{market.question}</h2>
                   <p className="tabular-nums mt-3 text-2xl font-semibold text-foreground">{market.probability}%</p>
                   <div className="mt-3 flex gap-2">
-                    <span className="inline-flex min-h-9 flex-1 items-center justify-center rounded-md bg-[#E6F8F1] text-sm font-semibold text-[#047857]">Yes</span>
-                    <span className="inline-flex min-h-9 flex-1 items-center justify-center rounded-md bg-[#FDECEC] text-sm font-semibold text-[#B42318]">No</span>
+                    <span className="inline-flex min-h-9 flex-1 items-center justify-center rounded-sm bg-[#E6F8F1] text-sm font-semibold text-[#047857]">Yes</span>
+                    <span className="inline-flex min-h-9 flex-1 items-center justify-center rounded-sm bg-[#FDECEC] text-sm font-semibold text-[#B42318]">No</span>
                   </div>
                   <p className="tabular-nums mt-3 text-xs text-muted-foreground">Sample pool {market.pool.toLocaleString('en-AU')} pts</p>
                 </Link>

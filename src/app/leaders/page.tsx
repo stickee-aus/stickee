@@ -174,12 +174,15 @@ export default function LeadersPage() {
         summary="Who represents you, and who sits in the Australian Parliament?"
         metadata={{
           source: chamberTab === 'senate' && !senateIsLive
-            ? `${SENATOR_LIST_PROVENANCE.source}, as at ${formatCivicDate(SENATOR_LIST_PROVENANCE.asAt)}. Retrieved ${formatCivicDate(SENATOR_LIST_PROVENANCE.retrieved)}.`
+            ? `${SENATOR_LIST_PROVENANCE.source}, as at ${formatCivicDate(SENATOR_LIST_PROVENANCE.asAt)}`
             : liveParliament?.source === 'tvfy'
             ? 'TheyVoteForYou live feed'
             : liveParliament?.source === 'supabase'
             ? 'Synced members table'
             : 'House directory',
+          retrievedDate: chamberTab === 'senate' && !senateIsLive
+            ? formatCivicDate(SENATOR_LIST_PROVENANCE.retrieved)
+            : undefined,
           updatedDate: formatSyncedDate(liveParliament?.syncedAt ?? null),
           verification: 'verified',
         }}
@@ -286,7 +289,7 @@ export default function LeadersPage() {
                   <div className="min-w-0 flex-1">
                   <RecordRow
                     label={mp.name}
-                    meta={`${partyShort} · ${placeLabel} · ${chamberLabel}`}
+                    details={[partyShort, placeLabel, chamberLabel]}
                     status={resolvable || senatorProfile
                       ? undefined
                       : <StatusLabel status="unavailable" label="Profile not yet available" />}

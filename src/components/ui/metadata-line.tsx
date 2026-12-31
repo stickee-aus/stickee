@@ -19,7 +19,7 @@ const VERIFICATION_LABEL: Record<VerificationState, string> = {
 }
 
 /**
- * Canonical byline format: SOURCE · PUBLISHED · RETRIEVED · UPDATED · VERIFICATION.
+ * Canonical byline parts, grouped with spacing rather than middle dots.
  * Every part is optional so a page only states what it actually has evidence for.
  */
 export function MetadataLine({
@@ -40,12 +40,9 @@ export function MetadataLine({
   if (parts.length === 0) return null
 
   return (
-    <p className={cn('text-metadata', className)}>
-      {parts.map((part, i) => (
-        <span key={part}>
-          {i > 0 && <span aria-hidden="true"> · </span>}
-          {part}
-        </span>
+    <p className={cn('text-metadata flex flex-wrap gap-x-3 gap-y-1', className)}>
+      {parts.map(part => (
+        <span key={part}>{part}</span>
       ))}
     </p>
   )
