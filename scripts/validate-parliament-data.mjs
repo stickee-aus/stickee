@@ -27,6 +27,7 @@ async function main() {
     senateDivisions: senate.divisions.length,
     bills: bills.bills.length,
     billsFetch: bills.provenance.fetchStatus,
+    matchedActs: bills.provenance.matchedActs ?? null,
     acts: acts.acts.length,
   }, null, 2))
 }

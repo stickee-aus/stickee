@@ -80,9 +80,21 @@ export function assertBillsDataset(dataset) {
     if (dataset.bills.length !== 0) throw new Error('Blocked bills fetch must not invent bills')
     return
   }
+  if (dataset.provenance.fetchStatus !== 'derived') {
+    throw new Error('Bills dataset must be derived from Hansard')
+  }
   if (!dataset.provenance.dataUpTo) throw new Error('Bills provenance missing dataUpTo')
+  if (dataset.bills.length === 0) throw new Error('Derived bills dataset is empty')
   for (const bill of dataset.bills) {
-    if (!bill.id || !bill.title || !bill.url) throw new Error(`Bill ${bill.id ?? '?'} failed schema check`)
+    if (!bill.id || !bill.title || !bill.sourceUrl || !bill.firstDebated || !bill.lastDebated) {
+      throw new Error(`Bill ${bill.id ?? '?'} failed schema check`)
+    }
+    if (!Array.isArray(bill.chambers) || bill.chambers.length === 0) {
+      throw new Error(`Bill ${bill.id} is missing chambers`)
+    }
+    if (typeof bill.divisionCount !== 'number' || !bill.status) {
+      throw new Error(`Bill ${bill.id} is missing division count or status`)
+    }
   }
 }
 

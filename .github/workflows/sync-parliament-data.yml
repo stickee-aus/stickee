@@ -31,15 +31,15 @@ jobs:
         continue-on-error: true
         run: node scripts/sync-hansard-divisions.mjs
 
-      - name: Sync bills
-        id: bills
-        continue-on-error: true
-        run: node scripts/sync-bills.mjs
-
       - name: Sync Acts
         id: acts
         continue-on-error: true
         run: node scripts/sync-acts.mjs
+
+      - name: Derive bills from Hansard
+        id: bills
+        continue-on-error: true
+        run: node scripts/sync-bills.mjs
 
       - name: Validate datasets
         id: validate

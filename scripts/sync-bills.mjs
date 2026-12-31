@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * Sync current federal bills from the APH Bills and Legislation listing.
- * If that listing is blocked, try ParlInfo once. Do not work around a block.
+ * Derive the Stickee bills list from OpenAustralia House and Senate Hansard XML.
+ * APH and ParlInfo bill listings returned 403, so this does not fetch them.
  *
  * Usage: node scripts/sync-bills.mjs
  */
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { listingLooksBlocked, parseBillsListing } from './lib/bills-listing.mjs'
+import { indexSittingFiles } from './lib/hansard-divisions.mjs'
+import { extractBillsFromXml, joinActs, mergeBillMentions } from './lib/hansard-bills.mjs'
 import {
   assertBillsDataset,
   fetchText,
@@ -15,90 +17,99 @@ import {
   writeDataset,
 } from './lib/parliament-dataset.mjs'
 
-const APH_URL = 'https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation'
-const PARLINFO_URL = 'https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;adv=yes;orderBy=date-eFirst;page=0;query=Dataset%3Abillslst;rec=0;resCount=Default'
+const START_DATE = '2025-07-22'
+const REQUEST_GAP_MS = 400
+const CACHE_DIR = path.join('/tmp', 'stickee-hansard')
 const OUT_PATH = path.join(process.cwd(), 'src/data/bills.json')
-const REQUEST_GAP_MS = 1500
+const ACTS_PATH = path.join(process.cwd(), 'src/data/acts.json')
 
-async function attempt(url) {
-  const response = await fetchText(url)
-  const blocked = listingLooksBlocked(response.status, response.body)
-  return { ...response, blocked }
+const CHAMBERS = [
+  {
+    key: 'house',
+    label: 'House of Representatives',
+    indexUrl: 'https://data.openaustralia.org.au/rewritexml/representatives_debates/',
+    urlForDate: date => `https://www.openaustralia.org.au/debates/?id=${date}`,
+  },
+  {
+    key: 'senate',
+    label: 'Senate',
+    indexUrl: 'https://data.openaustralia.org.au/rewritexml/senate_debates/',
+    urlForDate: date => `https://www.openaustralia.org.au/senate/?id=${date}`,
+  },
+]
+
+async function loadXml(chamber, file) {
+  const cached = path.join(CACHE_DIR, `${chamber.key}-${file}`)
+  try {
+    return await readFile(cached, 'utf8')
+  } catch {
+    const response = await fetchText(chamber.indexUrl + file)
+    if (!response.ok) throw new Error(`${response.status} ${chamber.indexUrl + file}`)
+    await writeFile(cached, response.body)
+    await sleep(REQUEST_GAP_MS)
+    return response.body
+  }
 }
 
 async function main() {
+  await mkdir(CACHE_DIR, { recursive: true })
   const previous = await readJson(OUT_PATH)
+  const actsFile = await readJson(ACTS_PATH)
+  if (!actsFile?.acts?.length) throw new Error('Acts dataset is required before deriving bills')
+
+  const mentions = []
+  let sittingDays = 0
+  for (const chamber of CHAMBERS) {
+    const index = await fetchText(chamber.indexUrl)
+    if (!index.ok) throw new Error(`${index.status} ${chamber.indexUrl}`)
+    const files = indexSittingFiles(index.body, START_DATE)
+    if (files.length === 0) throw new Error(`${chamber.label} index contained no sitting days`)
+    sittingDays += files.length
+    for (const file of files) {
+      const xml = await loadXml(chamber, file)
+      const date = file.slice(0, 10)
+      mentions.push(...extractBillsFromXml(xml, {
+        date,
+        chamber: chamber.label,
+        url: chamber.urlForDate(date),
+      }))
+    }
+  }
+
+  const bills = joinActs(mergeBillMentions(mentions), actsFile.acts)
+  if (bills.length === 0) throw new Error('Hansard bill extraction produced no bills; keeping last good data')
+
   const retrievedAt = new Date().toISOString()
-  const attempts = []
-
-  const aph = await attempt(APH_URL)
-  attempts.push({ url: APH_URL, status: aph.status, blocked: aph.blocked })
-  await sleep(REQUEST_GAP_MS)
-
-  let chosen = null
-  if (aph.ok && !aph.blocked) {
-    chosen = { source: 'Parliament of Australia, Bills and Legislation', url: APH_URL, body: aph.body }
-  } else {
-    const parlinfo = await attempt(PARLINFO_URL)
-    attempts.push({ url: PARLINFO_URL, status: parlinfo.status, blocked: parlinfo.blocked })
-    if (parlinfo.ok && !parlinfo.blocked) {
-      chosen = { source: 'ParlInfo, Bills and Legislation', url: PARLINFO_URL, body: parlinfo.body }
-    }
-  }
-
-  if (!chosen) {
-    const blocked = {
-      provenance: {
-        source: 'Parliament of Australia, Bills and Legislation',
-        licence: 'CC BY-NC-ND 4.0, Parliament of Australia website, if the listing can be retrieved',
-        sourceUrl: APH_URL,
-        retrievedAt,
-        retrieved: retrievedAt.slice(0, 10),
-        dataUpTo: previous?.provenance?.dataUpTo ?? null,
-        fetchStatus: 'blocked',
-        attempts,
-        note: 'APH and ParlInfo refused the listing request. No bill rows were invented.',
-      },
-      bills: previous?.bills?.length ? previous.bills : [],
-    }
-    if (previous?.bills?.length) {
-      console.error(JSON.stringify({ keptLastGood: true, attempts }, null, 2))
-    } else {
-      assertBillsDataset(blocked)
-      await writeDataset(OUT_PATH, blocked, previous, {
-        countOf: data => data.bills?.length ?? 0,
-        label: 'Bills',
-      })
-      console.error(JSON.stringify({ fetchStatus: 'blocked', bills: 0, attempts }, null, 2))
-    }
-    process.exit(1)
-  }
-
-  const bills = parseBillsListing(chosen.body, chosen.url)
-  if (bills.length === 0) {
-    throw new Error('Bills listing parsed to zero bills; keeping last good data')
-  }
-  const dates = bills.map(bill => bill.lastUpdated || bill.introduced).filter(Boolean).sort()
   const dataset = {
     provenance: {
-      source: chosen.source,
-      licence: 'CC BY-NC-ND 4.0, Parliament of Australia website',
-      sourceUrl: chosen.url,
+      source: 'Derived from OpenAustralia parsed House and Senate Hansard XML',
+      licence: 'Parliamentary material: Copyright Commonwealth of Australia, CC BY-NC-ND. OpenAustralia parsed XML index.',
+      sourceUrl: 'https://data.openaustralia.org.au/rewritexml/',
       retrievedAt,
       retrieved: retrievedAt.slice(0, 10),
-      dataUpTo: dates.at(-1) ?? retrievedAt.slice(0, 10),
-      fetchStatus: 'ok',
+      dataUpTo: bills.reduce((latest, bill) => bill.lastDebated > latest ? bill.lastDebated : latest, bills[0].lastDebated),
+      fetchStatus: 'derived',
+      label: 'Derived from Hansard; not the official bills register',
       billCount: bills.length,
-      attempts,
+      matchedActs: bills.filter(bill => bill.actId).length,
+      sittingDays,
+      officialListing: 'APH and ParlInfo bills listings returned HTTP 403 and were not used',
     },
     bills,
   }
+
   assertBillsDataset(dataset)
-  await writeDataset(OUT_PATH, dataset, previous?.provenance?.fetchStatus === 'ok' ? previous : null, {
+  const previousDerived = previous?.provenance?.fetchStatus === 'derived' ? previous : null
+  await writeDataset(OUT_PATH, dataset, previousDerived, {
     countOf: data => data.bills?.length ?? 0,
     label: 'Bills',
   })
-  console.log(JSON.stringify({ bills: bills.length, source: chosen.source, dataUpTo: dataset.provenance.dataUpTo }, null, 2))
+  console.log(JSON.stringify({
+    bills: bills.length,
+    matchedActs: dataset.provenance.matchedActs,
+    dataUpTo: dataset.provenance.dataUpTo,
+    example: bills.find(bill => bill.actId) ?? bills[0],
+  }, null, 2))
 }
 
 main().catch(error => {

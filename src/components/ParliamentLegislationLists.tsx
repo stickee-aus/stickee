@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import billsData from '@/data/bills.json'
 import actsData from '@/data/acts.json'
 import { formatCivicDate } from '@/lib/civic-dates'
@@ -5,12 +6,13 @@ import { formatCivicDate } from '@/lib/civic-dates'
 interface BillRow {
   id: string
   title: string
-  chamber: string | null
-  introduced: string | null
-  sponsor: string | null
-  stage: string | null
-  lastUpdated: string | null
-  url: string
+  chambers: string[]
+  firstDebated: string
+  lastDebated: string
+  divisionCount: number
+  status: string
+  sourceUrl: string
+  actUrl: string | null
 }
 
 export function ParliamentLegislationLists() {
@@ -21,20 +23,42 @@ export function ParliamentLegislationLists() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="font-semibold text-foreground">Current bills</h2>
-        {billsData.provenance.fetchStatus === 'blocked' || bills.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">
-            No verified data available. The Parliament of Australia bills listing could not be retrieved.
-          </p>
+        <h2 className="font-semibold text-foreground">Bills debated in Parliament</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Derived from Hansard; not the official bills register.
+        </p>
+        {bills.length === 0 ? (
+          <p className="mt-2 text-sm text-muted-foreground">No verified data available.</p>
         ) : (
           <ul className="mt-3 divide-y divide-border border border-border bg-card">
             {bills.map(bill => (
               <li key={bill.id} className="px-3 py-3">
-                <a href={bill.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-foreground underline">
+                <Link href={`/parliament/bills/${bill.id}`} className="text-sm font-medium text-foreground underline">
                   {bill.title}
-                </a>
+                </Link>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {[bill.chamber, bill.stage, bill.sponsor, bill.introduced, bill.lastUpdated].filter(Boolean).join(', ')}
+                  {bill.chambers.join(', ')}
+                  {', '}
+                  {bill.status.startsWith('last debated') ? bill.status : bill.status}
+                  {', '}
+                  first debated {formatCivicDate(bill.firstDebated)}
+                  {', '}
+                  latest debate {formatCivicDate(bill.lastDebated)}
+                  {', '}
+                  {bill.divisionCount} {bill.divisionCount === 1 ? 'division' : 'divisions'}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  <a href={bill.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+                    OpenAustralia debate
+                  </a>
+                  {bill.actUrl && (
+                    <>
+                      {', '}
+                      <a href={bill.actUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+                        Act
+                      </a>
+                    </>
+                  )}
                 </p>
               </li>
             ))}
