@@ -16,6 +16,15 @@ import { UnderlineTabs, type UnderlineTabItem } from '@/components/ui/underline-
 import { LinkButton } from '@/components/LinkButton'
 import { FindYourRepresentative } from '@/components/FindYourRepresentative'
 import { MPAvatar } from '@/components/MPAvatar'
+import { SENATE_STATES, SENATOR_LIST_PROVENANCE } from '@/data/senators'
+import {
+  fallbackSenateMembers,
+  senateMembersFromLive,
+  senatePartyCounts,
+  senatorForLabel,
+  senatorPartyColor,
+  type SenateDirectoryMember,
+} from '@/lib/senate-directory'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -96,9 +105,11 @@ function CompositionList({ counts, total, expanded }: { counts: Record<string, n
 // ─── People page ──────────────────────────────────────────────────────────────
 
 export default function LeadersPage() {
-  const { data: liveParliament, loading: liveParliamentLoading } = useLiveParliamentMembers()
+  const { data: liveParliament } = useLiveParliamentMembers()
   const houseMembers = liveParliament?.house.members.length ? liveParliament.house.members : MPs
-  const senateMembers = liveParliament?.senate.members ?? []
+  const liveSenate = liveParliament?.senate.members ?? []
+  const senateMembers = liveSenate.length > 0 ? senateMembersFromLive(liveSenate) : fallbackSenateMembers()
+  const senateIsLive = liveSenate.length > 0
 
   const {
     electorate,
@@ -119,12 +130,14 @@ export default function LeadersPage() {
   const [page, setPage] = useState(1)
   const [compositionExpanded, setCompositionExpanded] = useState(false)
   const [rolesExpanded, setRolesExpanded] = useState(false)
+  const [stateFilter, setStateFilter] = useState<'all' | string>('all')
 
   const activeMembers = chamberTab === 'senate' ? senateMembers : houseMembers
   const isLive = liveParliament?.source === 'tvfy' || liveParliament?.source === 'supabase'
 
   useEffect(() => {
     setPartyFilter('all')
+    setStateFilter('all')
     setSearch('')
     setPage(1)
   }, [chamberTab])
@@ -132,12 +145,15 @@ export default function LeadersPage() {
   const allMPs = useMemo(() => {
     let list = [...activeMembers]
     if (partyFilter !== 'all') list = list.filter(m => m.party === partyFilter)
+    if (chamberTab === 'senate' && stateFilter !== 'all') {
+      list = list.filter(m => m.electorate === stateFilter)
+    }
     const q = search.trim().toLowerCase()
     if (q) list = list.filter(m => m.name.toLowerCase().includes(q) || m.electorate.toLowerCase().includes(q))
 
     list.sort((a, b) => (sortBy === 'party' ? a.party.localeCompare(b.party) : a.name.localeCompare(b.name)))
     return list
-  }, [activeMembers, sortBy, partyFilter, search])
+  }, [activeMembers, sortBy, partyFilter, search, chamberTab, stateFilter])
 
   const displayedMPs = allMPs.slice(0, page * PAGE_SIZE)
   const hasMore = displayedMPs.length < allMPs.length
@@ -156,13 +172,15 @@ export default function LeadersPage() {
         title="Your reps"
         summary="Who represents you, and who sits in the Australian Parliament?"
         metadata={{
-          source: liveParliament?.source === 'tvfy'
+          source: chamberTab === 'senate' && !senateIsLive
+            ? `${SENATOR_LIST_PROVENANCE.source}, as at 17 December 2026`
+            : liveParliament?.source === 'tvfy'
             ? 'TheyVoteForYou live feed'
             : liveParliament?.source === 'supabase'
             ? 'Synced members table'
             : 'Illustrative demo data',
           updatedDate: formatSyncedDate(liveParliament?.syncedAt ?? null),
-          verification: isLive ? 'verified' : 'demo',
+          verification: chamberTab === 'senate' || isLive ? 'verified' : 'demo',
         }}
         metric={{ value: totalMPs, label: 'House members tracked' }}
       />
@@ -214,6 +232,22 @@ export default function LeadersPage() {
           </div>
         </div>
 
+        {chamberTab === 'senate' && (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by state or territory">
+            {(['all', ...SENATE_STATES] as const).map(state => (
+              <button
+                key={state}
+                onClick={() => { setStateFilter(state); setPage(1) }}
+                className={`text-[11px] uppercase tracking-widest px-2 py-1 border transition-calm ${
+                  stateFilter === state ? 'border-foreground text-foreground' : 'border-border text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {state === 'all' ? 'All states' : state}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by party">
           {uniqueParties.map(p => (
             <button
@@ -229,39 +263,44 @@ export default function LeadersPage() {
         </div>
 
         {displayedMPs.length === 0 ? (
-          liveParliamentLoading && chamberTab === 'senate' ? (
-            <p className="py-6 text-center text-sm text-muted-foreground">Loading current senators…</p>
-          ) : (
             <EmptyState
               variant="no-data"
               title="No representatives match this filter"
               description="Try a different search, party filter, or chamber."
             />
-          )
         ) : (
           <div role="list">
             {displayedMPs.map(mp => {
-              const partyShort = PARTY_SHORT[mp.party] ?? mp.party.slice(0, 3).toUpperCase()
+              const partyShort = PARTY_SHORT[mp.party] ?? mp.party
+              const senateMember = mp as SenateDirectoryMember
+              const placeLabel = chamberTab === 'senate'
+                ? senatorForLabel(senateMember.state ?? null, mp.electorate)
+                : mp.electorate
               const chamberLabel = chamberTab === 'house' ? 'House of Reps' : 'Senate'
+              const senatorProfile = chamberTab === 'senate' && mp.id.startsWith('sen-')
               const resolvable = isResolvableProfileId(mp.id)
               const row = (
                 <div className="flex items-center gap-3">
-                  <MPAvatar id={mp.id} name={mp.name} partyColor={PARTY_COLORS[mp.party] ?? '#64748B'} size={40} />
+                  <MPAvatar id={mp.id} name={mp.name} partyColor={chamberTab === 'senate' ? senatorPartyColor(mp.party) : (PARTY_COLORS[mp.party] ?? '#64748B')} size={40} />
                   <div className="min-w-0 flex-1">
                   <RecordRow
                     label={mp.name}
-                    meta={`${partyShort} · ${mp.electorate} · ${chamberLabel}`}
-                    status={resolvable
+                    meta={`${partyShort} · ${placeLabel} · ${chamberLabel}`}
+                    status={resolvable || senatorProfile
                       ? undefined
                       : <StatusLabel status="unavailable" label="Profile not yet available" />}
-                    value={resolvable ? <span aria-hidden="true" className="text-lg leading-none text-muted-foreground">›</span> : undefined}
+                    value={resolvable || senatorProfile ? <span aria-hidden="true" className="text-lg leading-none text-muted-foreground">›</span> : undefined}
                   />
                   </div>
                 </div>
               )
               return (
                 <div role="listitem" key={mp.id}>
-                  {resolvable ? (
+                  {senatorProfile ? (
+                    <Link href={`/senator/${mp.id}`} className="block hover:bg-muted/60">
+                      {row}
+                    </Link>
+                  ) : resolvable ? (
                     <Link href={`/mp/${mp.id}`} className="block hover:bg-muted/60">
                       {row}
                     </Link>
@@ -298,8 +337,8 @@ export default function LeadersPage() {
             <CompositionList counts={liveParliament?.house.countsByParty ?? {}} total={liveParliament?.house.total ?? 150} expanded={compositionExpanded} />
           </div>
           <div>
-            <p className="text-micro-label mb-2">Senate · {liveParliament?.senate.total ?? 76} seats</p>
-            <CompositionList counts={liveParliament?.senate.countsByParty ?? {}} total={liveParliament?.senate.total ?? 76} expanded={compositionExpanded} />
+            <p className="text-micro-label mb-2">Senate · {senateMembers.length} seats</p>
+            <CompositionList counts={senateIsLive ? (liveParliament?.senate.countsByParty ?? senatePartyCounts(senateMembers)) : senatePartyCounts(senateMembers)} total={senateMembers.length} expanded={compositionExpanded} />
           </div>
         </div>
         <button

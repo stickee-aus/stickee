@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 
 type Prefs = {
@@ -28,10 +28,31 @@ export function CookieBanner() {
   const [leaving, setLeaving] = useState(false)
   const [adjusting, setAdjusting] = useState(false)
   const [prefs, setPrefs] = useState<Prefs>({ analytics: true, personalisation: true })
+  const bannerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (loadPrefs() === null) setVisible(true)
   }, [])
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (!visible) {
+      root.style.removeProperty('--cookie-banner-space')
+      return
+    }
+    const banner = bannerRef.current
+    if (!banner) return
+    const sync = () => {
+      root.style.setProperty('--cookie-banner-space', `${banner.getBoundingClientRect().height}px`)
+    }
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(banner)
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--cookie-banner-space')
+    }
+  }, [visible, adjusting, leaving])
 
   function dismiss() {
     setLeaving(true)
@@ -56,6 +77,7 @@ export function CookieBanner() {
 
   return (
     <div
+      ref={bannerRef}
       className={`fixed bottom-[4.75rem] inset-x-0 z-[60] overflow-hidden border-t border-border bg-background md:bottom-0 ${leaving ? 'collapse-out' : ''}`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       role="dialog"
