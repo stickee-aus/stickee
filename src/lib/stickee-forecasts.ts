@@ -1,4 +1,5 @@
 import billsData from '@/data/bills.json'
+import { brisbaneToday } from '@/lib/market-freshness'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 
 export interface StickeeForecast {
@@ -9,12 +10,14 @@ export interface StickeeForecast {
   probability: number | null
   participants: number | null
   source: 'database' | 'awaiting-predictions'
+  isNew?: boolean
 }
 
 interface BillRow {
   id: string
   title: string
   status: string
+  firstDebated: string
   lastDebated: string
 }
 
@@ -49,21 +52,47 @@ const EVENT_QUESTIONS: StickeeForecast[] = [
   },
 ]
 
-function liveBillQuestions(): StickeeForecast[] {
-  const bills = (billsData.bills as BillRow[])
+function daysSince(isoDate: string, now = new Date()): number {
+  const today = brisbaneToday(now)
+  const start = Date.parse(`${isoDate}T00:00:00+10:00`)
+  const end = Date.parse(`${today}T00:00:00+10:00`)
+  return Math.round((end - start) / 86400000)
+}
+
+export function billQuestionsFromRepo(now = new Date()): StickeeForecast[] {
+  const open = (billsData.bills as BillRow[])
     .filter(bill => !bill.status.toLowerCase().startsWith('passed'))
     .sort((a, b) => b.lastDebated.localeCompare(a.lastDebated))
-    .slice(0, 5)
 
-  return bills.map(bill => ({
-    id: `bill-${bill.id}`,
-    question: `Will ${bill.title} pass Parliament?`,
-    category: 'Bills',
-    resolvesBy: bill.status,
-    probability: null,
-    participants: null,
-    source: 'awaiting-predictions' as const,
-  }))
+  const fresh = open.filter(bill => {
+    const age = daysSince(bill.firstDebated, now)
+    return age >= 0 && age < 7
+  })
+  const recent = open.slice(0, 5)
+  const seen = new Set<string>()
+  const selected = [...fresh, ...recent].filter(bill => {
+    if (seen.has(bill.id)) return false
+    seen.add(bill.id)
+    return true
+  })
+
+  return selected.map(bill => {
+    const age = daysSince(bill.firstDebated, now)
+    return {
+      id: `bill-${bill.id}`,
+      question: `Will ${bill.title} pass Parliament?`,
+      category: 'Bills',
+      resolvesBy: bill.status,
+      probability: null,
+      participants: null,
+      source: 'awaiting-predictions' as const,
+      isNew: age >= 0 && age < 7,
+    }
+  })
+}
+
+function liveBillQuestions(): StickeeForecast[] {
+  return billQuestionsFromRepo()
 }
 
 function toNumber(value: number | string | null | undefined): number | null {

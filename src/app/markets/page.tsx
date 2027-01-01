@@ -1,14 +1,16 @@
+import { connection } from 'next/server'
 import { PageShell } from '@/components/ui/page-shell'
 import { StickeeForecastList } from '@/components/StickeeForecastList'
 import { OutsideMarketList } from '@/components/OutsideMarketList'
 import { getStickeeForecasts } from '@/lib/stickee-forecasts'
-import { getOutsideMarketEvents } from '@/lib/outside-markets'
+import { getOddsSnapshot } from '@/lib/odds-snapshot'
+import { MarketCountdown } from '@/components/MarketCountdown'
+import { UpdatedAgo } from '@/components/UpdatedAgo'
 
 export default async function MarketsPage() {
-  const [stickee, outside] = await Promise.all([
-    getStickeeForecasts(),
-    getOutsideMarketEvents(),
-  ])
+  await connection()
+  const stickee = await getStickeeForecasts()
+  const outside = getOddsSnapshot()
   const liveCount = stickee.forecasts.filter(item => item.source === 'database').length
 
   return (
@@ -20,6 +22,11 @@ export default async function MarketsPage() {
           Free points only. Points have no cash value. No real money.
           {liveCount === 0 ? ' No Stickee predictions are recorded yet.' : ` ${liveCount} live Stickee markets.`}
         </p>
+        <p className="mt-2 text-sm text-muted-foreground"><UpdatedAgo iso={outside.capturedAt} /></p>
+      </div>
+
+      <div className="mt-6">
+        <MarketCountdown />
       </div>
 
       <section className="mt-8">
@@ -33,7 +40,7 @@ export default async function MarketsPage() {
       </section>
 
       <div className="mt-12">
-        <OutsideMarketList events={outside.events} fetchedAt={outside.fetchedAt} error={outside.error} />
+        <OutsideMarketList events={outside.events} capturedAt={outside.capturedAt} error={outside.events.length === 0 ? 'No Australian Polymarket snapshot is available.' : null} />
       </div>
     </PageShell>
   )
