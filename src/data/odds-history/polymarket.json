@@ -1,12 +1,12 @@
 {
   "source": "Polymarket",
-  "capturedAt": "2027-01-01T23:26:33.995Z",
+  "capturedAt": "2027-01-02T03:37:03.914Z",
   "events": [
     {
       "slug": "who-will-be-the-next-prime-minister-of-australia-after-the-next-election-20260610170604224",
       "title": "Prime Minister of Australia after next election?",
       "url": "https://polymarket.com/event/who-will-be-the-next-prime-minister-of-australia-after-the-next-election-20260610170604224",
-      "sourceUpdatedAt": "2027-01-01T23:24:35.968997Z",
+      "sourceUpdatedAt": "2027-01-02T03:28:44.03009Z",
       "outcomes": [
         {
           "label": "Angus Taylor",
@@ -14,7 +14,7 @@
         },
         {
           "label": "Anthony Albanese",
-          "yesPercent": 26
+          "yesPercent": 26.5
         },
         {
           "label": "Pauline Hanson",
@@ -22,7 +22,7 @@
         },
         {
           "label": "Jim Chalmers",
-          "yesPercent": 11
+          "yesPercent": 10.9
         }
       ]
     },
@@ -30,19 +30,19 @@
       "slug": "new-south-wales-parliamentary-election-winner",
       "title": "New South Wales Parliamentary Election Winner",
       "url": "https://polymarket.com/event/new-south-wales-parliamentary-election-winner",
-      "sourceUpdatedAt": "2027-01-01T23:24:35.968997Z",
+      "sourceUpdatedAt": "2027-01-02T03:34:50.207619Z",
       "outcomes": [
         {
           "label": "Labor",
-          "yesPercent": 77
+          "yesPercent": 78.5
         },
         {
           "label": "Liberal–National",
-          "yesPercent": 15.5
+          "yesPercent": 14.5
         },
         {
           "label": "One Nation",
-          "yesPercent": 9.5
+          "yesPercent": 8
         },
         {
           "label": "Greens",
@@ -54,19 +54,19 @@
       "slug": "next-premier-of-new-south-wales",
       "title": "Next Premier of New South Wales",
       "url": "https://polymarket.com/event/next-premier-of-new-south-wales",
-      "sourceUpdatedAt": "2027-01-01T23:24:35.968997Z",
+      "sourceUpdatedAt": "2027-01-02T03:34:50.207619Z",
       "outcomes": [
         {
           "label": "Chris Minns",
-          "yesPercent": 74
+          "yesPercent": 79.5
         },
         {
           "label": "Kellie Sloane",
-          "yesPercent": 18.5
+          "yesPercent": 15
         },
         {
           "label": "Rose Jackson",
-          "yesPercent": 5.1
+          "yesPercent": 7.1
         },
         {
           "label": "Ryan Park",
@@ -78,11 +78,11 @@
       "slug": "will-labor-win-a-majority-in-the-2027-new-south-wales-state-election",
       "title": "New South Wales State Election: Labor Wins a Majority?",
       "url": "https://polymarket.com/event/will-labor-win-a-majority-in-the-2027-new-south-wales-state-election",
-      "sourceUpdatedAt": "2027-01-01T23:24:35.968997Z",
+      "sourceUpdatedAt": "2027-01-02T03:34:50.207619Z",
       "outcomes": [
         {
           "label": "New South Wales State Election: Labor Wins a Majority",
-          "yesPercent": 48
+          "yesPercent": 55.5
         }
       ]
     }
@@ -942,6 +942,83 @@
             {
               "label": "New South Wales State Election: Labor Wins a Majority",
               "yesPercent": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capturedAt": "2027-01-02T03:37:03.914Z",
+      "events": [
+        {
+          "slug": "who-will-be-the-next-prime-minister-of-australia-after-the-next-election-20260610170604224",
+          "outcomes": [
+            {
+              "label": "Angus Taylor",
+              "yesPercent": 31
+            },
+            {
+              "label": "Anthony Albanese",
+              "yesPercent": 26.5
+            },
+            {
+              "label": "Pauline Hanson",
+              "yesPercent": 15.5
+            },
+            {
+              "label": "Jim Chalmers",
+              "yesPercent": 10.9
+            }
+          ]
+        },
+        {
+          "slug": "new-south-wales-parliamentary-election-winner",
+          "outcomes": [
+            {
+              "label": "Labor",
+              "yesPercent": 78.5
+            },
+            {
+              "label": "Liberal–National",
+              "yesPercent": 14.5
+            },
+            {
+              "label": "One Nation",
+              "yesPercent": 8
+            },
+            {
+              "label": "Greens",
+              "yesPercent": 0.3
+            }
+          ]
+        },
+        {
+          "slug": "next-premier-of-new-south-wales",
+          "outcomes": [
+            {
+              "label": "Chris Minns",
+              "yesPercent": 79.5
+            },
+            {
+              "label": "Kellie Sloane",
+              "yesPercent": 15
+            },
+            {
+              "label": "Rose Jackson",
+              "yesPercent": 7.1
+            },
+            {
+              "label": "Ryan Park",
+              "yesPercent": 2.7
+            }
+          ]
+        },
+        {
+          "slug": "will-labor-win-a-majority-in-the-2027-new-south-wales-state-election",
+          "outcomes": [
+            {
+              "label": "New South Wales State Election: Labor Wins a Majority",
+              "yesPercent": 55.5
             }
           ]
         }
